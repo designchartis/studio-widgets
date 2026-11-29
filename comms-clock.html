@@ -18,62 +18,64 @@
     }
 
     body {
-      padding: 4px;
+      padding: 3px;
     }
 
     html.is-embed,
     body.is-embed {
       height: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(98, 40, 34, 0.28) transparent;
     }
+
+    html.is-embed::-webkit-scrollbar,
+    body.is-embed::-webkit-scrollbar { width: 4px; }
+    html.is-embed::-webkit-scrollbar-thumb,
+    body.is-embed::-webkit-scrollbar-thumb { background: rgba(98, 40, 34, 0.28); border-radius: 999px; }
 
     .ldp-comms-card {
       width: 100%;
       background-color: #fff8f0;
       border: 2px solid #622822;
       border-radius: 16px;
-      padding: clamp(12px, 2.2vw, 18px);
+      padding: 12px 15px;
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(9px, 1.5vh, 13px);
+      gap: 9px;
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     body.is-embed .ldp-comms-card {
-      height: 100%;
+      min-height: 100%;
     }
 
-    /* Top Bar */
     .ldp-comms-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .ldp-comms-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .ldp-comms-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .ldp-comms-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background-color: #ebe9fe;
       color: #4e58af;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 11px;
+      letter-spacing: 0.5px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
@@ -83,8 +85,8 @@
       color: #355414;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.7rem;
-      padding: 3px 10px;
+      font-size: 0.68rem;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
@@ -93,10 +95,10 @@
       background: #fffaf4;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       padding: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -107,69 +109,40 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
-      transform: scale(1.08);
-      border-color: #f77551;
-    }
+    .ldp-theme-btn:hover { transform: scale(1.08); border-color: #f77551; }
 
-    /* Dual Clock Grid */
+    /* Dual Clocks stay side-by-side even on mobile so height never doubles */
     .ldp-clocks-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(10px, 2vw, 14px);
+      gap: 10px;
       flex: 1;
-      min-height: 0;
     }
 
     .ldp-clock-box {
       background-color: #ffffff;
       border: 1.5px solid #eadbc8;
-      border-radius: 13px;
-      padding: clamp(9px, 1.5vh, 13px) 14px;
+      border-radius: 12px;
+      padding: 9px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 4px;
+      min-width: 0;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-clock-box.is-studio {
-      border-left: 4px solid #f77551;
-    }
+    .ldp-clock-box.is-studio { border-left: 4px solid #f77551; }
+    .ldp-clock-box.is-client { border-left: 4px solid #a59efd; }
 
-    .ldp-clock-box.is-client {
-      border-left: 4px solid #a59efd;
-    }
+    .ldp-clock-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .ldp-clock-who { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #7a524c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ldp-clock-tod { font-size: 0.82rem; line-height: 1; flex-shrink: 0; }
 
-    .ldp-clock-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .ldp-clock-who {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #7a524c;
-    }
-
-    .ldp-clock-tod {
-      font-size: 0.85rem;
-      line-height: 1;
-    }
-
-    .ldp-clock-time-row {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .ldp-clock-time-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 
     .ldp-clock-time {
-      font-size: clamp(1.22rem, 2.5vw, 1.6rem);
+      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
       font-weight: 800;
       color: #622822;
       font-variant-numeric: tabular-nums;
@@ -178,76 +151,47 @@
     }
 
     .ldp-clock-tz {
-      font-size: 0.71rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #622822;
       background-color: #fff3eb;
       border: 1px solid #f2cbb8;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
     }
 
-    .ldp-clock-box.is-client .ldp-clock-tz {
-      background-color: #ebe9fe;
-      border-color: #cbc6fc;
-      color: #4e58af;
-    }
+    .ldp-clock-box.is-client .ldp-clock-tz { background-color: #ebe9fe; border-color: #cbc6fc; color: #4e58af; }
+    .ldp-clock-meta { font-size: 0.71rem; font-weight: 600; color: #6b4944; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .ldp-clock-meta {
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: #6b4944;
-    }
-
-    /* Comms + Handles + Quick Links Box */
     .ldp-comms-footer {
       flex-shrink: 0;
       background-color: #ffffff;
       border: 1.5px solid #eadbc8;
       border-radius: 12px;
-      padding: 10px 13px;
+      padding: 9px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-comms-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .ldp-comms-lines { display: flex; flex-direction: column; gap: 3px; }
+    .ldp-comms-line { font-size: 0.76rem; line-height: 1.35; color: #422926; }
+    .ldp-comms-line strong { color: #622822; }
 
-    .ldp-comms-line {
-      font-size: 0.78rem;
-      line-height: 1.38;
-      color: #422926;
-    }
-
-    .ldp-comms-line strong {
-      color: #622822;
-    }
-
-    /* Direct Contact Handle Pills (Click-to-Copy or Link) */
-    .ldp-handles-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      padding-top: 2px;
-    }
+    .ldp-handles-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
 
     .ldp-handle-pill {
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background-color: #fff3eb;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      padding: 3px 10px 3px 9px;
+      padding: 2px 9px 2px 8px;
       font-family: inherit;
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       color: #622822;
       text-decoration: none;
       cursor: pointer;
@@ -255,386 +199,147 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-handle-pill:hover {
-      background-color: #ffe6d6;
-      border-color: #f77551;
-      transform: translateY(-1px);
-    }
-
-    .ldp-handle-pill.is-copied {
-      background-color: #bad37e !important;
-      color: #2d1714 !important;
-    }
-
-    .ldp-handle-plat {
-      font-weight: 800;
-    }
+    .ldp-handle-pill:hover { background-color: #ffe6d6; border-color: #f77551; transform: translateY(-1px); }
+    .ldp-handle-pill.is-copied { background-color: #bad37e !important; color: #2d1714 !important; }
+    .ldp-handle-plat { font-weight: 800; }
 
     .ldp-handle-user {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background-color: #ffffff;
       border: 1px solid #e6cbb8;
-      padding: 1px 6px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       color: #422926;
     }
 
-    .ldp-handle-hint {
-      font-size: 0.66rem;
-      opacity: 0.75;
-    }
+    .ldp-handle-hint { font-size: 0.64rem; opacity: 0.75; }
 
-    /* Actionable Quick Links Row */
     .ldp-qlinks-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      padding-top: 7px;
+      gap: 6px;
+      padding-top: 6px;
       border-top: 1px dashed #efe2d5;
     }
 
     .ldp-qlink-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background-color: #fffaf4;
       color: #622822;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.74rem;
-      padding: 5px 11px;
+      font-size: 0.72rem;
+      padding: 4px 10px;
       border-radius: 8px;
       border: 1.5px solid #622822;
       box-shadow: 0 2px 0 #622822;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
 
-    .ldp-qlink-btn.is-primary {
-      background-color: #bad37e;
-    }
+    .ldp-qlink-btn.is-primary { background-color: #bad37e; }
+    .ldp-qlink-btn:hover { background-color: #fff3eb; transform: translateY(1px); box-shadow: 0 1px 0 #622822; }
+    .ldp-qlink-btn.is-primary:hover { background-color: #aac768; }
+    .ldp-qlink-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #622822; }
 
-    .ldp-qlink-btn:hover {
-      background-color: #fff3eb;
-      transform: translateY(1px);
-      box-shadow: 0 1px 0 #622822;
-    }
-
-    .ldp-qlink-btn.is-primary:hover {
-      background-color: #aac768;
-    }
-
-    .ldp-qlink-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    /* Subtle Socials "Share & Tag" Strip */
     .ldp-socials-strip {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 2px 4px 0;
-    }
-
-    .ldp-socials-lbl {
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: #7a524c;
-    }
-
-    .ldp-socials-pills {
-      display: flex;
-      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      padding: 1px 3px 0;
     }
+
+    .ldp-socials-lbl { font-size: 0.69rem; font-weight: 700; color: #7a524c; }
+    .ldp-socials-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .ldp-soc-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #622822;
       background-color: #fffaf4;
       border: 1.5px solid #d9c4b1;
       border-radius: 999px;
-      padding: 2px 9px;
+      padding: 2px 8px;
       text-decoration: none;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .ldp-soc-pill:hover {
-      border-color: #f77551;
-      background-color: #fff3eb;
+    .ldp-soc-pill:hover { border-color: #f77551; background-color: #fff3eb; }
+
+    @media (max-width: 560px) {
+      .ldp-comms-card { padding: 10px 11px; gap: 7px; }
+      .ldp-clocks-grid { gap: 7px; }
+      .ldp-clock-box { padding: 7px 9px; gap: 3px; }
+      .ldp-clock-who { font-size: 0.61rem; }
+      .ldp-clock-time { font-size: 1rem; }
+      .ldp-clock-tz { font-size: 0.61rem; padding: 1px 5px; }
+      .ldp-clock-meta { font-size: 0.64rem; }
+      .ldp-comms-footer { padding: 8px 9px; gap: 6px; }
+      .ldp-comms-line { font-size: 0.72rem; }
+      .ldp-handle-pill { font-size: 0.66rem; padding: 2px 7px; }
+      .ldp-handle-user { font-size: 0.65rem; }
+      .ldp-qlink-btn { font-size: 0.68rem; padding: 4px 8px; }
+      .ldp-soc-pill { font-size: 0.64rem; padding: 2px 7px; }
     }
 
-    @media (max-width: 520px) {
-      .ldp-clocks-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Dark Mode Overrides (Matches Notion #191919 Canvas) */
-    html.dark-mode,
-    body.dark-mode {
-      background-color: #191919;
-      color: #fff8f0;
-    }
-
-    html.bg-transparent,
-    body.bg-transparent {
-      background-color: transparent !important;
-    }
-
-    body.dark-mode .ldp-comms-card {
-      background-color: #231b19;
-      border-color: #9e584f;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    body.dark-mode .ldp-comms-badge,
-    body.dark-mode .ldp-async-pill {
-      border-color: #140e0d;
-    }
-
-    body.dark-mode .ldp-theme-btn {
-      background-color: #2f2421;
-      border-color: #9e584f;
-    }
-
-    body.dark-mode .ldp-clock-box,
-    body.dark-mode .ldp-comms-footer {
-      background-color: #2f2421;
-      border-color: #4d3934;
-    }
-
-    body.dark-mode .ldp-clock-who,
-    body.dark-mode .ldp-clock-meta,
-    body.dark-mode .ldp-socials-lbl {
-      color: #cbb6aa;
-    }
-
-    body.dark-mode .ldp-clock-time {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-comms-line {
-      color: #efe2d8;
-    }
-
-    body.dark-mode .ldp-comms-line strong {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-handle-pill {
-      background-color: #3a2b27;
-      border-color: #9e584f;
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-handle-pill:hover {
-      background-color: #46332e;
-      border-color: #f77551;
-    }
-
-    body.dark-mode .ldp-handle-user {
-      background-color: #231b19;
-      border-color: #5c423c;
-      color: #ffd7c9;
-    }
-
-    body.dark-mode .ldp-qlinks-row {
-      border-top-color: #45332f;
-    }
-
-    body.dark-mode .ldp-qlink-btn {
-      background-color: #3a2d29;
-      color: #fff8f0;
-      border-color: #140e0d;
-      box-shadow: 0 2px 0 #140e0d;
-    }
-
-    body.dark-mode .ldp-qlink-btn.is-primary {
-      background-color: #bad37e;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-soc-pill {
-      background-color: #2f2421;
-      border-color: #5e4640;
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-soc-pill:hover {
-      border-color: #f77551;
-    }
+    /* Dark Mode Overrides */
+    html.dark-mode, body.dark-mode { background-color: #191919; color: #fff8f0; }
+    html.bg-transparent, body.bg-transparent { background-color: transparent !important; }
+    body.dark-mode .ldp-comms-card { background-color: #231b19; border-color: #9e584f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    body.dark-mode .ldp-comms-badge, body.dark-mode .ldp-async-pill { border-color: #140e0d; }
+    body.dark-mode .ldp-theme-btn { background-color: #2f2421; border-color: #9e584f; }
+    body.dark-mode .ldp-clock-box, body.dark-mode .ldp-comms-footer { background-color: #2f2421; border-color: #4d3934; }
+    body.dark-mode .ldp-clock-who, body.dark-mode .ldp-clock-meta, body.dark-mode .ldp-socials-lbl { color: #cbb6aa; }
+    body.dark-mode .ldp-clock-time { color: #fff8f0; }
+    body.dark-mode .ldp-comms-line { color: #efe2d8; }
+    body.dark-mode .ldp-comms-line strong { color: #fff8f0; }
+    body.dark-mode .ldp-handle-pill { background-color: #3a2b27; border-color: #9e584f; color: #fff8f0; }
+    body.dark-mode .ldp-handle-pill:hover { background-color: #46332e; border-color: #f77551; }
+    body.dark-mode .ldp-handle-user { background-color: #231b19; border-color: #5c423c; color: #ffd7c9; }
+    body.dark-mode .ldp-qlinks-row { border-top-color: #45332f; }
+    body.dark-mode .ldp-qlink-btn { background-color: #3a2d29; color: #fff8f0; border-color: #140e0d; box-shadow: 0 2px 0 #140e0d; }
+    body.dark-mode .ldp-qlink-btn.is-primary { background-color: #bad37e; color: #2d1714; }
+    body.dark-mode .ldp-soc-pill { background-color: #2f2421; border-color: #5e4640; color: #fff8f0; }
+    body.dark-mode .ldp-soc-pill:hover { border-color: #f77551; }
 
     /* URL Builder Panel */
-    .ldp-builder {
-      max-width: 780px;
-      margin: 14px auto;
-      background-color: #ffffff;
-      border: 2px dashed #cbb5a2;
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    body.dark-mode .ldp-builder {
-      background-color: #231b19;
-      border-color: #6e4741;
-    }
-
-    .ldp-builder h3 {
-      margin: 0 0 4px 0;
-      font-size: 1rem;
-      color: #622822;
-    }
-
-    body.dark-mode .ldp-builder h3 {
-      color: #fff8f0;
-    }
-
-    .ldp-builder p {
-      margin: 0 0 12px 0;
-      font-size: 0.82rem;
-      color: #523531;
-    }
-
-    body.dark-mode .ldp-builder p {
-      color: #d6c3b8;
-    }
-
-    .ldp-b-sec {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #4e58af;
-      margin: 14px 0 6px;
-      padding-top: 9px;
-      border-top: 1px dashed #e6d5c3;
-    }
-
-    body.dark-mode .ldp-b-sec {
-      color: #a59efd;
-      border-top-color: #4d3934;
-    }
-
-    .ldp-b-hint {
-      font-size: 0.74rem;
-      color: #6b4944;
-      margin: -2px 0 8px;
-    }
-
-    body.dark-mode .ldp-b-hint {
-      color: #cbb6aa;
-    }
-
-    .ldp-b-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-triple {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .ldp-b-triple {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ldp-b-group {
-      margin-bottom: 8px;
-    }
-
-    .ldp-b-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #622822;
-      margin-bottom: 4px;
-    }
-
-    body.dark-mode .ldp-b-group label {
-      color: #fff8f0;
-    }
-
-    .ldp-b-input, .ldp-b-select {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1.5px solid #d9c4b1;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      font-family: inherit;
-      color: #2d1714;
-      background: #fffaf4;
-    }
-
-    body.dark-mode .ldp-b-input,
-    body.dark-mode .ldp-b-select {
-      background: #2f2421;
-      border-color: #6e4741;
-      color: #fff8f0;
-    }
-
-    .ldp-copy-btn {
-      margin-top: 6px;
-      background: #f77551;
-      color: #ffffff;
-      border: 2px solid #622822;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #622822;
-    }
-
-    body.dark-mode .ldp-copy-btn {
-      border-color: #9e584f;
-      box-shadow: 0 3px 0 #120c0b;
-    }
-
-    .ldp-copy-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    .ldp-url-out {
-      margin-top: 8px;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1.5px solid #bad37e;
-      background: #f7fbee;
-      font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-url-out {
-      background: #1b2416;
-      color: #d9efb2;
-    }
+    .ldp-builder { max-width: 780px; margin: 14px auto; background-color: #ffffff; border: 2px dashed #cbb5a2; border-radius: 16px; padding: 16px; }
+    body.dark-mode .ldp-builder { background-color: #231b19; border-color: #6e4741; }
+    .ldp-builder h3 { margin: 0 0 4px 0; font-size: 1rem; color: #622822; }
+    body.dark-mode .ldp-builder h3 { color: #fff8f0; }
+    .ldp-builder p { margin: 0 0 12px 0; font-size: 0.82rem; color: #523531; }
+    body.dark-mode .ldp-builder p { color: #d6c3b8; }
+    .ldp-b-sec { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #4e58af; margin: 14px 0 6px; padding-top: 9px; border-top: 1px dashed #e6d5c3; }
+    body.dark-mode .ldp-b-sec { color: #a59efd; border-top-color: #4d3934; }
+    .ldp-b-hint { font-size: 0.74rem; color: #6b4944; margin: -2px 0 8px; }
+    body.dark-mode .ldp-b-hint { color: #cbb6aa; }
+    .ldp-b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ldp-b-triple { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 600px) { .ldp-b-triple { grid-template-columns: 1fr; } }
+    .ldp-b-group { margin-bottom: 8px; }
+    .ldp-b-group label { display: block; font-size: 0.74rem; font-weight: 800; color: #622822; margin-bottom: 4px; }
+    body.dark-mode .ldp-b-group label { color: #fff8f0; }
+    .ldp-b-input, .ldp-b-select { width: 100%; padding: 7px 10px; border: 1.5px solid #d9c4b1; border-radius: 8px; font-size: 0.81rem; font-family: inherit; color: #2d1714; background: #fffaf4; }
+    body.dark-mode .ldp-b-input, body.dark-mode .ldp-b-select { background: #2f2421; border-color: #6e4741; color: #fff8f0; }
+    .ldp-copy-btn { margin-top: 6px; background: #f77551; color: #ffffff; border: 2px solid #622822; font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #622822; }
+    body.dark-mode .ldp-copy-btn { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
+    .ldp-copy-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
+    .ldp-url-out { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #bad37e; background: #f7fbee; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #2d1714; }
+    body.dark-mode .ldp-url-out { background: #1b2416; color: #d9efb2; }
   </style>
 </head>
 <body>
   <div class="ldp-comms-card">
-    <!-- Top Bar -->
     <div class="ldp-comms-top">
       <div class="ldp-comms-pills">
         <span class="ldp-comms-badge">🕒 Time Zones &amp; Studio Comms</span>
@@ -643,7 +348,6 @@
       <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
     </div>
 
-    <!-- Dual Live Clocks -->
     <div class="ldp-clocks-grid">
       <div class="ldp-clock-box is-studio">
         <div class="ldp-clock-head">
@@ -670,7 +374,6 @@
       </div>
     </div>
 
-    <!-- Contact Boundaries, Handle Pills & Actionable Quick Links -->
     <div class="ldp-comms-footer">
       <div class="ldp-comms-lines">
         <div class="ldp-comms-line" id="contactLine">
@@ -681,21 +384,16 @@
         </div>
       </div>
 
-      <!-- Direct Contact Username / Handle Pills -->
       <div class="ldp-handles-row" id="handlesRow" style="display: none;"></div>
-
-      <!-- Actionable Project Quick Links -->
       <div class="ldp-qlinks-row" id="qlinksRow" style="display: none;"></div>
     </div>
 
-    <!-- Optional Subtle Socials "Share & Tag" Footer -->
     <div class="ldp-socials-strip" id="socialsStrip" style="display: none;">
       <span class="ldp-socials-lbl">✨ Tag the studio when sharing your finished art:</span>
       <div class="ldp-socials-pills" id="socialsPills"></div>
     </div>
   </div>
 
-  <!-- URL Builder (Hidden automatically when query params are present) -->
   <div class="ldp-builder" id="commsBuilder" style="display: none;">
     <h3>🕒 World Clock, Comms &amp; Quick Links URL Generator</h3>
     <p>Customize your contact handles, quick links, and socials below—leave any field blank to hide that pill or button:</p>
@@ -706,7 +404,6 @@
         <label>Your Studio Time Zone</label>
         <select id="inStudioTz" class="ldp-b-select"></select>
       </div>
-
       <div class="ldp-b-group">
         <label>Client’s Time Zone</label>
         <select id="inClientTz" class="ldp-b-select"></select>
@@ -804,54 +501,18 @@
 
     <div class="ldp-b-sec">4. Extensive Studio Socials Footer (Leave Any Blank to Hide)</div>
     <div class="ldp-b-grid">
-      <div class="ldp-b-group">
-        <label>📸 Instagram URL</label>
-        <input type="text" id="in_ig" class="ldp-b-input" value="https://www.instagram.com/ladepardee.studio" />
-      </div>
-      <div class="ldp-b-group">
-        <label>🧵 Threads URL</label>
-        <input type="text" id="in_th" class="ldp-b-input" value="https://www.threads.net/@ladepardee.studio" />
-      </div>
-      <div class="ldp-b-group">
-        <label>📌 Pinterest URL</label>
-        <input type="text" id="in_pi" class="ldp-b-input" value="https://www.pinterest.com/ladepardeestudio" />
-      </div>
-      <div class="ldp-b-group">
-        <label>🦋 Bluesky URL</label>
-        <input type="text" id="in_bs" class="ldp-b-input" placeholder="https://bsky.app/profile/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>🎵 TikTok URL</label>
-        <input type="text" id="in_tt" class="ldp-b-input" placeholder="https://www.tiktok.com/@..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>▶️ YouTube URL</label>
-        <input type="text" id="in_yt" class="ldp-b-input" placeholder="https://www.youtube.com/@..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>💜 Twitch URL</label>
-        <input type="text" id="in_tw" class="ldp-b-input" placeholder="https://www.twitch.tv/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>☕ Ko-fi URL</label>
-        <input type="text" id="in_kf" class="ldp-b-input" placeholder="https://ko-fi.com/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>🛍️ Etsy Shop URL</label>
-        <input type="text" id="in_et" class="ldp-b-input" placeholder="https://www.etsy.com/shop/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>🎨 Cara Portfolio URL</label>
-        <input type="text" id="in_ca" class="ldp-b-input" placeholder="https://cara.app/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>📝 Tumblr URL</label>
-        <input type="text" id="in_tb" class="ldp-b-input" placeholder="https://www.tumblr.com/..." />
-      </div>
-      <div class="ldp-b-group">
-        <label>✖️ X / Twitter URL</label>
-        <input type="text" id="in_x" class="ldp-b-input" placeholder="https://x.com/..." />
-      </div>
+      <div class="ldp-b-group"><label>📸 Instagram URL</label><input type="text" id="in_ig" class="ldp-b-input" value="https://www.instagram.com/ladepardee.studio" /></div>
+      <div class="ldp-b-group"><label>🧵 Threads URL</label><input type="text" id="in_th" class="ldp-b-input" value="https://www.threads.net/@ladepardee.studio" /></div>
+      <div class="ldp-b-group"><label>📌 Pinterest URL</label><input type="text" id="in_pi" class="ldp-b-input" value="https://www.pinterest.com/ladepardeestudio" /></div>
+      <div class="ldp-b-group"><label>🦋 Bluesky URL</label><input type="text" id="in_bs" class="ldp-b-input" placeholder="https://bsky.app/profile/..." /></div>
+      <div class="ldp-b-group"><label>🎵 TikTok URL</label><input type="text" id="in_tt" class="ldp-b-input" placeholder="https://www.tiktok.com/@..." /></div>
+      <div class="ldp-b-group"><label>▶️ YouTube URL</label><input type="text" id="in_yt" class="ldp-b-input" placeholder="https://www.youtube.com/@..." /></div>
+      <div class="ldp-b-group"><label>💜 Twitch URL</label><input type="text" id="in_tw" class="ldp-b-input" placeholder="https://www.twitch.tv/..." /></div>
+      <div class="ldp-b-group"><label>☕ Ko-fi URL</label><input type="text" id="in_kf" class="ldp-b-input" placeholder="https://ko-fi.com/..." /></div>
+      <div class="ldp-b-group"><label>🛍️ Etsy Shop URL</label><input type="text" id="in_et" class="ldp-b-input" placeholder="https://www.etsy.com/shop/..." /></div>
+      <div class="ldp-b-group"><label>🎨 Cara Portfolio URL</label><input type="text" id="in_ca" class="ldp-b-input" placeholder="https://cara.app/..." /></div>
+      <div class="ldp-b-group"><label>📝 Tumblr URL</label><input type="text" id="in_tb" class="ldp-b-input" placeholder="https://www.tumblr.com/..." /></div>
+      <div class="ldp-b-group"><label>✖️ X / Twitter URL</label><input type="text" id="in_x" class="ldp-b-input" placeholder="https://x.com/..." /></div>
     </div>
 
     <div class="ldp-b-group">
@@ -938,9 +599,7 @@
         },
         {
           label: "Universal",
-          zones: [
-            ["UTC", "Coordinated Universal Time (UTC / GMT)"]
-          ]
+          zones: [["UTC", "Coordinated Universal Time (UTC / GMT)"]]
         }
       ];
 
@@ -978,7 +637,6 @@
         document.body.classList.add("bg-transparent");
       }
 
-      // Theme Setup
       const themeBtn = document.getElementById("themeToggle");
       function applyTheme(dark) {
         document.documentElement.classList.toggle("dark-mode", dark);
@@ -1017,9 +675,7 @@
         socials: {}
       };
 
-      socialCatalog.forEach(s => {
-        state.socials[s.key] = params.get(s.key) || "";
-      });
+      socialCatalog.forEach(s => { state.socials[s.key] = params.get(s.key) || ""; });
 
       function copyTextSafe(text) {
         if (navigator.clipboard && window.isSecureContext) {
@@ -1039,35 +695,13 @@
       function getZoneSnapshot(now, tz) {
         const safeTz = (!tz || tz === "auto") ? browserTz : tz;
         try {
-          const timeStr = new Intl.DateTimeFormat("en-US", {
-            timeZone: safeTz,
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true
-          }).format(now);
-
-          const dateStr = new Intl.DateTimeFormat("en-US", {
-            timeZone: safeTz,
-            weekday: "short",
-            month: "short",
-            day: "numeric"
-          }).format(now);
-
-          const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: safeTz,
-            timeZoneName: "short"
-          }).formatToParts(now);
+          const timeStr = new Intl.DateTimeFormat("en-US", { timeZone: safeTz, hour: "numeric", minute: "2-digit", hour12: true }).format(now);
+          const dateStr = new Intl.DateTimeFormat("en-US", { timeZone: safeTz, weekday: "short", month: "short", day: "numeric" }).format(now);
+          const parts = new Intl.DateTimeFormat("en-US", { timeZone: safeTz, timeZoneName: "short" }).formatToParts(now);
           const tzShort = (parts.find(p => p.type === "timeZoneName") || {}).value || safeTz;
-
-          const hour24 = parseInt(new Intl.DateTimeFormat("en-US", {
-            timeZone: safeTz,
-            hour: "numeric",
-            hour12: false
-          }).format(now), 10);
-
+          const hour24 = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: safeTz, hour: "numeric", hour12: false }).format(now), 10);
           const isDay = hour24 >= 6 && hour24 < 18;
           const city = safeTz.includes("/") ? safeTz.split("/").pop().replace(/_/g, " ") : safeTz;
-
           return { timeStr, dateStr, tzShort, isDay, city };
         } catch (e) {
           return { timeStr: "--:--", dateStr: "Check IANA zone name", tzShort: "TZ", isDay: true, city: "" };
@@ -1094,10 +728,8 @@
 
       function renderStatic() {
         document.getElementById("asyncPill").textContent = state.asyncText.trim() || defaultAsync;
-        document.getElementById("contactLine").innerHTML =
-          `<strong>💬 Best Ways to Reach Me:</strong> ${state.contact.trim() || defaultContact}`;
+        document.getElementById("contactLine").innerHTML = `<strong>💬 Best Ways to Reach Me:</strong> ${state.contact.trim() || defaultContact}`;
 
-        // Render Direct Contact Handle Pills
         const hRow = document.getElementById("handlesRow");
         hRow.innerHTML = "";
         const activeHandles = state.handles.filter(h => h.user.trim());
@@ -1138,10 +770,7 @@
                 copyTextSafe(h.user.trim());
                 el.classList.add("is-copied");
                 hintSpan.textContent = "✓ Copied!";
-                setTimeout(() => {
-                  el.classList.remove("is-copied");
-                  hintSpan.textContent = "📋";
-                }, 1400);
+                setTimeout(() => { el.classList.remove("is-copied"); hintSpan.textContent = "📋"; }, 1400);
               });
             }
 
@@ -1151,7 +780,6 @@
           hRow.style.display = "none";
         }
 
-        // Render Quick Links
         const qRow = document.getElementById("qlinksRow");
         qRow.innerHTML = "";
         const activeLinks = state.qLinks.filter(item => item.label.trim() && item.url.trim());
@@ -1170,7 +798,6 @@
           qRow.style.display = "none";
         }
 
-        // Render Socials Strip
         const socStrip = document.getElementById("socialsStrip");
         const socPills = document.getElementById("socialsPills");
         socPills.innerHTML = "";
@@ -1237,7 +864,6 @@
         populateSelect(inStudioTz, false, "America/New_York");
         populateSelect(inClientTz, true, "auto");
 
-        // Pre-fill default Studio Handles, Quick Links & Socials in Generator
         state.handles[0].plat = "💬 Discord";
         state.handles[0].user = "@ladepardee";
         state.handles[1].plat = "✈️ Telegram";
@@ -1280,18 +906,10 @@
           u.searchParams.set("embed", "1");
           u.searchParams.set("stz", state.stz);
 
-          if (state.ctz !== "auto") {
-            u.searchParams.set("ctz", state.ctz);
-          }
-          if (state.clbl.trim() && state.clbl.trim() !== defaultClientLbl) {
-            u.searchParams.set("clbl", state.clbl.trim());
-          }
-          if (state.asyncText.trim() && state.asyncText.trim() !== defaultAsync) {
-            u.searchParams.set("async", state.asyncText.trim());
-          }
-          if (state.contact.trim() && state.contact.trim() !== defaultContact) {
-            u.searchParams.set("contact", state.contact.trim());
-          }
+          if (state.ctz !== "auto") u.searchParams.set("ctz", state.ctz);
+          if (state.clbl.trim() && state.clbl.trim() !== defaultClientLbl) u.searchParams.set("clbl", state.clbl.trim());
+          if (state.asyncText.trim() && state.asyncText.trim() !== defaultAsync) u.searchParams.set("async", state.asyncText.trim());
+          if (state.contact.trim() && state.contact.trim() !== defaultContact) u.searchParams.set("contact", state.contact.trim());
 
           state.handles.forEach((h, idx) => {
             if (h.user.trim()) {
@@ -1309,15 +927,10 @@
           });
 
           socialCatalog.forEach(s => {
-            if ((state.socials[s.key] || "").trim()) {
-              u.searchParams.set(s.key, state.socials[s.key].trim());
-            }
+            if ((state.socials[s.key] || "").trim()) u.searchParams.set(s.key, state.socials[s.key].trim());
           });
 
-          if (isTrans) {
-            u.searchParams.set("bg", "transparent");
-          }
-
+          if (isTrans) u.searchParams.set("bg", "transparent");
           urlOut.value = u.toString();
         }
 
@@ -1339,12 +952,7 @@
 
         socialCatalog.forEach(s => {
           const inp = document.getElementById(`in_${s.key}`);
-          if (inp) {
-            inp.addEventListener("input", () => {
-              state.socials[s.key] = inp.value;
-              syncUrl();
-            });
-          }
+          if (inp) inp.addEventListener("input", () => { state.socials[s.key] = inp.value; syncUrl(); });
         });
 
         inBg.addEventListener("change", syncUrl);
