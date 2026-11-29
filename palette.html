@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Color Palette Widget</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 6px;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: color 0.2s ease;
+    }
+
+    /* Main Widget Card (Light Mode Default) */
+    .ldp-pal-card {
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 6px 16px rgba(98, 40, 34, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ldp-pal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ldp-pal-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #622822;
+      background-color: #bad37e;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .ldp-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .ldp-pal-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #7a524c;
+    }
+
+    .ldp-theme-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    /* Swatch Grid */
+    .ldp-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+      gap: 10px;
+    }
+
+    .ldp-swatch-btn {
+      appearance: none;
+      background-color: #fffaf4;
+      border: 2px solid #622822;
+      border-radius: 12px;
+      padding: 5px 5px 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #622822;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    .ldp-swatch-btn:hover {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 #f77551;
+      border-color: #f77551;
+    }
+
+    .ldp-swatch-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-swatch-chip {
+      width: 100%;
+      height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(98, 40, 34, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .ldp-swatch-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      width: 100%;
+    }
+
+    .ldp-swatch-name {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #622822;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ldp-swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #523531;
+    }
+
+    /* Dark Mode Overrides */
+    body.dark-mode {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-pal-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-pal-hint {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-swatch-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+      box-shadow: 0 4px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-swatch-btn:hover {
+      border-color: #f77551;
+      box-shadow: 0 3px 0 #f77551;
+    }
+
+    body.dark-mode .ldp-swatch-btn:active {
+      box-shadow: 0 0 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-swatch-chip {
+      border-color: rgba(255, 248, 240, 0.22);
+    }
+
+    body.dark-mode .ldp-swatch-name {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-swatch-hex {
+      color: #d6c3b8;
+    }
+
+    /* Builder Panel (Only visible when opened without ?colors=) */
+    .ldp-builder {
+      margin-top: 14px;
+      background-color: #ffffff;
+      border: 2px dashed #cbb5a2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    body.dark-mode .ldp-builder {
+      background-color: #231b19;
+      border-color: #6e4741;
+    }
+
+    .ldp-builder h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #622822;
+    }
+
+    body.dark-mode .ldp-builder h3 {
+      color: #fff8f0;
+    }
+
+    .ldp-builder p {
+      margin: 0 0 12px 0;
+      font-size: 0.82rem;
+      color: #523531;
+    }
+
+    body.dark-mode .ldp-builder p {
+      color: #d6c3b8;
+    }
+
+    .ldp-b-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-b-input {
+      padding: 7px 10px;
+      border: 1.5px solid #d9c4b1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #2d1714;
+      background: #fffaf4;
+    }
+
+    body.dark-mode .ldp-b-input {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #fff8f0;
+    }
+
+    .ldp-b-color {
+      width: 38px;
+      height: 34px;
+      border: 1.5px solid #622822;
+      border-radius: 8px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .ldp-b-btn {
+      background: #fffaf4;
+      border: 2px solid #622822;
+      color: #622822;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-b-btn {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-b-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-b-btn.primary {
+      background: #f77551;
+      color: #ffffff;
+      border-color: #622822;
+    }
+
+    body.dark-mode .ldp-b-btn.primary {
+      border-color: #9e584f;
+    }
+
+    .ldp-b-del {
+      background: #ffe4dc;
+      border: 1.5px solid #622822;
+      color: #622822;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-url-out {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #bad37e;
+      background: #f7fbee;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-url-out {
+      background: #1b2416;
+      color: #d9efb2;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-pal-card">
+    <div class="ldp-pal-top">
+      <span class="ldp-pal-title" id="palTitle">Project Palette</span>
+      <div class="ldp-top-right">
+        <span class="ldp-pal-hint">Tap to copy HEX</span>
+        <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+    <div class="ldp-swatch-grid" id="swatchGrid"></div>
+  </div>
+
+  <!-- URL Builder (Hidden automatically when ?colors= is present in URL) -->
+  <div class="ldp-builder" id="builderBox" style="display: none;">
+    <h3>🎨 Studio Palette URL Generator</h3>
+    <p>Pick your colors below, then copy the generated link into Notion’s <strong>/embed</strong> block:</p>
+    <div class="ldp-b-row">
+      <input type="text" id="titleInput" class="ldp-b-input" placeholder="Badge Title (e.g., Client Palette)" value="Project Palette" style="flex:1; min-width:180px;" />
+    </div>
+    <div id="colorRows"></div>
+    <div class="ldp-b-row" style="margin-top: 10px;">
+      <button type="button" class="ldp-b-btn" id="addColorBtn">+ Add Swatch</button>
+      <button type="button" class="ldp-b-btn primary" id="copyLinkBtn">📋 Copy Notion Embed Link</button>
+    </div>
+    <input type="text" id="urlOutput" class="ldp-url-out" readonly />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawColors = params.get("colors");
+      const rawNames = params.get("names");
+      const rawTitle = params.get("title");
+      const rawTheme = params.get("theme");
+
+      // Theme Setup (URL override > System Dark Mode > Light)
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      const defaultPalette = [
+        { hex: "FFF8F0", name: "Cream" },
+        { hex: "622822", name: "Terracotta" },
+        { hex: "F77551", name: "Coral" },
+        { hex: "BAD37E", name: "Sage" },
+        { hex: "A59EFD", name: "Periwinkle" }
+      ];
+
+      function cleanHex(str) {
+        let h = (str || "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+        if (h.length === 3) h = h.split("").map(c => c + c).join("");
+        return h.length === 6 ? h : "FFF8F0";
+      }
+
+      function isDark(hex) {
+        const r = parseInt(hex.substr(0, 2), 16);
+        const g = parseInt(hex.substr(2, 2), 16);
+        const b = parseInt(hex.substr(4, 2), 16);
+        return (r * 299 + g * 587 + b * 114) / 1000 < 135;
+      }
+
+      function copyText(text, done) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+
+      let activeItems = defaultPalette;
+      if (rawColors) {
+        const hexArr = rawColors.split(",").map(s => cleanHex(s.trim())).filter(Boolean);
+        const nameArr = rawNames ? rawNames.split(",").map(s => s.trim()) : [];
+        if (hexArr.length) {
+          activeItems = hexArr.map((hex, i) => ({ hex, name: nameArr[i] || "" }));
+        }
+      }
+
+      const titleEl = document.getElementById("palTitle");
+      if (rawTitle !== null) {
+        if (rawTitle.toLowerCase() === "none" || rawTitle.trim() === "") {
+          titleEl.style.display = "none";
+        } else {
+          titleEl.textContent = rawTitle;
+        }
+      }
+
+      const grid = document.getElementById("swatchGrid");
+
+      function renderSwatches(items) {
+        grid.innerHTML = "";
+        items.forEach(item => {
+          const fullHex = "#" + item.hex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ldp-swatch-btn";
+          btn.title = `Copy ${fullHex}`;
+
+          const chip = document.createElement("div");
+          chip.className = "ldp-swatch-chip";
+          chip.style.backgroundColor = fullHex;
+          chip.style.color = isDark(item.hex) ? "#FFF8F0" : "#622822";
+
+          const meta = document.createElement("div");
+          meta.className = "ldp-swatch-meta";
+          if (item.name) {
+            const n = document.createElement("span");
+            n.className = "ldp-swatch-name";
+            n.textContent = item.name;
+            meta.appendChild(n);
+          }
+          const h = document.createElement("span");
+          h.className = "ldp-swatch-hex";
+          h.textContent = fullHex;
+          meta.appendChild(h);
+
+          btn.appendChild(chip);
+          btn.appendChild(meta);
+
+          btn.addEventListener("click", () => {
+            copyText(fullHex, () => {
+              chip.textContent = "Copied! ✓";
+              setTimeout(() => { chip.textContent = ""; }, 1100);
+            });
+          });
+
+          grid.appendChild(btn);
+        });
+      }
+
+      renderSwatches(activeItems);
+
+      // Show URL Builder if no ?colors= param is present
+      if (!rawColors) {
+        const builderBox = document.getElementById("builderBox");
+        const colorRows = document.getElementById("colorRows");
+        const titleInput = document.getElementById("titleInput");
+        const urlOutput = document.getElementById("urlOutput");
+        const addBtn = document.getElementById("addColorBtn");
+        const copyBtn = document.getElementById("copyLinkBtn");
+
+        builderBox.style.display = "block";
+        let state = JSON.parse(JSON.stringify(defaultPalette));
+
+        function syncBuilder() {
+          renderSwatches(state);
+          titleEl.style.display = titleInput.value.trim() ? "inline-block" : "none";
+          titleEl.textContent = titleInput.value.trim();
+
+          const base = window.location.origin + window.location.pathname;
+          const u = new URL(base);
+          u.searchParams.set("colors", state.map(s => s.hex).join(","));
+          if (state.some(s => s.name)) {
+            u.searchParams.set("names", state.map(s => s.name).join(","));
+          }
+          if (titleInput.value.trim() && titleInput.value.trim() !== "Project Palette") {
+            u.searchParams.set("title", titleInput.value.trim());
+          }
+          urlOutput.value = u.toString();
+        }
+
+        function renderRows() {
+          colorRows.innerHTML = "";
+          state.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "ldp-b-row";
+
+            const picker = document.createElement("input");
+            picker.type = "color";
+            picker.className = "ldp-b-color";
+            picker.value = "#" + item.hex;
+
+            const hexIn = document.createElement("input");
+            hexIn.type = "text";
+            hexIn.className = "ldp-b-input";
+            hexIn.style.width = "88px";
+            hexIn.value = "#" + item.hex;
+
+            const nameIn = document.createElement("input");
+            nameIn.type = "text";
+            nameIn.className = "ldp-b-input";
+            nameIn.style.flex = "1";
+            nameIn.style.minWidth = "100px";
+            nameIn.placeholder = "Optional label";
+            nameIn.value = item.name;
+
+            picker.addEventListener("input", () => {
+              state[idx].hex = cleanHex(picker.value);
+              hexIn.value = "#" + state[idx].hex;
+              syncBuilder();
+            });
+
+            hexIn.addEventListener("change", () => {
+              state[idx].hex = cleanHex(hexIn.value);
+              hexIn.value = "#" + state[idx].hex;
+              picker.value = "#" + state[idx].hex;
+              syncBuilder();
+            });
+
+            nameIn.addEventListener("input", () => {
+              state[idx].name = nameIn.value;
+              syncBuilder();
+            });
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "ldp-b-del";
+            del.textContent = "✕";
+            del.addEventListener("click", () => {
+              if (state.length > 1) {
+                state.splice(idx, 1);
+                renderRows();
+                syncBuilder();
+              }
+            });
+
+            row.append(picker, hexIn, nameIn, del);
+            colorRows.appendChild(row);
+          });
+        }
+
+        titleInput.addEventListener("input", syncBuilder);
+        addBtn.addEventListener("click", () => {
+          state.push({ hex: "F77551", name: "" });
+          renderRows();
+          syncBuilder();
+        });
+
+        copyBtn.addEventListener("click", () => {
+          copyText(urlOutput.value, () => {
+            copyBtn.textContent = "✅ Link Copied!";
+            setTimeout(() => { copyBtn.textContent = "📋 Copy Notion Embed Link"; }, 1500);
+          });
+        });
+
+        renderRows();
+        syncBuilder();
+      }
+    })();
+  </script>
+</body>
+</html>
