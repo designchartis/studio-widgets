@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Final Deliverables Vault</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 4px;
+    }
+
+    /* Stretch cleanly in Notion while allowing safe scroll on narrow mobile frames */
+    html.is-embed,
+    body.is-embed {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .ldp-vault-card {
+      width: 100%;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: clamp(13px, 2.2vw, 18px);
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.8vh, 14px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.is-embed .ldp-vault-card {
+      min-height: 100%;
+    }
+
+    /* Top Bar */
+    .ldp-vault-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .ldp-vault-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-vault-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ebe9fe;
+      color: #4e58af;
+      border: 1.5px solid #622822;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .ldp-vault-badge.is-balance {
+      background-color: #ffe4dc;
+      color: #622822;
+    }
+
+    .ldp-vault-badge.is-unlocked {
+      background-color: #bad37e;
+      color: #622822;
+    }
+
+    .ldp-lic-pill {
+      display: inline-block;
+      background-color: #fffaf4;
+      color: #622822;
+      border: 1.5px solid #cbb5a2;
+      font-weight: 800;
+      font-size: 0.69rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ldp-theme-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    /* Main Vault Box */
+    .ldp-vault-body {
+      background-color: #ffffff;
+      border: 1.5px solid #eadbc8;
+      border-radius: 13px;
+      padding: clamp(12px, 2vh, 16px) 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      flex: 1;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ldp-vault-card.state-locked .ldp-vault-body {
+      border-style: dashed;
+      border-color: #cbb5a2;
+    }
+
+    .ldp-vault-title {
+      margin: 0 0 4px 0;
+      font-size: clamp(0.98rem, 1.9vw, 1.15rem);
+      font-weight: 800;
+      color: #622822;
+    }
+
+    .ldp-vault-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #422926;
+    }
+
+    /* Included Formats Pills */
+    .ldp-formats-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ldp-fmt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #fff8f0;
+      border: 1.5px solid #e6d5c3;
+      color: #622822;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    /* Action Buttons Row */
+    .ldp-vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .ldp-vbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 2px solid #622822;
+      box-shadow: 0 3px 0 #622822;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .ldp-vbtn.is-sage {
+      background-color: #bad37e;
+      color: #622822;
+    }
+
+    .ldp-vbtn.is-sage:hover {
+      background-color: #aac768;
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    .ldp-vbtn.is-coral {
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-vbtn.is-coral:hover {
+      background-color: #e05e3a;
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    .ldp-vbtn.is-cream {
+      background-color: #fffaf4;
+      color: #622822;
+    }
+
+    .ldp-vbtn.is-cream:hover {
+      background-color: #fff3eb;
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    .ldp-vbtn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    /* Bottom Care / Backup Strip */
+    .ldp-vault-note {
+      flex-shrink: 0;
+      background-color: #fff3eb;
+      border: 1.5px dashed #f77551;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: #422926;
+    }
+
+    .ldp-vault-note strong {
+      color: #622822;
+    }
+
+    @media (max-width: 540px) {
+      .ldp-vbtn {
+        width: 100%;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-vault-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-vault-badge {
+      border-color: #140e0d;
+    }
+
+    body.dark-mode .ldp-lic-pill {
+      background-color: #2f2421;
+      border-color: #5c423c;
+      color: #e6d6cc;
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-vault-body {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-vault-card.state-locked .ldp-vault-body {
+      border-color: #6e4741;
+    }
+
+    body.dark-mode .ldp-vault-title {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-vault-desc {
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-fmt-pill {
+      background-color: #231b19;
+      border-color: #5c423c;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-vbtn {
+      border-color: #140e0d;
+      box-shadow: 0 3px 0 #140e0d;
+    }
+
+    body.dark-mode .ldp-vbtn.is-cream {
+      background-color: #3a2d29;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-vault-note {
+      background-color: #382824;
+      border-color: #f77551;
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-vault-note strong {
+      color: #fff8f0;
+    }
+
+    /* URL Builder Panel */
+    .ldp-builder {
+      max-width: 740px;
+      margin: 14px auto;
+      background-color: #ffffff;
+      border: 2px dashed #cbb5a2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    body.dark-mode .ldp-builder {
+      background-color: #231b19;
+      border-color: #6e4741;
+    }
+
+    .ldp-builder h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #622822;
+    }
+
+    body.dark-mode .ldp-builder h3 {
+      color: #fff8f0;
+    }
+
+    .ldp-builder p {
+      margin: 0 0 12px 0;
+      font-size: 0.82rem;
+      color: #523531;
+    }
+
+    body.dark-mode .ldp-builder p {
+      color: #d6c3b8;
+    }
+
+    .ldp-state-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .ldp-state-pick {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 10px;
+      border: 1.5px solid #622822;
+      border-radius: 9px;
+      background: #fffaf4;
+      color: #622822;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.dark-mode .ldp-state-pick {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+    }
+
+    .ldp-state-pick.active {
+      background: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-b-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ldp-b-group {
+      margin-bottom: 10px;
+    }
+
+    .ldp-b-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #622822;
+      margin-bottom: 4px;
+    }
+
+    body.dark-mode .ldp-b-group label {
+      color: #fff8f0;
+    }
+
+    .ldp-b-input, .ldp-b-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid #d9c4b1;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-family: inherit;
+      color: #2d1714;
+      background: #fffaf4;
+    }
+
+    body.dark-mode .ldp-b-input,
+    body.dark-mode .ldp-b-select {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #fff8f0;
+    }
+
+    .ldp-copy-btn {
+      margin-top: 4px;
+      background: #f77551;
+      color: #ffffff;
+      border: 2px solid #622822;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-copy-btn {
+      border-color: #9e584f;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-copy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-url-out {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #bad37e;
+      background: #f7fbee;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-url-out {
+      background: #1b2416;
+      color: #d9efb2;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-vault-card state-locked" id="vaultCard">
+    <!-- Top Bar -->
+    <div class="ldp-vault-top">
+      <div class="ldp-vault-pills">
+        <span class="ldp-vault-badge" id="vaultBadge">🔒 Final Deliverables Vault • In Progress</span>
+        <span class="ldp-lic-pill">✨ 100% Human-Made • Commercial Merch License</span>
+      </div>
+      <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <!-- Main Vault Body -->
+    <div class="ldp-vault-body">
+      <div>
+        <h3 class="ldp-vault-title" id="vaultTitle">📦 Your Finished Files Will Unlock Right Here</h3>
+        <p class="ldp-vault-desc" id="vaultDesc">
+          Once our revisions wrap up and any remaining balance is completed, your organized high-resolution Google Drive folder will unlock here for instant download!
+        </p>
+      </div>
+
+      <!-- Format Pills -->
+      <div class="ldp-formats-wrap" id="formatsWrap"></div>
+
+      <!-- Action Buttons (Shown in Balance / Unlocked states) -->
+      <div class="ldp-vault-actions" id="vaultActions" style="display: none;"></div>
+    </div>
+
+    <!-- Bottom Care / Backup Tip -->
+    <div class="ldp-vault-note" id="vaultNote">
+      <strong>💡 Backup Tip:</strong> Once unlocked, be sure to download a copy of your files to your own device or cloud drive for safekeeping!
+    </div>
+  </div>
+
+  <!-- URL Builder (Hidden automatically when query params are present) -->
+  <div class="ldp-builder" id="vaultBuilder" style="display: none;">
+    <h3>📦 Final Deliverables Vault URL Generator</h3>
+    <p>Start with <strong>Locked (In Progress)</strong> for your master template, then switch to <strong>Unlocked</strong> when the project wraps up:</p>
+
+    <div class="ldp-b-group">
+      <label>Vault Status</label>
+      <div class="ldp-state-btns" id="statusPicker">
+        <button type="button" class="ldp-state-pick active" data-st="locked">🔒 1. In Progress (Locked)</button>
+        <button type="button" class="ldp-state-pick" data-st="balance">⏳ 2. Awaiting Final Balance</button>
+        <button type="button" class="ldp-state-pick" data-st="unlocked">🎉 3. Unlocked &amp; Ready</button>
+      </div>
+    </div>
+
+    <div class="ldp-b-grid" id="driveRow" style="display: none;">
+      <div class="ldp-b-group">
+        <label>Final Folder Button Label</label>
+        <input type="text" id="inDriveLbl" class="ldp-b-input" value="📦 Open Final Google Drive Folder" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Google Drive Final Folder URL</label>
+        <input type="url" id="inDriveUrl" class="ldp-b-input" placeholder="https://drive.google.com/drive/folders/..." />
+      </div>
+    </div>
+
+    <div class="ldp-b-grid" id="payRow" style="display: none;">
+      <div class="ldp-b-group">
+        <label>Balance Button Label</label>
+        <input type="text" id="inPayLbl" class="ldp-b-input" value="💳 Complete Final Balance to Unlock" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Invoice / Final Balance URL</label>
+        <input type="url" id="inPayUrl" class="ldp-b-input" placeholder="https://..." />
+      </div>
+    </div>
+
+    <div class="ldp-b-grid">
+      <div class="ldp-b-group">
+        <label>Optional Second Button Label (ReadMe / Guide)</label>
+        <input type="text" id="inGuideLbl" class="ldp-b-input" value="📄 ReadMe & Upload Guide" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Optional Second Button URL (Leave blank to hide)</label>
+        <input type="url" id="inGuideUrl" class="ldp-b-input" placeholder="https://..." />
+      </div>
+    </div>
+
+    <div class="ldp-b-group">
+      <label>Included Formats (Separate with commas)</label>
+      <input type="text" id="inFormats" class="ldp-b-input" value="🖼️ Transparent PNGs, 🎞️ Animated GIFs, 🖨️ Print-Ready Vectors" />
+    </div>
+
+    <div class="ldp-b-grid">
+      <div class="ldp-b-group">
+        <label>Bottom Tip / Delivery Note</label>
+        <input type="text" id="inNote" class="ldp-b-input" value="Once unlocked, be sure to download a copy of your files to your own device or cloud drive for safekeeping!" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Outer Corner Backdrop</label>
+        <select id="inBg" class="ldp-b-select">
+          <option value="notion">Match Notion Page (Dark #191919 / Light #FFFFFF)</option>
+          <option value="transparent">Transparent</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="ldp-copy-btn" id="copyVaultBtn">📋 Copy Notion Embed Link</button>
+    <input type="text" id="vaultUrlOut" class="ldp-url-out" readonly />
+  </div>
+
+  <script>
+    (function () {
+      const defaults = {
+        driveLbl: "📦 Open Final Google Drive Folder",
+        payLbl: "💳 Complete Final Balance to Unlock",
+        guideLbl: "📄 ReadMe & Upload Guide",
+        formats: "🖼️ Transparent PNGs, 🎞️ Animated GIFs, 🖨️ Print-Ready Vectors",
+        note: "Once unlocked, be sure to download a copy of your files to your own device or cloud drive for safekeeping!"
+      };
+
+      const presets = {
+        locked: {
+          badge: "🔒 Final Deliverables Vault • In Progress",
+          badgeClass: "",
+          cardClass: "state-locked",
+          title: "📦 Your Finished Files Will Unlock Right Here",
+          desc: "Once our revisions wrap up and any remaining balance is completed, your organized high-resolution Google Drive folder will unlock here for instant download!"
+        },
+        balance: {
+          badge: "⏳ Final Files Packed • Awaiting Balance",
+          badgeClass: "is-balance",
+          cardClass: "state-balance",
+          title: "✨ Your Artwork Is Finished & Ready to Unlock!",
+          desc: "All final exports are packaged and ready to go. Once your remaining invoice balance clears, the direct download folder will unlock right here!"
+        },
+        unlocked: {
+          badge: "🎉 Vault Unlocked • Ready for Download",
+          badgeClass: "is-unlocked",
+          cardClass: "state-unlocked",
+          title: "🎉 Your Final Studio Files Are Ready!",
+          desc: "Thank you so much for creating with LaDeParDee Studio! Tap the button below to open your organized final folder and grab your ready-to-use files."
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const hasParams = params.has("embed") || params.has("st") || params.has("driveUrl") || params.has("formats");
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+
+      if (hasParams) {
+        document.documentElement.classList.add("is-embed");
+        document.body.classList.add("is-embed");
+      }
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Theme Setup
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      const validStates = ["locked", "balance", "unlocked"];
+      const rawSt = params.get("st") || "locked";
+
+      const state = {
+        st: validStates.includes(rawSt) ? rawSt : "locked",
+        driveLbl: params.get("driveLbl") || defaults.driveLbl,
+        driveUrl: params.get("driveUrl") || "",
+        payLbl: params.get("payLbl") || defaults.payLbl,
+        payUrl: params.get("payUrl") || "",
+        guideLbl: params.get("guideLbl") || defaults.guideLbl,
+        guideUrl: params.get("guideUrl") || "",
+        formats: params.get("formats") !== null ? params.get("formats") : defaults.formats,
+        note: params.get("note") !== null ? params.get("note") : defaults.note
+      };
+
+      function renderVault() {
+        const info = presets[state.st] || presets.locked;
+        const card = document.getElementById("vaultCard");
+        card.className = "ldp-vault-card " + info.cardClass;
+
+        const badge = document.getElementById("vaultBadge");
+        badge.className = "ldp-vault-badge " + info.badgeClass;
+        badge.textContent = info.badge;
+
+        document.getElementById("vaultTitle").textContent = info.title;
+        document.getElementById("vaultDesc").textContent = info.desc;
+
+        // Render Format Pills
+        const fmtWrap = document.getElementById("formatsWrap");
+        fmtWrap.innerHTML = "";
+        const items = state.formats.split(",").map(s => s.trim()).filter(Boolean);
+        if (items.length > 0) {
+          fmtWrap.style.display = "flex";
+          items.forEach(txt => {
+            const span = document.createElement("span");
+            span.className = "ldp-fmt-pill";
+            span.textContent = txt;
+            fmtWrap.appendChild(span);
+          });
+        } else {
+          fmtWrap.style.display = "none";
+        }
+
+        // Render Action Buttons
+        const actWrap = document.getElementById("vaultActions");
+        actWrap.innerHTML = "";
+        const btns = [];
+
+        if (state.st === "unlocked" && state.driveUrl.trim()) {
+          btns.push({
+            label: state.driveLbl.trim() || defaults.driveLbl,
+            url: state.driveUrl.trim(),
+            cls: "is-sage"
+          });
+        } else if (state.st === "balance" && state.payUrl.trim()) {
+          btns.push({
+            label: state.payLbl.trim() || defaults.payLbl,
+            url: state.payUrl.trim(),
+            cls: "is-coral"
+          });
+        }
+
+        if (state.guideUrl.trim()) {
+          btns.push({
+            label: state.guideLbl.trim() || defaults.guideLbl,
+            url: state.guideUrl.trim(),
+            cls: "is-cream"
+          });
+        }
+
+        if (btns.length > 0) {
+          actWrap.style.display = "flex";
+          btns.forEach(b => {
+            const a = document.createElement("a");
+            a.className = "ldp-vbtn " + b.cls;
+            a.href = b.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = b.label;
+            actWrap.appendChild(a);
+          });
+        } else {
+          actWrap.style.display = "none";
+        }
+
+        const noteEl = document.getElementById("vaultNote");
+        if (state.note.trim()) {
+          noteEl.style.display = "block";
+          noteEl.innerHTML = `<strong>💡 Backup Tip:</strong> ${state.note.trim()}`;
+        } else {
+          noteEl.style.display = "none";
+        }
+      }
+
+      renderVault();
+
+      if (!hasParams) {
+        const builder = document.getElementById("vaultBuilder");
+        const driveRow = document.getElementById("driveRow");
+        const payRow = document.getElementById("payRow");
+        const inDriveLbl = document.getElementById("inDriveLbl");
+        const inDriveUrl = document.getElementById("inDriveUrl");
+        const inPayLbl = document.getElementById("inPayLbl");
+        const inPayUrl = document.getElementById("inPayUrl");
+        const inGuideLbl = document.getElementById("inGuideLbl");
+        const inGuideUrl = document.getElementById("inGuideUrl");
+        const inFormats = document.getElementById("inFormats");
+        const inNote = document.getElementById("inNote");
+        const inBg = document.getElementById("inBg");
+        const urlOut = document.getElementById("vaultUrlOut");
+        const copyBtn = document.getElementById("copyVaultBtn");
+
+        builder.style.display = "block";
+
+        function syncBuilderVisibility() {
+          driveRow.style.display = state.st === "unlocked" ? "grid" : "none";
+          payRow.style.display = state.st === "balance" ? "grid" : "none";
+        }
+
+        function syncUrl() {
+          syncBuilderVisibility();
+          renderVault();
+
+          const isTrans = inBg.value === "transparent";
+          document.documentElement.classList.toggle("bg-transparent", isTrans);
+          document.body.classList.toggle("bg-transparent", isTrans);
+
+          const u = new URL(window.location.origin + window.location.pathname);
+          u.searchParams.set("embed", "1");
+          u.searchParams.set("st", state.st);
+
+          if (state.st === "unlocked" && state.driveUrl.trim()) {
+            if (state.driveLbl.trim() && state.driveLbl.trim() !== defaults.driveLbl) {
+              u.searchParams.set("driveLbl", state.driveLbl.trim());
+            }
+            u.searchParams.set("driveUrl", state.driveUrl.trim());
+          }
+
+          if (state.st === "balance" && state.payUrl.trim()) {
+            if (state.payLbl.trim() && state.payLbl.trim() !== defaults.payLbl) {
+              u.searchParams.set("payLbl", state.payLbl.trim());
+            }
+            u.searchParams.set("payUrl", state.payUrl.trim());
+          }
+
+          if (state.guideUrl.trim()) {
+            if (state.guideLbl.trim() && state.guideLbl.trim() !== defaults.guideLbl) {
+              u.searchParams.set("guideLbl", state.guideLbl.trim());
+            }
+            u.searchParams.set("guideUrl", state.guideUrl.trim());
+          }
+
+          if (state.formats.trim() !== defaults.formats) {
+            u.searchParams.set("formats", state.formats.trim());
+          }
+
+          if (state.note.trim() !== defaults.note) {
+            u.searchParams.set("note", state.note.trim());
+          }
+
+          if (isTrans) {
+            u.searchParams.set("bg", "transparent");
+          }
+
+          urlOut.value = u.toString();
+        }
+
+        document.querySelectorAll(".ldp-state-pick").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.st = btn.dataset.st;
+            document.querySelectorAll(".ldp-state-pick").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            syncUrl();
+          });
+        });
+
+        inDriveLbl.addEventListener("input", () => { state.driveLbl = inDriveLbl.value; syncUrl(); });
+        inDriveUrl.addEventListener("input", () => { state.driveUrl = inDriveUrl.value; syncUrl(); });
+        inPayLbl.addEventListener("input", () => { state.payLbl = inPayLbl.value; syncUrl(); });
+        inPayUrl.addEventListener("input", () => { state.payUrl = inPayUrl.value; syncUrl(); });
+        inGuideLbl.addEventListener("input", () => { state.guideLbl = inGuideLbl.value; syncUrl(); });
+        inGuideUrl.addEventListener("input", () => { state.guideUrl = inGuideUrl.value; syncUrl(); });
+        inFormats.addEventListener("input", () => { state.formats = inFormats.value; syncUrl(); });
+        inNote.addEventListener("input", () => { state.note = inNote.value; syncUrl(); });
+        inBg.addEventListener("change", syncUrl);
+
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(urlOut.value);
+          } else {
+            urlOut.select();
+            document.execCommand("copy");
+          }
+          copyBtn.textContent = "✅ Link Copied!";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy Notion Embed Link"; }, 1500);
+        });
+
+        syncUrl();
+      }
+    })();
+  </script>
+</body>
+</html>
