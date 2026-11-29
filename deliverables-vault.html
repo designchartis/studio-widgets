@@ -18,15 +18,27 @@
     }
 
     body {
-      padding: 4px;
+      padding: 3px;
     }
 
-    /* Stretch cleanly in Notion while allowing safe scroll on narrow mobile frames */
     html.is-embed,
     body.is-embed {
       height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(98, 40, 34, 0.28) transparent;
+    }
+
+    html.is-embed::-webkit-scrollbar,
+    body.is-embed::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    html.is-embed::-webkit-scrollbar-thumb,
+    body.is-embed::-webkit-scrollbar-thumb {
+      background: rgba(98, 40, 34, 0.28);
+      border-radius: 999px;
     }
 
     .ldp-vault-card {
@@ -34,12 +46,12 @@
       background-color: #fff8f0;
       border: 2px solid #622822;
       border-radius: 16px;
-      padding: clamp(13px, 2.2vw, 18px);
+      padding: 12px 15px;
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(10px, 1.8vh, 14px);
+      gap: 9px;
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -47,12 +59,11 @@
       min-height: 100%;
     }
 
-    /* Top Bar */
     .ldp-vault-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -60,22 +71,22 @@
     .ldp-vault-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .ldp-vault-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background-color: #ebe9fe;
       color: #4e58af;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 11px;
+      letter-spacing: 0.5px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
@@ -95,8 +106,8 @@
       color: #622822;
       border: 1.5px solid #cbb5a2;
       font-weight: 800;
-      font-size: 0.69rem;
-      padding: 3px 10px;
+      font-size: 0.67rem;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
@@ -105,10 +116,10 @@
       background: #fffaf4;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       padding: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -124,16 +135,15 @@
       border-color: #f77551;
     }
 
-    /* Main Vault Box */
     .ldp-vault-body {
       background-color: #ffffff;
       border: 1.5px solid #eadbc8;
-      border-radius: 13px;
-      padding: clamp(12px, 2vh, 16px) 15px;
+      border-radius: 12px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 11px;
+      gap: 9px;
       flex: 1;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
@@ -144,25 +154,24 @@
     }
 
     .ldp-vault-title {
-      margin: 0 0 4px 0;
-      font-size: clamp(0.98rem, 1.9vw, 1.15rem);
+      margin: 0 0 3px 0;
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
       font-weight: 800;
       color: #622822;
     }
 
     .ldp-vault-desc {
       margin: 0;
-      font-size: 0.82rem;
-      line-height: 1.45;
+      font-size: 0.8rem;
+      line-height: 1.4;
       color: #422926;
     }
 
-    /* Included Formats Pills */
     .ldp-formats-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .ldp-fmt-pill {
@@ -172,17 +181,16 @@
       background-color: #fff8f0;
       border: 1.5px solid #e6d5c3;
       color: #622822;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 8px;
+      padding: 2px 8px;
+      border-radius: 7px;
     }
 
-    /* Action Buttons Row */
     .ldp-vault-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -193,301 +201,88 @@
       gap: 6px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.8rem;
-      padding: 8px 15px;
-      border-radius: 10px;
+      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 9px;
       border: 2px solid #622822;
       box-shadow: 0 3px 0 #622822;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
 
-    .ldp-vbtn.is-sage {
-      background-color: #bad37e;
-      color: #622822;
-    }
+    .ldp-vbtn.is-sage { background-color: #bad37e; color: #622822; }
+    .ldp-vbtn.is-sage:hover { background-color: #aac768; transform: translateY(1px); box-shadow: 0 2px 0 #622822; }
+    .ldp-vbtn.is-coral { background-color: #f77551; color: #ffffff; }
+    .ldp-vbtn.is-coral:hover { background-color: #e05e3a; transform: translateY(1px); box-shadow: 0 2px 0 #622822; }
+    .ldp-vbtn.is-cream { background-color: #fffaf4; color: #622822; }
+    .ldp-vbtn.is-cream:hover { background-color: #fff3eb; transform: translateY(1px); box-shadow: 0 2px 0 #622822; }
+    .ldp-vbtn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
 
-    .ldp-vbtn.is-sage:hover {
-      background-color: #aac768;
-      transform: translateY(1px);
-      box-shadow: 0 2px 0 #622822;
-    }
-
-    .ldp-vbtn.is-coral {
-      background-color: #f77551;
-      color: #ffffff;
-    }
-
-    .ldp-vbtn.is-coral:hover {
-      background-color: #e05e3a;
-      transform: translateY(1px);
-      box-shadow: 0 2px 0 #622822;
-    }
-
-    .ldp-vbtn.is-cream {
-      background-color: #fffaf4;
-      color: #622822;
-    }
-
-    .ldp-vbtn.is-cream:hover {
-      background-color: #fff3eb;
-      transform: translateY(1px);
-      box-shadow: 0 2px 0 #622822;
-    }
-
-    .ldp-vbtn:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    /* Bottom Care / Backup Strip */
     .ldp-vault-note {
       flex-shrink: 0;
       background-color: #fff3eb;
       border: 1.5px dashed #f77551;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.76rem;
-      line-height: 1.38;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      line-height: 1.35;
       color: #422926;
     }
 
-    .ldp-vault-note strong {
-      color: #622822;
-    }
+    .ldp-vault-note strong { color: #622822; }
 
     @media (max-width: 540px) {
-      .ldp-vbtn {
-        width: 100%;
-      }
+      .ldp-vault-card { padding: 10px 11px; gap: 7px; }
+      .ldp-vault-body { padding: 9px 10px; gap: 7px; }
+      .ldp-vault-title { font-size: 0.9rem; }
+      .ldp-vault-desc { font-size: 0.75rem; line-height: 1.35; }
+      .ldp-fmt-pill { font-size: 0.65rem; padding: 2px 7px; }
+      .ldp-vault-note { font-size: 0.7rem; padding: 5px 8px; }
+      .ldp-vbtn { width: 100%; font-size: 0.75rem; padding: 6px 12px; }
     }
 
-    /* Dark Mode Overrides (Matches Notion #191919 Canvas) */
-    html.dark-mode,
-    body.dark-mode {
-      background-color: #191919;
-      color: #fff8f0;
-    }
-
-    html.bg-transparent,
-    body.bg-transparent {
-      background-color: transparent !important;
-    }
-
-    body.dark-mode .ldp-vault-card {
-      background-color: #231b19;
-      border-color: #9e584f;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    body.dark-mode .ldp-vault-badge {
-      border-color: #140e0d;
-    }
-
-    body.dark-mode .ldp-lic-pill {
-      background-color: #2f2421;
-      border-color: #5c423c;
-      color: #e6d6cc;
-    }
-
-    body.dark-mode .ldp-theme-btn {
-      background-color: #2f2421;
-      border-color: #9e584f;
-    }
-
-    body.dark-mode .ldp-vault-body {
-      background-color: #2f2421;
-      border-color: #4d3934;
-    }
-
-    body.dark-mode .ldp-vault-card.state-locked .ldp-vault-body {
-      border-color: #6e4741;
-    }
-
-    body.dark-mode .ldp-vault-title {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-vault-desc {
-      color: #efe2d8;
-    }
-
-    body.dark-mode .ldp-fmt-pill {
-      background-color: #231b19;
-      border-color: #5c423c;
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-vbtn {
-      border-color: #140e0d;
-      box-shadow: 0 3px 0 #140e0d;
-    }
-
-    body.dark-mode .ldp-vbtn.is-cream {
-      background-color: #3a2d29;
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-vault-note {
-      background-color: #382824;
-      border-color: #f77551;
-      color: #efe2d8;
-    }
-
-    body.dark-mode .ldp-vault-note strong {
-      color: #fff8f0;
-    }
+    /* Dark Mode Overrides */
+    html.dark-mode, body.dark-mode { background-color: #191919; color: #fff8f0; }
+    html.bg-transparent, body.bg-transparent { background-color: transparent !important; }
+    body.dark-mode .ldp-vault-card { background-color: #231b19; border-color: #9e584f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    body.dark-mode .ldp-vault-badge { border-color: #140e0d; }
+    body.dark-mode .ldp-lic-pill { background-color: #2f2421; border-color: #5c423c; color: #e6d6cc; }
+    body.dark-mode .ldp-theme-btn { background-color: #2f2421; border-color: #9e584f; }
+    body.dark-mode .ldp-vault-body { background-color: #2f2421; border-color: #4d3934; }
+    body.dark-mode .ldp-vault-card.state-locked .ldp-vault-body { border-color: #6e4741; }
+    body.dark-mode .ldp-vault-title { color: #fff8f0; }
+    body.dark-mode .ldp-vault-desc { color: #efe2d8; }
+    body.dark-mode .ldp-fmt-pill { background-color: #231b19; border-color: #5c423c; color: #fff8f0; }
+    body.dark-mode .ldp-vbtn { border-color: #140e0d; box-shadow: 0 3px 0 #140e0d; }
+    body.dark-mode .ldp-vbtn.is-cream { background-color: #3a2d29; color: #fff8f0; }
+    body.dark-mode .ldp-vault-note { background-color: #382824; border-color: #f77551; color: #efe2d8; }
+    body.dark-mode .ldp-vault-note strong { color: #fff8f0; }
 
     /* URL Builder Panel */
-    .ldp-builder {
-      max-width: 740px;
-      margin: 14px auto;
-      background-color: #ffffff;
-      border: 2px dashed #cbb5a2;
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    body.dark-mode .ldp-builder {
-      background-color: #231b19;
-      border-color: #6e4741;
-    }
-
-    .ldp-builder h3 {
-      margin: 0 0 4px 0;
-      font-size: 1rem;
-      color: #622822;
-    }
-
-    body.dark-mode .ldp-builder h3 {
-      color: #fff8f0;
-    }
-
-    .ldp-builder p {
-      margin: 0 0 12px 0;
-      font-size: 0.82rem;
-      color: #523531;
-    }
-
-    body.dark-mode .ldp-builder p {
-      color: #d6c3b8;
-    }
-
-    .ldp-state-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .ldp-state-pick {
-      flex: 1;
-      min-width: 150px;
-      padding: 8px 10px;
-      border: 1.5px solid #622822;
-      border-radius: 9px;
-      background: #fffaf4;
-      color: #622822;
-      font-size: 0.77rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    body.dark-mode .ldp-state-pick {
-      background: #2f2421;
-      border-color: #9e584f;
-      color: #fff8f0;
-    }
-
-    .ldp-state-pick.active {
-      background: #f77551;
-      color: #ffffff;
-    }
-
-    .ldp-b-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group {
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #622822;
-      margin-bottom: 4px;
-    }
-
-    body.dark-mode .ldp-b-group label {
-      color: #fff8f0;
-    }
-
-    .ldp-b-input, .ldp-b-select {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1.5px solid #d9c4b1;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      font-family: inherit;
-      color: #2d1714;
-      background: #fffaf4;
-    }
-
-    body.dark-mode .ldp-b-input,
-    body.dark-mode .ldp-b-select {
-      background: #2f2421;
-      border-color: #6e4741;
-      color: #fff8f0;
-    }
-
-    .ldp-copy-btn {
-      margin-top: 4px;
-      background: #f77551;
-      color: #ffffff;
-      border: 2px solid #622822;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #622822;
-    }
-
-    body.dark-mode .ldp-copy-btn {
-      border-color: #9e584f;
-      box-shadow: 0 3px 0 #120c0b;
-    }
-
-    .ldp-copy-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    .ldp-url-out {
-      margin-top: 8px;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1.5px solid #bad37e;
-      background: #f7fbee;
-      font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-url-out {
-      background: #1b2416;
-      color: #d9efb2;
-    }
+    .ldp-builder { max-width: 740px; margin: 14px auto; background-color: #ffffff; border: 2px dashed #cbb5a2; border-radius: 16px; padding: 16px; }
+    body.dark-mode .ldp-builder { background-color: #231b19; border-color: #6e4741; }
+    .ldp-builder h3 { margin: 0 0 4px 0; font-size: 1rem; color: #622822; }
+    body.dark-mode .ldp-builder h3 { color: #fff8f0; }
+    .ldp-builder p { margin: 0 0 12px 0; font-size: 0.82rem; color: #523531; }
+    body.dark-mode .ldp-builder p { color: #d6c3b8; }
+    .ldp-state-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .ldp-state-pick { flex: 1; min-width: 150px; padding: 8px 10px; border: 1.5px solid #622822; border-radius: 9px; background: #fffaf4; color: #622822; font-size: 0.77rem; font-weight: 800; cursor: pointer; }
+    body.dark-mode .ldp-state-pick { background: #2f2421; border-color: #9e584f; color: #fff8f0; }
+    .ldp-state-pick.active { background: #f77551; color: #ffffff; }
+    .ldp-b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ldp-b-group { margin-bottom: 10px; }
+    .ldp-b-group label { display: block; font-size: 0.74rem; font-weight: 800; color: #622822; margin-bottom: 4px; }
+    body.dark-mode .ldp-b-group label { color: #fff8f0; }
+    .ldp-b-input, .ldp-b-select { width: 100%; padding: 7px 10px; border: 1.5px solid #d9c4b1; border-radius: 8px; font-size: 0.81rem; font-family: inherit; color: #2d1714; background: #fffaf4; }
+    body.dark-mode .ldp-b-input, body.dark-mode .ldp-b-select { background: #2f2421; border-color: #6e4741; color: #fff8f0; }
+    .ldp-copy-btn { margin-top: 4px; background: #f77551; color: #ffffff; border: 2px solid #622822; font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #622822; }
+    body.dark-mode .ldp-copy-btn { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
+    .ldp-copy-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
+    .ldp-url-out { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #bad37e; background: #f7fbee; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #2d1714; }
+    body.dark-mode .ldp-url-out { background: #1b2416; color: #d9efb2; }
   </style>
 </head>
 <body>
   <div class="ldp-vault-card state-locked" id="vaultCard">
-    <!-- Top Bar -->
     <div class="ldp-vault-top">
       <div class="ldp-vault-pills">
         <span class="ldp-vault-badge" id="vaultBadge">🔒 Final Deliverables Vault • In Progress</span>
@@ -496,7 +291,6 @@
       <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
     </div>
 
-    <!-- Main Vault Body -->
     <div class="ldp-vault-body">
       <div>
         <h3 class="ldp-vault-title" id="vaultTitle">📦 Your Finished Files Will Unlock Right Here</h3>
@@ -505,20 +299,15 @@
         </p>
       </div>
 
-      <!-- Format Pills -->
       <div class="ldp-formats-wrap" id="formatsWrap"></div>
-
-      <!-- Action Buttons (Shown in Balance / Unlocked states) -->
       <div class="ldp-vault-actions" id="vaultActions" style="display: none;"></div>
     </div>
 
-    <!-- Bottom Care / Backup Tip -->
     <div class="ldp-vault-note" id="vaultNote">
       <strong>💡 Backup Tip:</strong> Once unlocked, be sure to download a copy of your files to your own device or cloud drive for safekeeping!
     </div>
   </div>
 
-  <!-- URL Builder (Hidden automatically when query params are present) -->
   <div class="ldp-builder" id="vaultBuilder" style="display: none;">
     <h3>📦 Final Deliverables Vault URL Generator</h3>
     <p>Start with <strong>Locked (In Progress)</strong> for your master template, then switch to <strong>Unlocked</strong> when the project wraps up:</p>
@@ -637,7 +426,6 @@
         document.body.classList.add("bg-transparent");
       }
 
-      // Theme Setup
       const themeBtn = document.getElementById("themeToggle");
       function applyTheme(dark) {
         document.documentElement.classList.toggle("dark-mode", dark);
@@ -680,7 +468,6 @@
         document.getElementById("vaultTitle").textContent = info.title;
         document.getElementById("vaultDesc").textContent = info.desc;
 
-        // Render Format Pills
         const fmtWrap = document.getElementById("formatsWrap");
         fmtWrap.innerHTML = "";
         const items = state.formats.split(",").map(s => s.trim()).filter(Boolean);
@@ -696,31 +483,18 @@
           fmtWrap.style.display = "none";
         }
 
-        // Render Action Buttons
         const actWrap = document.getElementById("vaultActions");
         actWrap.innerHTML = "";
         const btns = [];
 
         if (state.st === "unlocked" && state.driveUrl.trim()) {
-          btns.push({
-            label: state.driveLbl.trim() || defaults.driveLbl,
-            url: state.driveUrl.trim(),
-            cls: "is-sage"
-          });
+          btns.push({ label: state.driveLbl.trim() || defaults.driveLbl, url: state.driveUrl.trim(), cls: "is-sage" });
         } else if (state.st === "balance" && state.payUrl.trim()) {
-          btns.push({
-            label: state.payLbl.trim() || defaults.payLbl,
-            url: state.payUrl.trim(),
-            cls: "is-coral"
-          });
+          btns.push({ label: state.payLbl.trim() || defaults.payLbl, url: state.payUrl.trim(), cls: "is-coral" });
         }
 
         if (state.guideUrl.trim()) {
-          btns.push({
-            label: state.guideLbl.trim() || defaults.guideLbl,
-            url: state.guideUrl.trim(),
-            cls: "is-cream"
-          });
+          btns.push({ label: state.guideLbl.trim() || defaults.guideLbl, url: state.guideUrl.trim(), cls: "is-cream" });
         }
 
         if (btns.length > 0) {
