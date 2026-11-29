@@ -21,7 +21,7 @@
       padding: 4px;
     }
 
-    /* Stretch 100% vertically & horizontally when embedded in Notion */
+    /* Stretch 100% vertically & horizontally when embedded in Notion (Desktop) */
     html.is-embed,
     body.is-embed {
       height: 100%;
@@ -52,7 +52,8 @@
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
     .ldp-pal-title {
@@ -65,6 +66,10 @@
       padding: 3px 10px;
       border-radius: 999px;
       display: inline-block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .ldp-top-right {
@@ -72,12 +77,14 @@
       align-items: center;
       gap: 8px;
       margin-left: auto;
+      flex-shrink: 0;
     }
 
     .ldp-pal-hint {
       font-size: 0.7rem;
       font-weight: 700;
       color: #7a524c;
+      white-space: nowrap;
     }
 
     .ldp-theme-btn {
@@ -94,6 +101,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -108,15 +116,16 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
       grid-auto-rows: 1fr;
       gap: clamp(7px, 1.5vw, 10px);
     }
 
     .ldp-swatch-btn {
       appearance: none;
+      min-width: 0;
       height: 100%;
-      min-height: 68px;
+      min-height: 64px;
       background-color: #fffaf4;
       border: 2px solid #622822;
       border-radius: 12px;
@@ -127,6 +136,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 5px;
+      overflow: hidden;
       box-shadow: 0 3px 0 #622822;
       transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
@@ -147,13 +157,13 @@
     .ldp-swatch-chip {
       width: 100%;
       flex: 1;
-      min-height: 28px;
+      min-height: 26px;
       border-radius: 8px;
       border: 1.5px solid rgba(98, 40, 34, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
@@ -164,11 +174,12 @@
       align-items: center;
       line-height: 1.2;
       width: 100%;
+      min-width: 0;
       flex-shrink: 0;
     }
 
     .ldp-swatch-name {
-      font-size: 0.68rem;
+      font-size: clamp(0.62rem, 2.3vw, 0.68rem);
       font-weight: 800;
       color: #622822;
       max-width: 100%;
@@ -179,9 +190,58 @@
 
     .ldp-swatch-hex {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.7rem;
+      font-size: clamp(0.6rem, 2.3vw, 0.7rem);
       font-weight: 700;
       color: #523531;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Mobile De-Squish & Anti-Cutoff Rules */
+    @media (max-width: 520px) {
+      html.is-embed,
+      body.is-embed {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      body.is-embed .ldp-pal-card {
+        height: auto;
+        min-height: calc(100vh - 8px);
+      }
+
+      .ldp-pal-card {
+        padding: 9px 10px 11px;
+        gap: 7px;
+        border-radius: 14px;
+      }
+
+      .ldp-swatch-grid {
+        grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+        gap: 6px;
+      }
+
+      .ldp-swatch-btn {
+        min-height: 50px;
+        padding: 4px 4px 5px;
+        gap: 4px;
+        border-radius: 10px;
+      }
+
+      .ldp-swatch-chip {
+        min-height: 18px;
+        border-radius: 6px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .ldp-pal-hint {
+        display: none;
+      }
     }
 
     /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
