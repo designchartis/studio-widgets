@@ -18,40 +18,46 @@
     }
 
     body {
-      padding: 4px;
+      padding: 3px;
     }
 
-    /* Stretch 100% vertically & horizontally when embedded in Notion */
     html.is-embed,
     body.is-embed {
       height: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(98, 40, 34, 0.28) transparent;
     }
+
+    html.is-embed::-webkit-scrollbar,
+    body.is-embed::-webkit-scrollbar { width: 4px; }
+    html.is-embed::-webkit-scrollbar-thumb,
+    body.is-embed::-webkit-scrollbar-thumb { background: rgba(98, 40, 34, 0.28); border-radius: 999px; }
 
     .ldp-hud-card {
       width: 100%;
       background-color: #fff8f0;
       border: 2px solid #622822;
       border-radius: 16px;
-      padding: clamp(12px, 2.2vw, 18px);
+      padding: 12px 15px;
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(10px, 1.8vh, 14px);
+      gap: 9px;
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     body.is-embed .ldp-hud-card {
-      height: 100%;
+      min-height: 100%;
     }
 
-    /* Top Status Bar */
     .ldp-hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -59,33 +65,30 @@
     .ldp-hud-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .ldp-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background-color: #bad37e;
       color: #622822;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 11px;
+      letter-spacing: 0.5px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
-    .ldp-status-pill.is-done {
-      background-color: #a59efd;
-      color: #ffffff;
-    }
+    .ldp-status-pill.is-done { background-color: #a59efd; color: #ffffff; }
 
     .ldp-pulse-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: #1e6b34;
       box-shadow: 0 0 0 3px rgba(30, 107, 52, 0.22);
@@ -93,11 +96,7 @@
       animation: ldpHudPulse 1.8s ease-in-out infinite;
     }
 
-    .ldp-status-pill.is-done .ldp-pulse-dot {
-      background-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
-      animation: none;
-    }
+    .ldp-status-pill.is-done .ldp-pulse-dot { background-color: #ffffff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28); animation: none; }
 
     @keyframes ldpHudPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -110,8 +109,8 @@
       color: #4e58af;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.7rem;
-      padding: 3px 10px;
+      font-size: 0.68rem;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
@@ -120,10 +119,10 @@
       background: #fffaf4;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       padding: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -134,162 +133,101 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
-      transform: scale(1.08);
-      border-color: #f77551;
-    }
+    .ldp-theme-btn:hover { transform: scale(1.08); border-color: #f77551; }
 
-    /* Main Split Body */
     .ldp-hud-body {
       flex: 1;
-      min-height: 0;
       display: grid;
       grid-template-columns: 1fr 1.28fr;
-      gap: clamp(10px, 2vw, 16px);
+      gap: 11px;
       align-items: stretch;
     }
 
-    /* Left Box: Snapshot Details */
-    .ldp-snap-box {
+    .ldp-snap-box,
+    .ldp-prog-box {
       background-color: #ffffff;
       border: 1.5px solid #eadbc8;
-      border-radius: 13px;
-      padding: clamp(10px, 1.8vh, 14px) 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-snap-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .ldp-snap-list { display: flex; flex-direction: column; gap: 6px; }
 
     .ldp-snap-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
+      gap: 8px;
+      font-size: 0.8rem;
       border-bottom: 1px dashed #efe2d5;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
     }
 
-    .ldp-snap-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .ldp-snap-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .ldp-snap-key {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #7a524c;
       flex-shrink: 0;
     }
 
-    .ldp-snap-val {
-      font-weight: 800;
-      color: #622822;
-      text-align: right;
-      word-break: break-word;
-    }
+    .ldp-snap-val { font-weight: 800; color: #622822; text-align: right; word-break: break-word; }
 
     .ldp-snap-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       width: 100%;
       background-color: #f77551;
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 7px 12px;
-      border-radius: 9px;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 8px;
       border: 2px solid #622822;
       box-shadow: 0 3px 0 #622822;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
 
-    .ldp-snap-cta:hover {
-      background-color: #e05e3a;
-      transform: translateY(1px);
-      box-shadow: 0 2px 0 #622822;
-    }
+    .ldp-snap-cta:hover { background-color: #e05e3a; transform: translateY(1px); box-shadow: 0 2px 0 #622822; }
+    .ldp-snap-cta:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
 
-    .ldp-snap-cta:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
+    .ldp-prog-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ldp-prog-title { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #7a524c; }
+    .ldp-prog-pct { font-size: 0.69rem; font-weight: 800; color: #622822; }
 
-    /* Right Box: 4-Step Phase Stepper */
-    .ldp-prog-box {
-      background-color: #ffffff;
-      border: 1.5px solid #eadbc8;
-      border-radius: 13px;
-      padding: clamp(10px, 1.8vh, 14px) 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .ldp-prog-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .ldp-prog-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #7a524c;
-    }
-
-    .ldp-prog-pct {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #622822;
-    }
-
-    /* 4-Node Track */
     .ldp-track-wrap {
       position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
       align-items: start;
       padding: 2px 0;
     }
 
     .ldp-track-line {
       position: absolute;
-      top: 17px;
+      top: 15px;
       left: 12%;
       right: 12%;
-      height: 5px;
+      height: 4px;
       background-color: #efe2d5;
       border-radius: 999px;
       z-index: 0;
       overflow: hidden;
     }
 
-    .ldp-track-fill {
-      height: 100%;
-      width: 0%;
-      background-color: #bad37e;
-      transition: width 0.25s ease;
-    }
+    .ldp-track-fill { height: 100%; width: 0%; background-color: #bad37e; transition: width 0.25s ease; }
 
     .ldp-node-col {
       position: relative;
@@ -298,379 +236,121 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .ldp-node {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       border: 2px solid #cbb5a2;
       background-color: #fffaf4;
       color: #7a524c;
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 0 #cbb5a2;
     }
 
-    .ldp-node.done {
-      background-color: #bad37e;
-      border-color: #622822;
-      color: #622822;
-      box-shadow: 0 2px 0 #622822;
-    }
+    .ldp-node.done { background-color: #bad37e; border-color: #622822; color: #622822; box-shadow: 0 2px 0 #622822; }
+    .ldp-node.active { background-color: #f77551; border-color: #622822; color: #ffffff; box-shadow: 0 3px 0 #622822; transform: translateY(-1px); }
 
-    .ldp-node.active {
-      background-color: #f77551;
-      border-color: #622822;
-      color: #ffffff;
-      box-shadow: 0 3px 0 #622822;
-      transform: translateY(-1px);
-    }
-
-    .ldp-node-lbl {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #7a524c;
-      line-height: 1.2;
-    }
-
+    .ldp-node-lbl { font-size: 0.65rem; font-weight: 700; color: #7a524c; line-height: 1.18; }
     .ldp-node-col.is-active .ldp-node-lbl,
-    .ldp-node-col.is-done .ldp-node-lbl {
-      color: #622822;
-      font-weight: 800;
-    }
+    .ldp-node-col.is-done .ldp-node-lbl { color: #622822; font-weight: 800; }
 
-    /* Active Step Callout Strip */
     .ldp-step-note {
       background-color: #fff3eb;
       border: 1.5px dashed #f77551;
-      border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 0.77rem;
-      line-height: 1.35;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      line-height: 1.33;
       color: #422926;
     }
 
-    .ldp-step-note strong {
-      color: #622822;
-    }
+    .ldp-step-note strong { color: #622822; }
 
-    /* Optional Client Homework / Studio Notepad Strip */
     .ldp-notepad {
       flex-shrink: 0;
       background-color: #fffdf7;
       border: 2px dashed #a59efd;
-      border-radius: 13px;
-      padding: 10px 13px;
+      border-radius: 12px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-notepad-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .ldp-notepad-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ldp-notepad-badge { display: inline-block; background-color: #ebe9fe; color: #4e58af; border: 1.5px solid #622822; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px; }
+    .ldp-notepad-body { font-size: 0.78rem; font-weight: 600; line-height: 1.42; color: #3a221f; white-space: pre-line; word-break: break-word; padding-left: 2px; }
+
+    @media (max-width: 580px) {
+      .ldp-hud-card { padding: 10px 11px; gap: 7px; }
+      .ldp-hud-body { grid-template-columns: 1fr; gap: 7px; }
+      .ldp-snap-box, .ldp-prog-box { padding: 8px 10px; gap: 6px; }
+      .ldp-snap-row { font-size: 0.75rem; padding-bottom: 3px; }
+      .ldp-node { width: 25px; height: 25px; font-size: 0.66rem; border-radius: 7px; }
+      .ldp-track-line { top: 13px; }
+      .ldp-node-lbl { font-size: 0.6rem; }
+      .ldp-step-note { font-size: 0.71rem; padding: 5px 8px; }
+      .ldp-notepad-body { font-size: 0.73rem; }
     }
 
-    .ldp-notepad-badge {
-      display: inline-block;
-      background-color: #ebe9fe;
-      color: #4e58af;
-      border: 1.5px solid #622822;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
+    /* Dark Mode Overrides */
+    html.dark-mode, body.dark-mode { background-color: #191919; color: #fff8f0; }
+    html.bg-transparent, body.bg-transparent { background-color: transparent !important; }
+    body.dark-mode .ldp-hud-card { background-color: #231b19; border-color: #9e584f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    body.dark-mode .ldp-theme-btn { background-color: #2f2421; border-color: #9e584f; }
+    body.dark-mode .ldp-rev-pill { border-color: #9e584f; }
+    body.dark-mode .ldp-snap-box, body.dark-mode .ldp-prog-box { background-color: #2f2421; border-color: #4d3934; }
+    body.dark-mode .ldp-snap-row { border-bottom-color: #45332f; }
+    body.dark-mode .ldp-snap-key, body.dark-mode .ldp-prog-title { color: #cbb6aa; }
+    body.dark-mode .ldp-snap-val, body.dark-mode .ldp-prog-pct { color: #fff8f0; }
+    body.dark-mode .ldp-snap-cta { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
+    body.dark-mode .ldp-track-line { background-color: #45332f; }
+    body.dark-mode .ldp-node { background-color: #3a2d29; border-color: #664d47; color: #cbb6aa; box-shadow: 0 2px 0 #140e0d; }
+    body.dark-mode .ldp-node.done { background-color: #bad37e; border-color: #140e0d; color: #2d1714; }
+    body.dark-mode .ldp-node.active { background-color: #f77551; border-color: #140e0d; color: #ffffff; }
+    body.dark-mode .ldp-node-lbl { color: #b59e92; }
+    body.dark-mode .ldp-node-col.is-active .ldp-node-lbl, body.dark-mode .ldp-node-col.is-done .ldp-node-lbl { color: #fff8f0; }
+    body.dark-mode .ldp-step-note { background-color: #382824; border-color: #f77551; color: #efe2d8; }
+    body.dark-mode .ldp-step-note strong { color: #fff8f0; }
+    body.dark-mode .ldp-notepad { background-color: #2b2126; border-color: #a59efd; }
+    body.dark-mode .ldp-notepad-badge { border-color: #140e0d; }
+    body.dark-mode .ldp-notepad-body { color: #f4eae4; }
 
-    .ldp-notepad-body {
-      font-size: 0.81rem;
-      font-weight: 600;
-      line-height: 1.48;
-      color: #3a221f;
-      white-space: pre-line;
-      word-break: break-word;
-      padding-left: 2px;
-    }
-
-    @media (max-width: 560px) {
-      .ldp-hud-body {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
-    html.dark-mode,
-    body.dark-mode {
-      background-color: #191919;
-      color: #fff8f0;
-    }
-
-    html.bg-transparent,
-    body.bg-transparent {
-      background-color: transparent !important;
-    }
-
-    body.dark-mode .ldp-hud-card {
-      background-color: #231b19;
-      border-color: #9e584f;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    body.dark-mode .ldp-theme-btn {
-      background-color: #2f2421;
-      border-color: #9e584f;
-    }
-
-    body.dark-mode .ldp-rev-pill {
-      border-color: #9e584f;
-    }
-
-    body.dark-mode .ldp-snap-box,
-    body.dark-mode .ldp-prog-box {
-      background-color: #2f2421;
-      border-color: #4d3934;
-    }
-
-    body.dark-mode .ldp-snap-row {
-      border-bottom-color: #45332f;
-    }
-
-    body.dark-mode .ldp-snap-key,
-    body.dark-mode .ldp-prog-title {
-      color: #cbb6aa;
-    }
-
-    body.dark-mode .ldp-snap-val,
-    body.dark-mode .ldp-prog-pct {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-snap-cta {
-      border-color: #9e584f;
-      box-shadow: 0 3px 0 #120c0b;
-    }
-
-    body.dark-mode .ldp-track-line {
-      background-color: #45332f;
-    }
-
-    body.dark-mode .ldp-node {
-      background-color: #3a2d29;
-      border-color: #664d47;
-      color: #cbb6aa;
-      box-shadow: 0 2px 0 #140e0d;
-    }
-
-    body.dark-mode .ldp-node.done {
-      background-color: #bad37e;
-      border-color: #140e0d;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-node.active {
-      background-color: #f77551;
-      border-color: #140e0d;
-      color: #ffffff;
-    }
-
-    body.dark-mode .ldp-node-lbl {
-      color: #b59e92;
-    }
-
-    body.dark-mode .ldp-node-col.is-active .ldp-node-lbl,
-    body.dark-mode .ldp-node-col.is-done .ldp-node-lbl {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-step-note {
-      background-color: #382824;
-      border-color: #f77551;
-      color: #efe2d8;
-    }
-
-    body.dark-mode .ldp-step-note strong {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-notepad {
-      background-color: #2b2126;
-      border-color: #a59efd;
-    }
-
-    body.dark-mode .ldp-notepad-badge {
-      border-color: #140e0d;
-    }
-
-    body.dark-mode .ldp-notepad-body {
-      color: #f4eae4;
-    }
-
-    /* Builder Panel (Hidden automatically when query params are present) */
-    .ldp-builder {
-      max-width: 720px;
-      margin: 14px auto;
-      background-color: #ffffff;
-      border: 2px dashed #cbb5a2;
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    body.dark-mode .ldp-builder {
-      background-color: #231b19;
-      border-color: #6e4741;
-    }
-
-    .ldp-builder h3 {
-      margin: 0 0 4px 0;
-      font-size: 1rem;
-      color: #622822;
-    }
-
-    body.dark-mode .ldp-builder h3 {
-      color: #fff8f0;
-    }
-
-    .ldp-builder p {
-      margin: 0 0 12px 0;
-      font-size: 0.82rem;
-      color: #523531;
-    }
-
-    body.dark-mode .ldp-builder p {
-      color: #d6c3b8;
-    }
-
-    .ldp-b-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group {
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #622822;
-      margin-bottom: 4px;
-    }
-
-    body.dark-mode .ldp-b-group label {
-      color: #fff8f0;
-    }
-
-    .ldp-b-input, .ldp-b-select, .ldp-b-textarea {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1.5px solid #d9c4b1;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-family: inherit;
-      color: #2d1714;
-      background: #fffaf4;
-    }
-
-    .ldp-b-textarea {
-      resize: vertical;
-      line-height: 1.4;
-    }
-
-    body.dark-mode .ldp-b-input,
-    body.dark-mode .ldp-b-select,
-    body.dark-mode .ldp-b-textarea {
-      background: #2f2421;
-      border-color: #6e4741;
-      color: #fff8f0;
-    }
-
-    .ldp-step-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .ldp-step-pick {
-      flex: 1;
-      min-width: 105px;
-      padding: 7px 8px;
-      border: 1.5px solid #622822;
-      border-radius: 8px;
-      background: #fffaf4;
-      color: #622822;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    body.dark-mode .ldp-step-pick {
-      background: #2f2421;
-      border-color: #9e584f;
-      color: #fff8f0;
-    }
-
-    .ldp-step-pick.active {
-      background: #f77551;
-      color: #ffffff;
-    }
-
-    .ldp-copy-btn {
-      margin-top: 6px;
-      background: #f77551;
-      color: #ffffff;
-      border: 2px solid #622822;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #622822;
-    }
-
-    body.dark-mode .ldp-copy-btn {
-      border-color: #9e584f;
-      box-shadow: 0 3px 0 #120c0b;
-    }
-
-    .ldp-copy-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    .ldp-url-out {
-      margin-top: 8px;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1.5px solid #bad37e;
-      background: #f7fbee;
-      font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-url-out {
-      background: #1b2416;
-      color: #d9efb2;
-    }
+    /* Builder Panel */
+    .ldp-builder { max-width: 720px; margin: 14px auto; background-color: #ffffff; border: 2px dashed #cbb5a2; border-radius: 16px; padding: 16px; }
+    body.dark-mode .ldp-builder { background-color: #231b19; border-color: #6e4741; }
+    .ldp-builder h3 { margin: 0 0 4px 0; font-size: 1rem; color: #622822; }
+    body.dark-mode .ldp-builder h3 { color: #fff8f0; }
+    .ldp-builder p { margin: 0 0 12px 0; font-size: 0.82rem; color: #523531; }
+    body.dark-mode .ldp-builder p { color: #d6c3b8; }
+    .ldp-b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ldp-b-group { margin-bottom: 10px; }
+    .ldp-b-group label { display: block; font-size: 0.75rem; font-weight: 800; color: #622822; margin-bottom: 4px; }
+    body.dark-mode .ldp-b-group label { color: #fff8f0; }
+    .ldp-b-input, .ldp-b-select, .ldp-b-textarea { width: 100%; padding: 7px 10px; border: 1.5px solid #d9c4b1; border-radius: 8px; font-size: 0.82rem; font-family: inherit; color: #2d1714; background: #fffaf4; }
+    .ldp-b-textarea { resize: vertical; line-height: 1.4; }
+    body.dark-mode .ldp-b-input, body.dark-mode .ldp-b-select, body.dark-mode .ldp-b-textarea { background: #2f2421; border-color: #6e4741; color: #fff8f0; }
+    .ldp-step-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ldp-step-pick { flex: 1; min-width: 105px; padding: 7px 8px; border: 1.5px solid #622822; border-radius: 8px; background: #fffaf4; color: #622822; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    body.dark-mode .ldp-step-pick { background: #2f2421; border-color: #9e584f; color: #fff8f0; }
+    .ldp-step-pick.active { background: #f77551; color: #ffffff; }
+    .ldp-copy-btn { margin-top: 6px; background: #f77551; color: #ffffff; border: 2px solid #622822; font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #622822; }
+    body.dark-mode .ldp-copy-btn { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
+    .ldp-copy-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
+    .ldp-url-out { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #bad37e; background: #f7fbee; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #2d1714; }
+    body.dark-mode .ldp-url-out { background: #1b2416; color: #d9efb2; }
   </style>
 </head>
 <body>
   <div class="ldp-hud-card">
-    <!-- Top Bar -->
     <div class="ldp-hud-top">
       <div class="ldp-hud-pills">
         <span class="ldp-status-pill" id="statusPill">
@@ -682,9 +362,7 @@
       <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
     </div>
 
-    <!-- Main Split Content -->
     <div class="ldp-hud-body">
-      <!-- Left: Project Snapshot -->
       <div class="ldp-snap-box">
         <div class="ldp-snap-list">
           <div class="ldp-snap-row">
@@ -706,7 +384,6 @@
         </a>
       </div>
 
-      <!-- Right: 4-Step Studio Progress -->
       <div class="ldp-prog-box">
         <div class="ldp-prog-header">
           <span class="ldp-prog-title">🗺️ Studio Progress</span>
@@ -745,7 +422,6 @@
       </div>
     </div>
 
-    <!-- Optional Client Homework / Studio Notepad (Hidden automatically if empty) -->
     <div class="ldp-notepad" id="notepadBox" style="display: none;">
       <div class="ldp-notepad-head">
         <span class="ldp-notepad-badge" id="notepadBadge">📝 Client Homework</span>
@@ -754,7 +430,6 @@
     </div>
   </div>
 
-  <!-- URL Builder (Hidden automatically when query params are present) -->
   <div class="ldp-builder" id="hudBuilder" style="display: none;">
     <h3>📌 Project Snapshot &amp; Progress URL Generator</h3>
     <p>Fill in your client’s details below, then copy the link into Notion’s <strong>/embed</strong> block:</p>
@@ -835,36 +510,11 @@
   <script>
     (function () {
       const stepInfo = {
-        1: {
-          status: "Phase 1: Kickoff & Deposit",
-          pct: "Step 1 of 4",
-          fill: "0%",
-          note: "<strong>Current Focus:</strong> Reviewing your intake form, visual references, and confirming deposit so sketching can begin!"
-        },
-        2: {
-          status: "Phase 2: Rough Sketching",
-          pct: "Step 2 of 4",
-          fill: "33%",
-          note: "<strong>Current Focus:</strong> Sketching rough concepts! Once posted below, drop your bundled notes in the feedback form."
-        },
-        3: {
-          status: "Phase 3: Color & Revisions",
-          pct: "Step 3 of 4",
-          fill: "66%",
-          note: "<strong>Current Focus:</strong> Refining colors, linework, and details based on your bundled revision feedback."
-        },
-        4: {
-          status: "Phase 4: Final Polish",
-          pct: "Step 4 of 4",
-          fill: "100%",
-          note: "<strong>Current Focus:</strong> Wrapping final high-res exports and preparing your ready-to-use files for delivery!"
-        },
-        5: {
-          status: "Completed & Delivered 🎉",
-          pct: "4 of 4 Complete",
-          fill: "100%",
-          note: "<strong>All Wrapped Up:</strong> Final files are unlocked in your Deliverables Vault below. Thank you for creating with me!"
-        }
+        1: { status: "Phase 1: Kickoff & Deposit", pct: "Step 1 of 4", fill: "0%", note: "<strong>Current Focus:</strong> Reviewing your intake form, visual references, and confirming deposit so sketching can begin!" },
+        2: { status: "Phase 2: Rough Sketching", pct: "Step 2 of 4", fill: "33%", note: "<strong>Current Focus:</strong> Sketching rough concepts! Once posted below, drop your bundled notes in the feedback form." },
+        3: { status: "Phase 3: Color & Revisions", pct: "Step 3 of 4", fill: "66%", note: "<strong>Current Focus:</strong> Refining colors, linework, and details based on your bundled revision feedback." },
+        4: { status: "Phase 4: Final Polish", pct: "Step 4 of 4", fill: "100%", note: "<strong>Current Focus:</strong> Wrapping final high-res exports and preparing your ready-to-use files for delivery!" },
+        5: { status: "Completed & Delivered 🎉", pct: "4 of 4 Complete", fill: "100%", note: "<strong>All Wrapped Up:</strong> Final files are unlocked in your Deliverables Vault below. Thank you for creating with me!" }
       };
 
       const params = new URLSearchParams(window.location.search);
@@ -882,7 +532,6 @@
         document.body.classList.add("bg-transparent");
       }
 
-      // Theme Setup
       const themeBtn = document.getElementById("themeToggle");
       function applyTheme(dark) {
         document.documentElement.classList.toggle("dark-mode", dark);
@@ -1009,9 +658,7 @@
             }
             u.searchParams.set("note", state.note.trim());
           }
-          if (isTrans) {
-            u.searchParams.set("bg", "transparent");
-          }
+          if (isTrans) u.searchParams.set("bg", "transparent");
           urlOut.value = u.toString();
         }
 
