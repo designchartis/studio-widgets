@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Proofs + Feedback Dropzone Banner</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 4px;
+    }
+
+    /* Main Banner Card (Light Mode Default) */
+    .ldp-dz-card {
+      width: 100%;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: clamp(11px, 2.5vw, 15px) clamp(12px, 3vw, 18px);
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ldp-dz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ldp-dz-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ldp-dz-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #622822;
+      background-color: #bad37e;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ldp-dz-subpill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #622822;
+      background-color: #ebe9fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ldp-theme-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    .ldp-dz-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ldp-dz-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: #ffe8e0;
+      border: 2px solid #622822;
+      box-shadow: 0 3px 0 #622822;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .ldp-dz-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ldp-dz-heading {
+      margin: 0;
+      font-size: clamp(0.98rem, 3.2vw, 1.15rem);
+      font-weight: 800;
+      color: #622822;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+    }
+
+    .ldp-dz-tip {
+      margin: 0;
+      font-size: clamp(0.72rem, 2.5vw, 0.8rem);
+      font-weight: 600;
+      color: #523531;
+      line-height: 1.35;
+    }
+
+    .ldp-dz-tip strong {
+      color: #622822;
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-dz-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-dz-subpill {
+      background-color: #363252;
+      color: #e6e3ff;
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-dz-icon {
+      background-color: #462b26;
+      border-color: #9e584f;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-dz-heading {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-dz-tip {
+      color: #d6c3b8;
+    }
+
+    body.dark-mode .ldp-dz-tip strong {
+      color: #f77551;
+    }
+
+    @media (max-width: 440px) {
+      .ldp-dz-card {
+        padding: 10px 11px;
+        gap: 7px;
+      }
+
+      .ldp-dz-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+        border-radius: 10px;
+      }
+
+      .ldp-dz-subpill {
+        display: none;
+      }
+    }
+
+    /* Builder Panel (Only visible when opened without ?embed=1 or custom params) */
+    .ldp-builder {
+      max-width: 680px;
+      margin: 14px auto;
+      background-color: #ffffff;
+      border: 2px dashed #cbb5a2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    body.dark-mode .ldp-builder {
+      background-color: #231b19;
+      border-color: #6e4741;
+    }
+
+    .ldp-builder h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #622822;
+    }
+
+    body.dark-mode .ldp-builder h3 {
+      color: #fff8f0;
+    }
+
+    .ldp-builder p {
+      margin: 0 0 12px 0;
+      font-size: 0.82rem;
+      color: #523531;
+    }
+
+    body.dark-mode .ldp-builder p {
+      color: #d6c3b8;
+    }
+
+    .ldp-b-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-b-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #622822;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    body.dark-mode .ldp-b-label {
+      color: #cbb6aa;
+    }
+
+    .ldp-b-field {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .ldp-b-input, .ldp-b-select {
+      padding: 7px 10px;
+      border: 1.5px solid #d9c4b1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #2d1714;
+      background: #fffaf4;
+      width: 100%;
+    }
+
+    body.dark-mode .ldp-b-input,
+    body.dark-mode .ldp-b-select {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #fff8f0;
+    }
+
+    .ldp-b-emoji {
+      width: 54px;
+      text-align: center;
+    }
+
+    .ldp-b-btn {
+      background: #fffaf4;
+      border: 2px solid #622822;
+      color: #622822;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-b-btn {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-b-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-b-btn.primary {
+      background: #f77551;
+      color: #ffffff;
+      border-color: #622822;
+    }
+
+    body.dark-mode .ldp-b-btn.primary {
+      border-color: #9e584f;
+    }
+
+    .ldp-url-out {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #bad37e;
+      background: #f7fbee;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-url-out {
+      background: #1b2416;
+      color: #d9efb2;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-dz-card">
+    <div class="ldp-dz-top">
+      <div class="ldp-dz-badges">
+        <span class="ldp-dz-pill" id="dzPill">Client Review Hub</span>
+        <span class="ldp-dz-subpill" id="dzSubpill">3 Revision Rounds Included</span>
+      </div>
+      <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <div class="ldp-dz-main">
+      <div class="ldp-dz-icon" id="dzIcon" aria-hidden="true">🖼️</div>
+      <div class="ldp-dz-copy">
+        <h2 class="ldp-dz-heading" id="dzHeading">Proofs + Feedback Dropzone</h2>
+        <p class="ldp-dz-tip" id="dzTipRow">
+          <strong id="dzTipLabel">Tip:</strong> <span id="dzTipText">Bundle all your feedback notes together before submitting the form below!</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL Builder (Hidden automatically when embedded in Notion) -->
+  <div class="ldp-builder" id="builderBox" style="display: none;">
+    <h3>🖼️ Studio Dropzone Banner Generator</h3>
+    <p>Customize the badges, heading, and tip line below, then copy the generated link into Notion’s <strong>/embed</strong> block:</p>
+
+    <div class="ldp-b-row">
+      <div class="ldp-b-field">
+        <label class="ldp-b-label" for="pillInput">Green Badge Pill</label>
+        <input type="text" id="pillInput" class="ldp-b-input" value="Client Review Hub" placeholder="Leave blank to hide" />
+      </div>
+      <div class="ldp-b-field">
+        <label class="ldp-b-label" for="subpillInput">Lavender Tag</label>
+        <input type="text" id="subpillInput" class="ldp-b-input" value="3 Revision Rounds Included" placeholder="Leave blank to hide" />
+      </div>
+    </div>
+
+    <div class="ldp-b-row">
+      <div style="flex: 0 0 auto;">
+        <label class="ldp-b-label" for="iconInput">Icon</label>
+        <input type="text" id="iconInput" class="ldp-b-input ldp-b-emoji" value="🖼️" />
+      </div>
+      <div class="ldp-b-field">
+        <label class="ldp-b-label" for="headingInput">Main Heading</label>
+        <input type="text" id="headingInput" class="ldp-b-input" value="Proofs + Feedback Dropzone" />
+      </div>
+      <div class="ldp-b-field" style="max-width: 210px;">
+        <label class="ldp-b-label" for="bgSelect">Corner Backdrop</label>
+        <select id="bgSelect" class="ldp-b-select">
+          <option value="notion">Match Notion Page</option>
+          <option value="transparent">Transparent</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ldp-b-row">
+      <div class="ldp-b-field" style="max-width: 145px;">
+        <label class="ldp-b-label" for="tipLabelInput">Tip Label</label>
+        <input type="text" id="tipLabelInput" class="ldp-b-input" value="Tip:" placeholder="e.g., Note: or blank" />
+      </div>
+      <div class="ldp-b-field">
+        <label class="ldp-b-label" for="tipInput">Custom Tip / Note Line (leave blank to hide)</label>
+        <input type="text" id="tipInput" class="ldp-b-input" value="Bundle all your feedback notes together before submitting the form below!" placeholder="Type any client note or leave blank..." />
+      </div>
+    </div>
+
+    <div class="ldp-b-row" style="margin-top: 10px;">
+      <button type="button" class="ldp-b-btn primary" id="copyLinkBtn">📋 Copy Notion Embed Link</button>
+    </div>
+    <input type="text" id="urlOutput" class="ldp-url-out" readonly />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.has("embed") || params.has("tip") || params.has("heading") || params.has("pill") || params.has("subpill");
+
+      const rawPill = params.get("pill");
+      const rawSubpill = params.get("subpill");
+      const rawIcon = params.get("icon");
+      const rawHeading = params.get("heading");
+      const rawTipLabel = params.get("tiplabel");
+      const rawTip = params.get("tip");
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Theme Setup (URL override > System Dark Mode > Light)
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      const pillEl = document.getElementById("dzPill");
+      const subpillEl = document.getElementById("dzSubpill");
+      const iconEl = document.getElementById("dzIcon");
+      const headingEl = document.getElementById("dzHeading");
+      const tipRowEl = document.getElementById("dzTipRow");
+      const tipLabelEl = document.getElementById("dzTipLabel");
+      const tipTextEl = document.getElementById("dzTipText");
+
+      function renderBanner(cfg) {
+        if (cfg.pill) {
+          pillEl.textContent = cfg.pill;
+          pillEl.style.display = "inline-block";
+        } else {
+          pillEl.style.display = "none";
+        }
+
+        if (cfg.subpill) {
+          subpillEl.textContent = cfg.subpill;
+          subpillEl.style.display = "inline-block";
+        } else {
+          subpillEl.style.display = "none";
+        }
+
+        if (cfg.icon) {
+          iconEl.textContent = cfg.icon;
+          iconEl.style.display = "inline-flex";
+        } else {
+          iconEl.style.display = "none";
+        }
+
+        headingEl.textContent = cfg.heading || "Proofs + Feedback Dropzone";
+
+        if (cfg.tip) {
+          tipRowEl.style.display = "block";
+          if (cfg.tipLabel) {
+            tipLabelEl.textContent = cfg.tipLabel + " ";
+            tipLabelEl.style.display = "inline";
+          } else {
+            tipLabelEl.style.display = "none";
+          }
+          tipTextEl.textContent = cfg.tip;
+        } else {
+          tipRowEl.style.display = "none";
+        }
+      }
+
+      function copyText(text, done) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+
+      const defaults = {
+        pill: "Client Review Hub",
+        subpill: "3 Revision Rounds Included",
+        icon: "🖼️",
+        heading: "Proofs + Feedback Dropzone",
+        tipLabel: "Tip:",
+        tip: "Bundle all your feedback notes together before submitting the form below!"
+      };
+
+      if (isEmbed) {
+        renderBanner({
+          pill: rawPill !== null ? (rawPill.toLowerCase() === "none" ? "" : rawPill) : defaults.pill,
+          subpill: rawSubpill !== null ? (rawSubpill.toLowerCase() === "none" ? "" : rawSubpill) : defaults.subpill,
+          icon: rawIcon !== null ? (rawIcon.toLowerCase() === "none" ? "" : rawIcon) : defaults.icon,
+          heading: rawHeading !== null ? rawHeading : defaults.heading,
+          tipLabel: rawTipLabel !== null ? (rawTipLabel.toLowerCase() === "none" ? "" : rawTipLabel) : defaults.tipLabel,
+          tip: rawTip !== null ? (rawTip.toLowerCase() === "none" ? "" : rawTip) : defaults.tip
+        });
+      } else {
+        // Show Generator UI
+        const builderBox = document.getElementById("builderBox");
+        const pillInput = document.getElementById("pillInput");
+        const subpillInput = document.getElementById("subpillInput");
+        const iconInput = document.getElementById("iconInput");
+        const headingInput = document.getElementById("headingInput");
+        const tipLabelInput = document.getElementById("tipLabelInput");
+        const tipInput = document.getElementById("tipInput");
+        const bgSelect = document.getElementById("bgSelect");
+        const urlOutput = document.getElementById("urlOutput");
+        const copyBtn = document.getElementById("copyLinkBtn");
+
+        builderBox.style.display = "block";
+
+        function syncBuilder() {
+          const cfg = {
+            pill: pillInput.value.trim(),
+            subpill: subpillInput.value.trim(),
+            icon: iconInput.value.trim(),
+            heading: headingInput.value.trim(),
+            tipLabel: tipLabelInput.value.trim(),
+            tip: tipInput.value.trim()
+          };
+
+          renderBanner(cfg);
+
+          const isTrans = bgSelect.value === "transparent";
+          document.documentElement.classList.toggle("bg-transparent", isTrans);
+          document.body.classList.toggle("bg-transparent", isTrans);
+
+          const base = window.location.origin + window.location.pathname;
+          const u = new URL(base);
+          u.searchParams.set("embed", "1");
+
+          if (cfg.pill !== defaults.pill) u.searchParams.set("pill", cfg.pill || "none");
+          if (cfg.subpill !== defaults.subpill) u.searchParams.set("subpill", cfg.subpill || "none");
+          if (cfg.icon !== defaults.icon) u.searchParams.set("icon", cfg.icon || "none");
+          if (cfg.heading && cfg.heading !== defaults.heading) u.searchParams.set("heading", cfg.heading);
+          if (cfg.tipLabel !== defaults.tipLabel) u.searchParams.set("tiplabel", cfg.tipLabel || "none");
+          if (cfg.tip !== defaults.tip) u.searchParams.set("tip", cfg.tip || "none");
+          if (isTrans) u.searchParams.set("bg", "transparent");
+
+          urlOutput.value = u.toString();
+        }
+
+        [pillInput, subpillInput, iconInput, headingInput, tipLabelInput, tipInput].forEach(el => {
+          el.addEventListener("input", syncBuilder);
+        });
+        bgSelect.addEventListener("change", syncBuilder);
+
+        copyBtn.addEventListener("click", () => {
+          copyText(urlOutput.value, () => {
+            copyBtn.textContent = "✅ Link Copied!";
+            setTimeout(() => { copyBtn.textContent = "📋 Copy Notion Embed Link"; }, 1500);
+          });
+        });
+
+        syncBuilder();
+      }
+    })();
+  </script>
+</body>
+</html>
