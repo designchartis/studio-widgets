@@ -18,15 +18,22 @@
     }
 
     body {
-      padding: 4px;
+      padding: 3px;
     }
 
-    /* Stretch 100% vertically & horizontally when embedded in Notion */
     html.is-embed,
     body.is-embed {
       height: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(98, 40, 34, 0.28) transparent;
     }
+
+    html.is-embed::-webkit-scrollbar,
+    body.is-embed::-webkit-scrollbar { width: 4px; }
+    html.is-embed::-webkit-scrollbar-thumb,
+    body.is-embed::-webkit-scrollbar-thumb { background: rgba(98, 40, 34, 0.28); border-radius: 999px; }
 
     .ldp-wel-card {
       position: relative;
@@ -36,37 +43,33 @@
       background-size: 16px 16px;
       border: 2px solid #622822;
       border-radius: 16px;
-      padding: clamp(14px, 2.4vw, 20px) clamp(16px, 2.8vw, 24px);
+      padding: 13px 18px;
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(10px, 1.8vh, 14px);
+      gap: 9px;
       overflow: hidden;
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     body.is-embed .ldp-wel-card {
-      height: 100%;
+      min-height: 100%;
     }
 
-    /* Top Decorative Stationery Ribbon */
     .ldp-wel-ribbon {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
+      top: 0; left: 0; right: 0;
+      height: 5px;
       background: linear-gradient(90deg, #f77551 0%, #f77551 34%, #bad37e 34%, #bad37e 67%, #a59efd 67%, #a59efd 100%);
       border-bottom: 1.5px solid #622822;
     }
 
-    /* Top Row: Studio Pill + Theme Toggle */
     .ldp-wel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-top: 2px;
       flex-shrink: 0;
     }
@@ -74,15 +77,15 @@
     .ldp-wel-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background-color: #bad37e;
       color: #622822;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 12px;
+      letter-spacing: 0.5px;
+      padding: 2px 11px;
       border-radius: 999px;
       box-shadow: 0 2px 0 #622822;
     }
@@ -92,10 +95,10 @@
       background: #fffaf4;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       padding: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -106,29 +109,24 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
-      transform: scale(1.08);
-      border-color: #f77551;
-    }
+    .ldp-theme-btn:hover { transform: scale(1.08); border-color: #f77551; }
 
-    /* Center Hero Copy Box */
     .ldp-wel-main {
       background-color: rgba(255, 255, 255, 0.92);
       border: 1.5px solid #eadbc8;
-      border-radius: 13px;
-      padding: clamp(10px, 1.8vh, 15px) clamp(14px, 2.2vw, 18px);
+      border-radius: 12px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       flex: 1;
-      min-height: 0;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .ldp-wel-title {
       margin: 0;
-      font-size: clamp(1.1rem, 2.3vw, 1.42rem);
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
       font-weight: 800;
       color: #622822;
       line-height: 1.25;
@@ -137,17 +135,16 @@
 
     .ldp-wel-sub {
       margin: 0;
-      font-size: clamp(0.81rem, 1.4vw, 0.9rem);
-      line-height: 1.45;
+      font-size: clamp(0.76rem, 1.35vw, 0.87rem);
+      line-height: 1.4;
       color: #422926;
       max-width: 780px;
     }
 
-    /* Bottom 3-Step Quick Orientation Strip */
     .ldp-wel-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -155,19 +152,20 @@
       background-color: #ffffff;
       border: 1.5px solid #e6d5c3;
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
+      min-width: 0;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .ldp-chip-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       border: 1.5px solid #622822;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -183,229 +181,86 @@
     .ldp-chip-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.25;
+      line-height: 1.22;
       min-width: 0;
     }
 
     .ldp-chip-text strong {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #622822;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .ldp-chip-text span {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       color: #5c3d38;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    @media (max-width: 660px) {
-      .ldp-wel-steps {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
+    /* Mobile: Keep all 3 step chips in 1 sleek horizontal row so height never bloats */
+    @media (max-width: 600px) {
+      .ldp-wel-card { padding: 11px 12px; gap: 7px; }
+      .ldp-wel-badge { font-size: 0.63rem; padding: 2px 9px; }
+      .ldp-wel-main { padding: 8px 11px; }
+      .ldp-wel-title { font-size: 0.96rem; }
+      .ldp-wel-sub { font-size: 0.74rem; line-height: 1.35; }
+      .ldp-wel-steps { gap: 5px; }
+      .ldp-wel-chip { padding: 5px 6px; gap: 5px; justify-content: center; }
+      .ldp-chip-num { width: 19px; height: 19px; font-size: 0.62rem; }
+      .ldp-chip-text strong { font-size: 0.65rem; }
+      .ldp-chip-text span { display: none; }
     }
 
-    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
-    html.dark-mode,
-    body.dark-mode {
-      background-color: #191919;
-      color: #fff8f0;
-    }
+    /* Dark Mode Overrides */
+    html.dark-mode, body.dark-mode { background-color: #191919; color: #fff8f0; }
+    html.bg-transparent, body.bg-transparent { background-color: transparent !important; }
+    body.dark-mode .ldp-wel-card { background-color: #231b19; background-image: radial-gradient(#382b28 1px, transparent 1px); border-color: #9e584f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    body.dark-mode .ldp-wel-ribbon { border-bottom-color: #140e0d; }
+    body.dark-mode .ldp-wel-badge { border-color: #140e0d; box-shadow: 0 2px 0 #140e0d; }
+    body.dark-mode .ldp-theme-btn { background-color: #2f2421; border-color: #9e584f; }
+    body.dark-mode .ldp-wel-main { background-color: rgba(47, 36, 33, 0.94); border-color: #4d3934; }
+    body.dark-mode .ldp-wel-title { color: #fff8f0; }
+    body.dark-mode .ldp-wel-sub { color: #e6d6cc; }
+    body.dark-mode .ldp-wel-chip { background-color: #2f2421; border-color: #4d3934; }
+    body.dark-mode .ldp-chip-num { border-color: #140e0d; box-shadow: 0 2px 0 #140e0d; }
+    body.dark-mode .ldp-chip-text strong { color: #fff8f0; }
+    body.dark-mode .ldp-chip-text span { color: #cbb6aa; }
 
-    html.bg-transparent,
-    body.bg-transparent {
-      background-color: transparent !important;
-    }
-
-    body.dark-mode .ldp-wel-card {
-      background-color: #231b19;
-      background-image: radial-gradient(#382b28 1px, transparent 1px);
-      border-color: #9e584f;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    body.dark-mode .ldp-wel-ribbon {
-      border-bottom-color: #140e0d;
-    }
-
-    body.dark-mode .ldp-wel-badge {
-      border-color: #140e0d;
-      box-shadow: 0 2px 0 #140e0d;
-    }
-
-    body.dark-mode .ldp-theme-btn {
-      background-color: #2f2421;
-      border-color: #9e584f;
-    }
-
-    body.dark-mode .ldp-wel-main {
-      background-color: rgba(47, 36, 33, 0.94);
-      border-color: #4d3934;
-    }
-
-    body.dark-mode .ldp-wel-title {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-wel-sub {
-      color: #e6d6cc;
-    }
-
-    body.dark-mode .ldp-wel-chip {
-      background-color: #2f2421;
-      border-color: #4d3934;
-    }
-
-    body.dark-mode .ldp-chip-num {
-      border-color: #140e0d;
-      box-shadow: 0 2px 0 #140e0d;
-    }
-
-    body.dark-mode .ldp-chip-text strong {
-      color: #fff8f0;
-    }
-
-    body.dark-mode .ldp-chip-text span {
-      color: #cbb6aa;
-    }
-
-    /* URL Builder Panel (Hidden automatically when query params are present) */
-    .ldp-builder {
-      max-width: 720px;
-      margin: 14px auto;
-      background-color: #ffffff;
-      border: 2px dashed #cbb5a2;
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    body.dark-mode .ldp-builder {
-      background-color: #231b19;
-      border-color: #6e4741;
-    }
-
-    .ldp-builder h3 {
-      margin: 0 0 4px 0;
-      font-size: 1rem;
-      color: #622822;
-    }
-
-    body.dark-mode .ldp-builder h3 {
-      color: #fff8f0;
-    }
-
-    .ldp-builder p {
-      margin: 0 0 12px 0;
-      font-size: 0.82rem;
-      color: #523531;
-    }
-
-    body.dark-mode .ldp-builder p {
-      color: #d6c3b8;
-    }
-
-    .ldp-b-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group {
-      margin-bottom: 10px;
-    }
-
-    .ldp-b-group label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #622822;
-      margin-bottom: 4px;
-    }
-
-    body.dark-mode .ldp-b-group label {
-      color: #fff8f0;
-    }
-
-    .ldp-b-input, .ldp-b-select, .ldp-b-textarea {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1.5px solid #d9c4b1;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-family: inherit;
-      color: #2d1714;
-      background: #fffaf4;
-    }
-
-    .ldp-b-textarea {
-      resize: vertical;
-      line-height: 1.4;
-    }
-
-    body.dark-mode .ldp-b-input,
-    body.dark-mode .ldp-b-select,
-    body.dark-mode .ldp-b-textarea {
-      background: #2f2421;
-      border-color: #6e4741;
-      color: #fff8f0;
-    }
-
-    .ldp-copy-btn {
-      margin-top: 4px;
-      background: #f77551;
-      color: #ffffff;
-      border: 2px solid #622822;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #622822;
-    }
-
-    body.dark-mode .ldp-copy-btn {
-      border-color: #9e584f;
-      box-shadow: 0 3px 0 #120c0b;
-    }
-
-    .ldp-copy-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 #622822;
-    }
-
-    .ldp-url-out {
-      margin-top: 8px;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1.5px solid #bad37e;
-      background: #f7fbee;
-      font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
-      color: #2d1714;
-    }
-
-    body.dark-mode .ldp-url-out {
-      background: #1b2416;
-      color: #d9efb2;
-    }
+    /* URL Builder Panel */
+    .ldp-builder { max-width: 720px; margin: 14px auto; background-color: #ffffff; border: 2px dashed #cbb5a2; border-radius: 16px; padding: 16px; }
+    body.dark-mode .ldp-builder { background-color: #231b19; border-color: #6e4741; }
+    .ldp-builder h3 { margin: 0 0 4px 0; font-size: 1rem; color: #622822; }
+    body.dark-mode .ldp-builder h3 { color: #fff8f0; }
+    .ldp-builder p { margin: 0 0 12px 0; font-size: 0.82rem; color: #523531; }
+    body.dark-mode .ldp-builder p { color: #d6c3b8; }
+    .ldp-b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ldp-b-group { margin-bottom: 10px; }
+    .ldp-b-group label { display: block; font-size: 0.75rem; font-weight: 800; color: #622822; margin-bottom: 4px; }
+    body.dark-mode .ldp-b-group label { color: #fff8f0; }
+    .ldp-b-input, .ldp-b-select, .ldp-b-textarea { width: 100%; padding: 7px 10px; border: 1.5px solid #d9c4b1; border-radius: 8px; font-size: 0.82rem; font-family: inherit; color: #2d1714; background: #fffaf4; }
+    .ldp-b-textarea { resize: vertical; line-height: 1.4; }
+    body.dark-mode .ldp-b-input, body.dark-mode .ldp-b-select, body.dark-mode .ldp-b-textarea { background: #2f2421; border-color: #6e4741; color: #fff8f0; }
+    .ldp-copy-btn { margin-top: 4px; background: #f77551; color: #ffffff; border: 2px solid #622822; font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #622822; }
+    body.dark-mode .ldp-copy-btn { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
+    .ldp-copy-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
+    .ldp-url-out { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #bad37e; background: #f7fbee; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #2d1714; }
+    body.dark-mode .ldp-url-out { background: #1b2416; color: #d9efb2; }
   </style>
 </head>
 <body>
   <div class="ldp-wel-card">
     <div class="ldp-wel-ribbon"></div>
 
-    <!-- Top Studio Pill + Theme Switcher -->
     <div class="ldp-wel-top">
       <span class="ldp-wel-badge" id="welBadge">✨ LaDeParDee Studio • Client Project Hub</span>
       <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
     </div>
 
-    <!-- Welcome Message -->
     <div class="ldp-wel-main">
       <h1 class="ldp-wel-title" id="welTitle">Welcome to your LaDeParDee Studio project hub! 🎨</h1>
       <p class="ldp-wel-sub" id="welSub">
@@ -413,12 +268,11 @@
       </p>
     </div>
 
-    <!-- 3-Step Mini Orientation Bar -->
     <div class="ldp-wel-steps" id="welSteps">
       <div class="ldp-wel-chip">
         <span class="ldp-chip-num chip-coral">01</span>
         <div class="ldp-chip-text">
-          <strong>Check Status &amp; Notes</strong>
+          <strong>Status &amp; Notes</strong>
           <span>See our live phase &amp; homework below</span>
         </div>
       </div>
@@ -426,7 +280,7 @@
       <div class="ldp-wel-chip">
         <span class="ldp-chip-num chip-peri">02</span>
         <div class="ldp-chip-text">
-          <strong>Review Work-in-Progress</strong>
+          <strong>Review Proofs</strong>
           <span>Submit bundled notes on posted drafts</span>
         </div>
       </div>
@@ -434,14 +288,13 @@
       <div class="ldp-wel-chip">
         <span class="ldp-chip-num chip-sage">03</span>
         <div class="ldp-chip-text">
-          <strong>Download Final Art</strong>
-          <span>Grab finished files in the bottom vault</span>
+          <strong>Grab Final Art</strong>
+          <span>Download finished files in the vault</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- URL Builder (Hidden automatically when query params are present) -->
   <div class="ldp-builder" id="welBuilder" style="display: none;">
     <h3>🎨 Welcome Header URL Generator</h3>
     <p>Leave <strong>Client Name</strong> blank to use this as a universal master template banner, or enter a name to personalize it:</p>
@@ -451,7 +304,6 @@
         <label>Client Name (Optional)</label>
         <input type="text" id="inClient" class="ldp-b-input" placeholder="Leave blank for universal greeting" />
       </div>
-
       <div class="ldp-b-group">
         <label>Top Studio Pill Label</label>
         <input type="text" id="inBadge" class="ldp-b-input" value="✨ LaDeParDee Studio • Client Project Hub" />
@@ -471,7 +323,6 @@
           <option value="hide">Hide (Slim Banner Only)</option>
         </select>
       </div>
-
       <div class="ldp-b-group">
         <label>Outer Corner Backdrop</label>
         <select id="inBg" class="ldp-b-select">
@@ -505,7 +356,6 @@
         document.body.classList.add("bg-transparent");
       }
 
-      // Theme Setup
       const themeBtn = document.getElementById("themeToggle");
       function applyTheme(dark) {
         document.documentElement.classList.toggle("dark-mode", dark);
@@ -530,14 +380,11 @@
 
       function renderHeader() {
         document.getElementById("welBadge").textContent = state.badge.trim() || defaultBadge;
-
         const cleanClient = state.client.trim();
         document.getElementById("welTitle").textContent = cleanClient
           ? `Welcome to your project hub, ${cleanClient}! 🎨`
           : "Welcome to your LaDeParDee Studio project hub! 🎨";
-
         document.getElementById("welSub").textContent = state.sub.trim() || defaultSub;
-
         const stepsEl = document.getElementById("welSteps");
         stepsEl.style.display = state.steps === "hide" ? "none" : "grid";
       }
@@ -564,23 +411,11 @@
 
           const u = new URL(window.location.origin + window.location.pathname);
           u.searchParams.set("embed", "1");
-
-          if (state.client.trim()) {
-            u.searchParams.set("client", state.client.trim());
-          }
-          if (state.badge.trim() && state.badge.trim() !== defaultBadge) {
-            u.searchParams.set("badge", state.badge.trim());
-          }
-          if (state.sub.trim() && state.sub.trim() !== defaultSub) {
-            u.searchParams.set("sub", state.sub.trim());
-          }
-          if (state.steps === "hide") {
-            u.searchParams.set("steps", "hide");
-          }
-          if (isTrans) {
-            u.searchParams.set("bg", "transparent");
-          }
-
+          if (state.client.trim()) u.searchParams.set("client", state.client.trim());
+          if (state.badge.trim() && state.badge.trim() !== defaultBadge) u.searchParams.set("badge", state.badge.trim());
+          if (state.sub.trim() && state.sub.trim() !== defaultSub) u.searchParams.set("sub", state.sub.trim());
+          if (state.steps === "hide") u.searchParams.set("steps", "hide");
+          if (isTrans) u.searchParams.set("bg", "transparent");
           urlOut.value = u.toString();
         }
 
