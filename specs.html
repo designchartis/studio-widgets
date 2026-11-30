@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Deliverable &amp; Print Specs Widget</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 4px;
+    }
+
+    /* Stretch 100% vertically & horizontally when embedded in Notion (Desktop) */
+    html.is-embed,
+    body.is-embed {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Main Spec Card (Light Mode Default) */
+    .ldp-spec-card {
+      width: 100%;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: clamp(11px, 2.3vw, 16px);
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(9px, 1.8vh, 13px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.is-embed .ldp-spec-card {
+      height: 100%;
+    }
+
+    /* Top Header Bar */
+    .ldp-spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .ldp-spec-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ldp-spec-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #622822;
+      background-color: #bad37e;
+      border: 1.5px solid #622822;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ldp-mode-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #4e58af;
+      background-color: #ebe9fe;
+      border: 1.5px solid #622822;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ldp-mode-tag.is-digital {
+      background-color: #ffe8e0;
+      color: #622822;
+    }
+
+    .ldp-theme-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    /* Spec Tiles Grid */
+    .ldp-spec-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: clamp(7px, 1.4vw, 10px);
+      align-content: stretch;
+    }
+
+    .ldp-spec-item {
+      background-color: #ffffff;
+      border: 1.5px solid #eadbc8;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ldp-spec-key {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7a524c;
+      line-height: 1.2;
+    }
+
+    .ldp-spec-val {
+      font-size: clamp(0.78rem, 2.3vw, 0.85rem);
+      font-weight: 800;
+      color: #622822;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    /* Optional Printer / Delivery Note Strip */
+    .ldp-spec-note {
+      flex-shrink: 0;
+      background-color: #fff3eb;
+      border: 1.5px dashed #f77551;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #422926;
+    }
+
+    .ldp-spec-note strong {
+      color: #622822;
+    }
+
+    /* Mobile Anti-Squish & Anti-Cutoff */
+    @media (max-width: 520px) {
+      html.is-embed,
+      body.is-embed {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      body.is-embed .ldp-spec-card {
+        height: auto;
+        min-height: calc(100vh - 8px);
+      }
+
+      .ldp-spec-card {
+        padding: 10px 11px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+
+      .ldp-spec-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 6px;
+      }
+
+      .ldp-spec-item {
+        padding: 7px 9px;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-spec-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-mode-tag {
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-spec-item {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-spec-key {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-spec-val {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-spec-note {
+      background-color: #382824;
+      border-color: #f77551;
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-spec-note strong {
+      color: #f77551;
+    }
+
+    /* Builder Panel (Hidden automatically when embedded) */
+    .ldp-builder {
+      max-width: 740px;
+      margin: 14px auto;
+      background-color: #ffffff;
+      border: 2px dashed #cbb5a2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    body.dark-mode .ldp-builder {
+      background-color: #231b19;
+      border-color: #6e4741;
+    }
+
+    .ldp-builder h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #622822;
+    }
+
+    body.dark-mode .ldp-builder h3 {
+      color: #fff8f0;
+    }
+
+    .ldp-builder p {
+      margin: 0 0 12px 0;
+      font-size: 0.82rem;
+      color: #523531;
+    }
+
+    body.dark-mode .ldp-builder p {
+      color: #d6c3b8;
+    }
+
+    .ldp-preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ldp-preset-btn {
+      appearance: none;
+      background: #f3e6d8;
+      border: 1.5px solid #cbb5a2;
+      color: #622822;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .ldp-preset-btn:hover {
+      border-color: #f77551;
+    }
+
+    body.dark-mode .ldp-preset-btn {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #eadbd2;
+    }
+
+    .ldp-b-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .ldp-b-group {
+      margin-bottom: 10px;
+    }
+
+    .ldp-b-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #622822;
+      margin-bottom: 4px;
+    }
+
+    body.dark-mode .ldp-b-group label {
+      color: #fff8f0;
+    }
+
+    .ldp-b-input, .ldp-b-select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1.5px solid #d9c4b1;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: #2d1714;
+      background: #fffaf4;
+    }
+
+    body.dark-mode .ldp-b-input,
+    body.dark-mode .ldp-b-select {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #fff8f0;
+    }
+
+    .ldp-spec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .ldp-spec-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-edit-key {
+      width: 165px;
+      flex-shrink: 0;
+    }
+
+    .ldp-edit-val {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .ldp-b-btn {
+      background: #fffaf4;
+      border: 2px solid #622822;
+      color: #622822;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-b-btn {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-b-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-b-btn.primary {
+      background: #f77551;
+      color: #ffffff;
+      border-color: #622822;
+    }
+
+    body.dark-mode .ldp-b-btn.primary {
+      border-color: #9e584f;
+    }
+
+    .ldp-b-del {
+      background: #ffe4dc;
+      border: 1.5px solid #622822;
+      color: #622822;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-url-out {
+      margin-top: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #bad37e;
+      background: #f7fbee;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-url-out {
+      background: #1b2416;
+      color: #d9efb2;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-spec-card">
+    <!-- Top Header -->
+    <div class="ldp-spec-top">
+      <div class="ldp-spec-badges">
+        <span class="ldp-spec-pill" id="specTitle">📐 Deliverable &amp; Print Specs</span>
+        <span class="ldp-mode-tag" id="specModeTag">🖨️ Physical Print</span>
+      </div>
+      <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <!-- Spec Tiles -->
+    <div class="ldp-spec-grid" id="specGrid"></div>
+
+    <!-- Optional Printer / Delivery Note -->
+    <div class="ldp-spec-note" id="specNoteBox">
+      <strong id="specNoteLabel">Printer Note:</strong> <span id="specNoteText">Send the outlined CMYK PDF directly to your printer—0.125" bleeds are already built in!</span>
+    </div>
+  </div>
+
+  <!-- URL Builder (Hidden automatically when embedded) -->
+  <div class="ldp-builder" id="specBuilder" style="display: none;">
+    <h3>📐 Deliverable &amp; Print Spec Card Generator</h3>
+    <p>Pick a project preset or customize any spec row below, then copy the link into Notion’s <strong>/embed</strong> block:</p>
+
+    <div class="ldp-preset-bar">
+      <button type="button" class="ldp-preset-btn" data-preset="packaging">📦 Packaging &amp; Labels</button>
+      <button type="button" class="ldp-preset-btn" data-preset="print">🖼️ Art Print / Poster</button>
+      <button type="button" class="ldp-preset-btn" data-preset="stream">🎮 Stream Emotes &amp; Badges</button>
+      <button type="button" class="ldp-preset-btn" data-preset="branding">✨ Brand Logo Suite</button>
+      <button type="button" class="ldp-preset-btn" data-preset="merch">👕 Apparel / Merch</button>
+    </div>
+
+    <div class="ldp-b-grid">
+      <div class="ldp-b-group">
+        <label>Card Badge Title</label>
+        <input type="text" id="inTitle" class="ldp-b-input" value="📐 Deliverable & Print Specs" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Deliverable Type Tag</label>
+        <select id="inTag" class="ldp-b-select">
+          <option value="🖨️ Physical Print">🖨️ Physical Print</option>
+          <option value="💻 Digital / Screen">💻 Digital / Screen</option>
+          <option value="🖨️ Print + 💻 Digital">🖨️ Print + 💻 Digital</option>
+          <option value="none">Hide Type Tag</option>
+        </select>
+      </div>
+      <div class="ldp-b-group">
+        <label>Outer Corner Backdrop</label>
+        <select id="inBg" class="ldp-b-select">
+          <option value="notion">Match Notion Page</option>
+          <option value="transparent">Transparent</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ldp-b-group">
+      <label>Spec Fields (Edit labels/values or add custom rows)</label>
+      <div class="ldp-spec-rows" id="specEditorRows"></div>
+      <button type="button" class="ldp-b-btn" id="addSpecBtn">+ Add Custom Spec</button>
+    </div>
+
+    <div class="ldp-b-grid">
+      <div class="ldp-b-group" style="max-width: 170px;">
+        <label>Bottom Note Label</label>
+        <input type="text" id="inNoteLabel" class="ldp-b-input" value="Printer Note:" placeholder="e.g., File Tip:" />
+      </div>
+      <div class="ldp-b-group">
+        <label>Bottom Printer / Delivery Note (Leave blank to hide)</label>
+        <input type="text" id="inNoteText" class="ldp-b-input" value="Send the outlined CMYK PDF directly to your printer—0.125&quot; bleeds are already built in!" />
+      </div>
+    </div>
+
+    <button type="button" class="ldp-b-btn primary" id="copySpecBtn">📋 Copy Notion Embed Link</button>
+    <input type="text" id="specUrlOut" class="ldp-url-out" readonly />
+  </div>
+
+  <script>
+    (function () {
+      const presets = {
+        packaging: {
+          title: "📐 Deliverable & Print Specs",
+          tag: "🖨️ Physical Print",
+          noteLabel: "Printer Note:",
+          noteText: "Send the outlined CMYK PDF directly to your printer—0.125\" bleeds are already built in!",
+          items: [
+            { k: "📏 Dimensions", v: "4.0\" × 6.0\" Trim" },
+            { k: "🎨 Color Profile", v: "CMYK (300 DPI)" },
+            { k: "✂️ Bleed & Safe", v: "0.125\" Bleed / 0.25\" Safe" },
+            { k: "✨ Finish / Stock", v: "Matte Vinyl / Spot UV" },
+            { k: "📁 Final Files", v: "Print PDF, SVG, Preview PNG" }
+          ]
+        },
+        print: {
+          title: "🖼️ Art Print & Poster Specs",
+          tag: "🖨️ Physical Print",
+          noteLabel: "Print Tip:",
+          noteText: "Sized to fit standard off-the-shelf frames with zero awkward cropping.",
+          items: [
+            { k: "📏 Print Sizes", v: "8×10\" & 11×14\" (or A4/A3)" },
+            { k: "🎨 Color Profile", v: "CMYK / 300 DPI High-Res" },
+            { k: "✂️ Bleed Margin", v: "0.125\" Full Bleed" },
+            { k: "📄 Recommended Paper", v: "300gsm Matte Archival Stock" },
+            { k: "📁 Final Files", v: "Print-Ready PDF + High-Res JPG" }
+          ]
+        },
+        stream: {
+          title: "🎮 Stream & Emote Specs",
+          tag: "💻 Digital / Screen",
+          noteLabel: "Upload Tip:",
+          noteText: "Upload the 500×500px master PNGs to Twitch/KICK Auto-Resize—or use the pre-scaled sizes included!",
+          items: [
+            { k: "📐 Emote Sizes", v: "500px Master + 112 / 56 / 28px" },
+            { k: "🏅 Badge Sizes", v: "72px, 36px & 18px PNG" },
+            { k: "🎨 Color Profile", v: "sRGB (Transparent BG)" },
+            { k: "🎞️ Format", v: "PNG (Static) / Looping GIF" },
+            { k: "📦 Delivery", v: "Organized .ZIP + ReadMe PDF" }
+          ]
+        },
+        branding: {
+          title: "✨ Brand Logo Suite Specs",
+          tag: "🖨️ Print + 💻 Digital",
+          noteLabel: "Usage Tip:",
+          noteText: "Use .SVG or .PDF for signs & merch, and .PNG for websites, social avatars, and Canva!",
+          items: [
+            { k: "🧩 Logo Lockups", v: "Primary, Badge & Submark" },
+            { k: "🎨 Color Spaces", v: "CMYK (Print) + sRGB (Web)" },
+            { k: "📐 Resolution", v: "Infinite Vector + 300 DPI PNG" },
+            { k: "🌓 Color Variants", v: "Full Color, Cream & Terracotta" },
+            { k: "📁 Final Files", v: "SVG, EPS, Print PDF, Trans. PNG" }
+          ]
+        },
+        merch: {
+          title: "👕 Apparel & Merch Print Specs",
+          tag: "🖨️ Physical Print",
+          noteLabel: "Vendor Note:",
+          noteText: "Artwork is exported at actual print dimensions with transparent backgrounds ready for DTG or screen print.",
+          items: [
+            { k: "📍 Placement", v: "Front Chest (3.5\") / Back (12\")" },
+            { k: "🎨 Color Profile", v: "sRGB (DTG) / Pantone (Screen)" },
+            { k: "📐 Resolution", v: "300 DPI at Full Print Scale" },
+            { k: "🧵 Recommended Blank", v: "100% Ring-Spun Cotton" },
+            { k: "📁 Final Files", v: "300 DPI Trans. PNG + Vector PDF" }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.has("embed") || params.has("specs") || params.has("title");
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+
+      if (isEmbed) {
+        document.documentElement.classList.add("is-embed");
+        document.body.classList.add("is-embed");
+      }
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Theme Setup
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      function parseSpecsParam(raw) {
+        if (!raw) return JSON.parse(JSON.stringify(presets.packaging.items));
+        const pairs = raw.split("|").map(s => s.trim()).filter(Boolean);
+        const parsed = pairs.map(pair => {
+          const idx = pair.indexOf("::");
+          if (idx === -1) return { k: "Spec", v: pair };
+          return {
+            k: pair.slice(0, idx).trim(),
+            v: pair.slice(idx + 2).trim()
+          };
+        });
+        return parsed.length ? parsed : JSON.parse(JSON.stringify(presets.packaging.items));
+      }
+
+      const state = {
+        title: params.get("title") !== null ? params.get("title") : presets.packaging.title,
+        tag: params.get("tag") !== null ? params.get("tag") : presets.packaging.tag,
+        items: parseSpecsParam(params.get("specs")),
+        noteLabel: params.get("noteLabel") !== null ? params.get("noteLabel") : presets.packaging.noteLabel,
+        noteText: params.get("note") !== null ? params.get("note") : presets.packaging.noteText
+      };
+
+      function renderCard() {
+        const titleEl = document.getElementById("specTitle");
+        if (!state.title || state.title.toLowerCase() === "none") {
+          titleEl.style.display = "none";
+        } else {
+          titleEl.style.display = "inline-block";
+          titleEl.textContent = state.title;
+        }
+
+        const tagEl = document.getElementById("specModeTag");
+        if (!state.tag || state.tag.toLowerCase() === "none") {
+          tagEl.style.display = "none";
+        } else {
+          tagEl.style.display = "inline-block";
+          tagEl.textContent = state.tag;
+          tagEl.classList.toggle("is-digital", /digital|screen/i.test(state.tag) && !/print/i.test(state.tag));
+        }
+
+        const grid = document.getElementById("specGrid");
+        grid.innerHTML = "";
+        state.items.forEach(item => {
+          if (!item.k && !item.v) return;
+          const tile = document.createElement("div");
+          tile.className = "ldp-spec-item";
+
+          const kEl = document.createElement("span");
+          kEl.className = "ldp-spec-key";
+          kEl.textContent = item.k || "Spec";
+
+          const vEl = document.createElement("span");
+          vEl.className = "ldp-spec-val";
+          vEl.textContent = item.v || "—";
+
+          tile.append(kEl, vEl);
+          grid.appendChild(tile);
+        });
+
+        const noteBox = document.getElementById("specNoteBox");
+        const noteLabelEl = document.getElementById("specNoteLabel");
+        const noteTextEl = document.getElementById("specNoteText");
+
+        if (!state.noteText || state.noteText.toLowerCase() === "none") {
+          noteBox.style.display = "none";
+        } else {
+          noteBox.style.display = "block";
+          if (state.noteLabel && state.noteLabel.toLowerCase() !== "none") {
+            noteLabelEl.style.display = "inline";
+            noteLabelEl.textContent = state.noteLabel.trim() + " ";
+          } else {
+            noteLabelEl.style.display = "none";
+          }
+          noteTextEl.textContent = state.noteText;
+        }
+      }
+
+      renderCard();
+
+      if (!isEmbed) {
+        const builder = document.getElementById("specBuilder");
+        const inTitle = document.getElementById("inTitle");
+        const inTag = document.getElementById("inTag");
+        const inBg = document.getElementById("inBg");
+        const editorRows = document.getElementById("specEditorRows");
+        const addSpecBtn = document.getElementById("addSpecBtn");
+        const inNoteLabel = document.getElementById("inNoteLabel");
+        const inNoteText = document.getElementById("inNoteText");
+        const urlOut = document.getElementById("specUrlOut");
+        const copyBtn = document.getElementById("copySpecBtn");
+
+        builder.style.display = "block";
+
+        function renderEditorRows() {
+          editorRows.innerHTML = "";
+          state.items.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "ldp-spec-edit-row";
+
+            const keyIn = document.createElement("input");
+            keyIn.type = "text";
+            keyIn.className = "ldp-b-input ldp-edit-key";
+            keyIn.placeholder = "Spec label (e.g., Bleed)";
+            keyIn.value = item.k;
+
+            const valIn = document.createElement("input");
+            valIn.type = "text";
+            valIn.className = "ldp-b-input ldp-edit-val";
+            valIn.placeholder = "Value (e.g., 0.125\" Full Bleed)";
+            valIn.value = item.v;
+
+            keyIn.addEventListener("input", () => {
+              state.items[idx].k = keyIn.value;
+              syncUrl();
+            });
+
+            valIn.addEventListener("input", () => {
+              state.items[idx].v = valIn.value;
+              syncUrl();
+            });
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "ldp-b-del";
+            del.textContent = "✕";
+            del.title = "Remove spec";
+            del.addEventListener("click", () => {
+              if (state.items.length > 1) {
+                state.items.splice(idx, 1);
+                renderEditorRows();
+                syncUrl();
+              }
+            });
+
+            row.append(keyIn, valIn, del);
+            editorRows.appendChild(row);
+          });
+        }
+
+        function syncUrl() {
+          renderCard();
+          const isTrans = inBg.value === "transparent";
+          document.documentElement.classList.toggle("bg-transparent", isTrans);
+          document.body.classList.toggle("bg-transparent", isTrans);
+
+          const u = new URL(window.location.origin + window.location.pathname);
+          u.searchParams.set("embed", "1");
+          u.searchParams.set("title", state.title || "none");
+          u.searchParams.set("tag", state.tag || "none");
+
+          const encodedSpecs = state.items
+            .filter(i => i.k.trim() || i.v.trim())
+            .map(i => `${i.k.replace(/\|/g, "/").replace(/::/g, ":")}::${i.v.replace(/\|/g, "/").replace(/::/g, ":")}`)
+            .join("|");
+          if (encodedSpecs) {
+            u.searchParams.set("specs", encodedSpecs);
+          }
+
+          u.searchParams.set("noteLabel", state.noteLabel.trim() || "none");
+          u.searchParams.set("note", state.noteText.trim() || "none");
+
+          if (isTrans) {
+            u.searchParams.set("bg", "transparent");
+          }
+          urlOut.value = u.toString();
+        }
+
+        document.querySelectorAll(".ldp-preset-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const p = presets[btn.dataset.preset];
+            if (!p) return;
+            state.title = p.title;
+            state.tag = p.tag;
+            state.noteLabel = p.noteLabel;
+            state.noteText = p.noteText;
+            state.items = JSON.parse(JSON.stringify(p.items));
+
+            inTitle.value = state.title;
+            inTag.value = state.tag;
+            inNoteLabel.value = state.noteLabel;
+            inNoteText.value = state.noteText;
+
+            renderEditorRows();
+            syncUrl();
+          });
+        });
+
+        addSpecBtn.addEventListener("click", () => {
+          state.items.push({ k: "Custom Spec", v: "Details here" });
+          renderEditorRows();
+          syncUrl();
+        });
+
+        inTitle.addEventListener("input", () => { state.title = inTitle.value; syncUrl(); });
+        inTag.addEventListener("change", () => { state.tag = inTag.value; syncUrl(); });
+        inNoteLabel.addEventListener("input", () => { state.noteLabel = inNoteLabel.value; syncUrl(); });
+        inNoteText.addEventListener("input", () => { state.noteText = inNoteText.value; syncUrl(); });
+        inBg.addEventListener("change", syncUrl);
+
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(urlOut.value);
+          } else {
+            urlOut.select();
+            document.execCommand("copy");
+          }
+          copyBtn.textContent = "✅ Link Copied!";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy Notion Embed Link"; }, 1500);
+        });
+
+        renderEditorRows();
+        syncUrl();
+      }
+    })();
+  </script>
+</body>
+</html>
