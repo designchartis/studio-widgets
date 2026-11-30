@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LaDeParDee Studio — Proofs + Feedback Dropzone Banner</title>
+  <title>LaDeParDee Studio — Studio Banner Widget</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -31,7 +31,7 @@
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       position: relative;
       overflow: hidden;
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -102,7 +102,7 @@
 
     .ldp-dz-main {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 11px;
       min-width: 0;
     }
@@ -119,13 +119,15 @@
       justify-content: center;
       font-size: 1.2rem;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .ldp-dz-copy {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
       min-width: 0;
+      flex: 1;
     }
 
     .ldp-dz-heading {
@@ -137,12 +139,25 @@
       letter-spacing: -0.2px;
     }
 
-    .ldp-dz-tip {
+    .ldp-dz-body {
       margin: 0;
-      font-size: clamp(0.72rem, 2.5vw, 0.8rem);
+      font-size: clamp(0.76rem, 2.6vw, 0.84rem);
+      font-weight: 500;
+      color: #3d2420;
+      line-height: 1.42;
+    }
+
+    .ldp-dz-tip {
+      margin: 2px 0 0 0;
+      padding: 5px 9px;
+      background-color: #fffaf4;
+      border: 1.5px dashed #cbb5a2;
+      border-radius: 9px;
+      font-size: clamp(0.71rem, 2.4vw, 0.78rem);
       font-weight: 600;
       color: #523531;
       line-height: 1.35;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .ldp-dz-tip strong {
@@ -187,7 +202,13 @@
       color: #fff8f0;
     }
 
+    body.dark-mode .ldp-dz-body {
+      color: #eadbd2;
+    }
+
     body.dark-mode .ldp-dz-tip {
+      background-color: #2a201d;
+      border-color: #6e4741;
       color: #d6c3b8;
     }
 
@@ -365,8 +386,9 @@
       <div class="ldp-dz-icon" id="dzIcon" aria-hidden="true">🖼️</div>
       <div class="ldp-dz-copy">
         <h2 class="ldp-dz-heading" id="dzHeading">Proofs + Feedback Dropzone</h2>
+        <p class="ldp-dz-body" id="dzBody">I’ll upload work-in-progress drafts right here for you to look over!</p>
         <p class="ldp-dz-tip" id="dzTipRow">
-          <strong id="dzTipLabel">Tip:</strong> <span id="dzTipText">Bundle all your feedback notes together before submitting the form below!</span>
+          <strong id="dzTipLabel">Note:</strong> <span id="dzTipText">Please review and bundle all your notes for each round together before letting me know you're ready for edits.</span>
         </p>
       </div>
     </div>
@@ -374,8 +396,8 @@
 
   <!-- URL Builder (Hidden automatically when embedded in Notion) -->
   <div class="ldp-builder" id="builderBox" style="display: none;">
-    <h3>🖼️ Studio Dropzone Banner Generator</h3>
-    <p>Customize the badges, heading, and tip line below, then copy the generated link into Notion’s <strong>/embed</strong> block:</p>
+    <h3>🖼️ Studio Banner URL Generator</h3>
+    <p>Customize the badges, heading, body text, and tip/note line below, then copy the generated link into Notion’s <strong>/embed</strong> block:</p>
 
     <div class="ldp-b-row">
       <div class="ldp-b-field">
@@ -407,13 +429,20 @@
     </div>
 
     <div class="ldp-b-row">
+      <div class="ldp-b-field">
+        <label class="ldp-b-label" for="bodyInput">Body Text Line (leave blank to hide)</label>
+        <input type="text" id="bodyInput" class="ldp-b-input" value="I’ll upload work-in-progress drafts right here for you to look over!" placeholder="Optional description line under the heading..." />
+      </div>
+    </div>
+
+    <div class="ldp-b-row">
       <div class="ldp-b-field" style="max-width: 145px;">
-        <label class="ldp-b-label" for="tipLabelInput">Tip Label</label>
-        <input type="text" id="tipLabelInput" class="ldp-b-input" value="Tip:" placeholder="e.g., Note: or blank" />
+        <label class="ldp-b-label" for="tipLabelInput">Tip / Note Label</label>
+        <input type="text" id="tipLabelInput" class="ldp-b-input" value="Note:" placeholder="e.g., Tip: or blank" />
       </div>
       <div class="ldp-b-field">
-        <label class="ldp-b-label" for="tipInput">Custom Tip / Note Line (leave blank to hide)</label>
-        <input type="text" id="tipInput" class="ldp-b-input" value="Bundle all your feedback notes together before submitting the form below!" placeholder="Type any client note or leave blank..." />
+        <label class="ldp-b-label" for="tipInput">Tip / Note Callout (leave blank to hide)</label>
+        <input type="text" id="tipInput" class="ldp-b-input" value="Please review and bundle all your notes for each round together before letting me know you're ready for edits." placeholder="Optional boxed note at the bottom..." />
       </div>
     </div>
 
@@ -426,12 +455,19 @@
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const isEmbed = params.has("embed") || params.has("tip") || params.has("heading") || params.has("pill") || params.has("subpill");
+      const isEmbed =
+        params.has("embed") ||
+        params.has("body") ||
+        params.has("tip") ||
+        params.has("heading") ||
+        params.has("pill") ||
+        params.has("subpill");
 
       const rawPill = params.get("pill");
       const rawSubpill = params.get("subpill");
       const rawIcon = params.get("icon");
       const rawHeading = params.get("heading");
+      const rawBody = params.get("body");
       const rawTipLabel = params.get("tiplabel");
       const rawTip = params.get("tip");
       const rawTheme = params.get("theme");
@@ -462,6 +498,7 @@
       const subpillEl = document.getElementById("dzSubpill");
       const iconEl = document.getElementById("dzIcon");
       const headingEl = document.getElementById("dzHeading");
+      const bodyEl = document.getElementById("dzBody");
       const tipRowEl = document.getElementById("dzTipRow");
       const tipLabelEl = document.getElementById("dzTipLabel");
       const tipTextEl = document.getElementById("dzTipText");
@@ -489,6 +526,13 @@
         }
 
         headingEl.textContent = cfg.heading || "Proofs + Feedback Dropzone";
+
+        if (cfg.body) {
+          bodyEl.textContent = cfg.body;
+          bodyEl.style.display = "block";
+        } else {
+          bodyEl.style.display = "none";
+        }
 
         if (cfg.tip) {
           tipRowEl.style.display = "block";
@@ -529,8 +573,9 @@
         subpill: "3 Revision Rounds Included",
         icon: "🖼️",
         heading: "Proofs + Feedback Dropzone",
-        tipLabel: "Tip:",
-        tip: "Bundle all your feedback notes together before submitting the form below!"
+        body: "I’ll upload work-in-progress drafts right here for you to look over!",
+        tipLabel: "Note:",
+        tip: "Please review and bundle all your notes for each round together before letting me know you're ready for edits."
       };
 
       if (isEmbed) {
@@ -539,6 +584,7 @@
           subpill: rawSubpill !== null ? (rawSubpill.toLowerCase() === "none" ? "" : rawSubpill) : defaults.subpill,
           icon: rawIcon !== null ? (rawIcon.toLowerCase() === "none" ? "" : rawIcon) : defaults.icon,
           heading: rawHeading !== null ? rawHeading : defaults.heading,
+          body: rawBody !== null ? (rawBody.toLowerCase() === "none" ? "" : rawBody) : defaults.body,
           tipLabel: rawTipLabel !== null ? (rawTipLabel.toLowerCase() === "none" ? "" : rawTipLabel) : defaults.tipLabel,
           tip: rawTip !== null ? (rawTip.toLowerCase() === "none" ? "" : rawTip) : defaults.tip
         });
@@ -549,6 +595,7 @@
         const subpillInput = document.getElementById("subpillInput");
         const iconInput = document.getElementById("iconInput");
         const headingInput = document.getElementById("headingInput");
+        const bodyInput = document.getElementById("bodyInput");
         const tipLabelInput = document.getElementById("tipLabelInput");
         const tipInput = document.getElementById("tipInput");
         const bgSelect = document.getElementById("bgSelect");
@@ -563,6 +610,7 @@
             subpill: subpillInput.value.trim(),
             icon: iconInput.value.trim(),
             heading: headingInput.value.trim(),
+            body: bodyInput.value.trim(),
             tipLabel: tipLabelInput.value.trim(),
             tip: tipInput.value.trim()
           };
@@ -581,6 +629,7 @@
           if (cfg.subpill !== defaults.subpill) u.searchParams.set("subpill", cfg.subpill || "none");
           if (cfg.icon !== defaults.icon) u.searchParams.set("icon", cfg.icon || "none");
           if (cfg.heading && cfg.heading !== defaults.heading) u.searchParams.set("heading", cfg.heading);
+          if (cfg.body !== defaults.body) u.searchParams.set("body", cfg.body || "none");
           if (cfg.tipLabel !== defaults.tipLabel) u.searchParams.set("tiplabel", cfg.tipLabel || "none");
           if (cfg.tip !== defaults.tip) u.searchParams.set("tip", cfg.tip || "none");
           if (isTrans) u.searchParams.set("bg", "transparent");
@@ -588,7 +637,7 @@
           urlOutput.value = u.toString();
         }
 
-        [pillInput, subpillInput, iconInput, headingInput, tipLabelInput, tipInput].forEach(el => {
+        [pillInput, subpillInput, iconInput, headingInput, bodyInput, tipLabelInput, tipInput].forEach(el => {
           el.addEventListener("input", syncBuilder);
         });
         bgSelect.addEventListener("change", syncBuilder);
