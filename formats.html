@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — File Format Cheat-Sheet</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 4px;
+    }
+
+    /* Main Card */
+    .ldp-fmt-card {
+      width: 100%;
+      height: 100%;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: clamp(11px, 2.2vw, 16px);
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.6vh, 12px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Top Header */
+    .ldp-fmt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .ldp-fmt-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #622822;
+      background-color: #bad37e;
+      border: 1.5px solid #622822;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ldp-theme-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    /* Tab Bar */
+    .ldp-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ldp-tab-btn {
+      appearance: none;
+      background-color: #fffaf4;
+      border: 2px solid #622822;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: clamp(0.7rem, 2vw, 0.78rem);
+      font-weight: 800;
+      color: #622822;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-tab-btn:hover {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    .ldp-tab-btn.active {
+      background-color: #f77551;
+      color: #ffffff;
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    /* Format Cards Grid */
+    .ldp-fmt-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: clamp(7px, 1.4vw, 10px);
+      align-content: stretch;
+    }
+
+    .ldp-fmt-item {
+      background-color: #ffffff;
+      border: 1.5px solid #eadbc8;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ldp-fmt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-ext-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #622822;
+      background-color: #ffe8e0;
+      border: 1.5px solid #622822;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    .ldp-ext-pill.is-peri {
+      background-color: #ebe9fe;
+      color: #4e58af;
+    }
+
+    .ldp-ext-pill.is-sage {
+      background-color: #eef6dc;
+      color: #3d5214;
+    }
+
+    .ldp-profile-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #7a524c;
+    }
+
+    .ldp-fmt-desc {
+      margin: 0;
+      font-size: 0.77rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #3a221f;
+    }
+
+    .ldp-fmt-best {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: #622822;
+      background-color: #fffaf4;
+      border: 1px dashed #d9c4b1;
+      border-radius: 7px;
+      padding: 4px 7px;
+    }
+
+    /* Bottom Tip Strip */
+    .ldp-fmt-tip {
+      flex-shrink: 0;
+      background-color: #fff3eb;
+      border: 1.5px dashed #f77551;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #422926;
+    }
+
+    .ldp-fmt-tip strong {
+      color: #622822;
+    }
+
+    /* Mobile Anti-Squish & Anti-Cutoff */
+    @media (max-width: 540px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .ldp-fmt-card {
+        height: auto;
+        min-height: calc(100vh - 8px);
+        padding: 10px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+
+      .ldp-tab-btn {
+        padding: 6px 4px;
+        font-size: 0.68rem;
+      }
+
+      .ldp-fmt-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-fmt-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-tab-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-tab-btn.active {
+      background-color: #f77551;
+      color: #ffffff;
+      box-shadow: 0 2px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-fmt-item {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-ext-pill {
+      border-color: #140e0d;
+    }
+
+    body.dark-mode .ldp-profile-tag {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-fmt-desc {
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-fmt-best {
+      background-color: #261d1b;
+      border-color: #5c433d;
+      color: #eadbd2;
+    }
+
+    body.dark-mode .ldp-fmt-tip {
+      background-color: #382824;
+      border-color: #f77551;
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-fmt-tip strong {
+      color: #f77551;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-fmt-card">
+    <!-- Top Header -->
+    <div class="ldp-fmt-top">
+      <span class="ldp-fmt-badge">📁 File Format &amp; Delivery Guide</span>
+      <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="ldp-tab-bar" role="tablist" aria-label="File Format Categories">
+      <button type="button" class="ldp-tab-btn active" role="tab" aria-selected="true" data-tab="print">🖨️ Print Files</button>
+      <button type="button" class="ldp-tab-btn" role="tab" aria-selected="false" data-tab="web">💻 Web &amp; Social</button>
+      <button type="button" class="ldp-tab-btn" role="tab" aria-selected="false" data-tab="vector">✏️ Source Vectors</button>
+    </div>
+
+    <!-- Dynamic Format Cards -->
+    <div class="ldp-fmt-grid" id="fmtGrid"></div>
+
+    <!-- Bottom Quick Rule -->
+    <div class="ldp-fmt-tip" id="fmtTip"></div>
+  </div>
+
+  <script>
+    (function () {
+      const formatData = {
+        print: {
+          tip: "<strong>Quick Rule:</strong> Sending files to a local print shop, packaging vendor, or sticker printer? Always upload the <strong>Print-Ready .PDF</strong> first!",
+          items: [
+            {
+              ext: ".PDF (Print-Ready)",
+              tone: "peach",
+              profile: "CMYK • 300 DPI",
+              desc: "Your press-ready master file with fonts outlined and 0.125\" bleed margins locked in so colors and text never shift.",
+              best: "Best for: Packaging, labels, stickers, cards & posters"
+            },
+            {
+              ext: ".PNG (300 DPI)",
+              tone: "sage",
+              profile: "Transparent • High-Res",
+              desc: "Crisp high-resolution artwork with a clear background—ideal for print-on-demand uploaders that require PNGs.",
+              best: "Best for: Fourthwall, Printful, tees, mugs & totes"
+            },
+            {
+              ext: ".JPG (300 DPI)",
+              tone: "peri",
+              profile: "Flat • Full-Bleed",
+              desc: "High-resolution flattened image with no transparency, sized cleanly for standard photo and frame labs.",
+              best: "Best for: Wall art prints & quick visual proofs"
+            }
+          ]
+        },
+        web: {
+          tip: "<strong>Quick Rule:</strong> Uploading to Twitch, Discord, Canva, or your website? Stick to <strong>.PNG</strong> for crisp transparent edges and <strong>.GIF</strong> for loops!",
+          items: [
+            {
+              ext: ".PNG (sRGB)",
+              tone: "sage",
+              profile: "Transparent BG",
+              desc: "Lossless web image with clean transparent edges so your art sits smoothly over dark or light screens.",
+              best: "Best for: Emotes, sub badges, logos, overlays & Canva"
+            },
+            {
+              ext: ".GIF",
+              tone: "peach",
+              profile: "Looping Animation",
+              desc: "Lightweight animated image format pre-sized to stay under platform file-size caps.",
+              best: "Best for: Animated emotes, alerts & stream stickers"
+            },
+            {
+              ext: ".ZIP",
+              tone: "peri",
+              profile: "Delivery Bundle",
+              desc: "A neat compressed folder containing all your organized sizes plus your ReadMe guide—unzip before uploading!",
+              best: "Best for: Downloading your entire deliverable pack at once"
+            }
+          ]
+        },
+        vector: {
+          tip: "<strong>Quick Rule:</strong> Source vectors scale infinitely without ever getting blurry—keep these backed up safely for future merch, signage, or recolors!",
+          items: [
+            {
+              ext: ".SVG",
+              tone: "peri",
+              profile: "Scalable Vector",
+              desc: "Mathematical vector paths that scale from a 24px browser favicon up to a storefront sign with zero pixelation.",
+              best: "Best for: Websites, Canva Pro, laser/vinyl cutters & logos"
+            },
+            {
+              ext: ".EPS / .PDF Vector",
+              tone: "peach",
+              profile: "Universal Vector",
+              desc: "Industry-standard editable vector artwork that commercial printers, embroiderers, and sign makers can open directly.",
+              best: "Best for: Screen printers, embroidery & foil stamping"
+            },
+            {
+              ext: ".AFDESIGN / .AI",
+              tone: "sage",
+              profile: "Master Working File",
+              desc: "Editable layered source file (included when source files are part of your project scope or buyout).",
+              best: "Best for: Future in-house edits & brand archive"
+            }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+      const rawTab = (params.get("tab") || "print").toLowerCase();
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Theme Setup
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      const grid = document.getElementById("fmtGrid");
+      const tipEl = document.getElementById("fmtTip");
+      const tabBtns = document.querySelectorAll(".ldp-tab-btn");
+
+      function renderTab(tabKey) {
+        const data = formatData[tabKey] || formatData.print;
+
+        tabBtns.forEach(btn => {
+          const active = btn.dataset.tab === tabKey;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        grid.innerHTML = "";
+        data.items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "ldp-fmt-item";
+
+          const head = document.createElement("div");
+          head.className = "ldp-fmt-head";
+
+          const pill = document.createElement("span");
+          pill.className = "ldp-ext-pill" + (item.tone === "peri" ? " is-peri" : item.tone === "sage" ? " is-sage" : "");
+          pill.textContent = item.ext;
+
+          const prof = document.createElement("span");
+          prof.className = "ldp-profile-tag";
+          prof.textContent = item.profile;
+
+          head.append(pill, prof);
+
+          const desc = document.createElement("p");
+          desc.className = "ldp-fmt-desc";
+          desc.textContent = item.desc;
+
+          const best = document.createElement("div");
+          best.className = "ldp-fmt-best";
+          best.textContent = item.best;
+
+          card.append(head, desc, best);
+          grid.appendChild(card);
+        });
+
+        tipEl.innerHTML = data.tip;
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => renderTab(btn.dataset.tab));
+      });
+
+      const initialTab = formatData[rawTab] ? rawTab : "print";
+      renderTab(initialTab);
+    })();
+  </script>
+</body>
+</html>
