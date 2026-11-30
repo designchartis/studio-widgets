@@ -18,46 +18,40 @@
     }
 
     body {
-      padding: 3px;
+      padding: 4px;
     }
 
+    /* Stretch 100% vertically & horizontally when embedded in Notion (Desktop) */
     html.is-embed,
     body.is-embed {
       height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(98, 40, 34, 0.28) transparent;
+      overflow: hidden;
     }
-
-    html.is-embed::-webkit-scrollbar,
-    body.is-embed::-webkit-scrollbar { width: 4px; }
-    html.is-embed::-webkit-scrollbar-thumb,
-    body.is-embed::-webkit-scrollbar-thumb { background: rgba(98, 40, 34, 0.28); border-radius: 999px; }
 
     .ldp-hud-card {
       width: 100%;
       background-color: #fff8f0;
       border: 2px solid #622822;
       border-radius: 16px;
-      padding: 12px 15px;
+      padding: clamp(12px, 2.2vw, 18px);
       box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
+      gap: clamp(10px, 1.8vh, 14px);
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     body.is-embed .ldp-hud-card {
-      min-height: 100%;
+      height: 100%;
     }
 
+    /* Top Status Bar */
     .ldp-hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -65,38 +59,46 @@
     .ldp-hud-pills {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .ldp-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background-color: #bad37e;
       color: #622822;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 2px 10px;
+      letter-spacing: 0.6px;
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
-    .ldp-status-pill.is-done { background-color: #a59efd; color: #ffffff; }
+    .ldp-status-pill.is-done {
+      background-color: #a59efd;
+      color: #ffffff;
+    }
 
     .ldp-pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background-color: #1e6b34;
       box-shadow: 0 0 0 3px rgba(30, 107, 52, 0.22);
       display: inline-block;
+      flex-shrink: 0;
       animation: ldpHudPulse 1.8s ease-in-out infinite;
     }
 
-    .ldp-status-pill.is-done .ldp-pulse-dot { background-color: #ffffff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28); animation: none; }
+    .ldp-status-pill.is-done .ldp-pulse-dot {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+      animation: none;
+    }
 
     @keyframes ldpHudPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -109,8 +111,8 @@
       color: #4e58af;
       border: 1.5px solid #622822;
       font-weight: 800;
-      font-size: 0.68rem;
-      padding: 2px 9px;
+      font-size: 0.7rem;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
@@ -119,250 +121,751 @@
       background: #fffaf4;
       border: 1.5px solid #622822;
       border-radius: 999px;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       padding: 0;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-left: auto;
+      flex-shrink: 0;
       transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover { transform: scale(1.08); border-color: #f77551; }
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
 
+    /* Main Split Body */
     .ldp-hud-body {
       flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 1.28fr;
-      gap: 11px;
+      grid-template-columns: 1fr 1.32fr;
+      gap: clamp(10px, 2vw, 16px);
       align-items: stretch;
     }
 
-    .ldp-snap-box,
-    .ldp-prog-box {
+    /* Left Box: Snapshot Details */
+    .ldp-snap-box {
       background-color: #ffffff;
       border: 1.5px solid #eadbc8;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 13px;
+      padding: clamp(10px, 1.8vh, 14px) 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-snap-list { display: flex; flex-direction: column; gap: 6px; }
+    .ldp-snap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
 
     .ldp-snap-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 10px;
+      font-size: 0.82rem;
       border-bottom: 1px dashed #efe2d5;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
     }
 
-    .ldp-snap-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ldp-snap-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
 
     .ldp-snap-key {
-      font-size: 0.69rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       color: #7a524c;
       flex-shrink: 0;
     }
 
-    .ldp-snap-val { font-weight: 800; color: #622822; text-align: right; word-break: break-word; }
+    .ldp-snap-val {
+      font-weight: 800;
+      color: #622822;
+      text-align: right;
+      word-break: break-word;
+    }
 
     .ldp-snap-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       width: 100%;
       background-color: #f77551;
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.75rem;
-      padding: 6px 10px;
-      border-radius: 8px;
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 9px;
       border: 2px solid #622822;
       box-shadow: 0 3px 0 #622822;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
 
-    .ldp-snap-cta:hover { background-color: #e05e3a; transform: translateY(1px); box-shadow: 0 2px 0 #622822; }
-    .ldp-snap-cta:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
+    .ldp-snap-cta:hover {
+      background-color: #e05e3a;
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #622822;
+    }
 
-    .ldp-prog-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .ldp-prog-title { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #7a524c; }
-    .ldp-prog-pct { font-size: 0.69rem; font-weight: 800; color: #622822; }
+    .ldp-snap-cta:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
 
+    /* Right Box: Dynamic Phase Stepper */
+    .ldp-prog-box {
+      background-color: #ffffff;
+      border: 1.5px solid #eadbc8;
+      border-radius: 13px;
+      padding: clamp(10px, 1.8vh, 14px) 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ldp-prog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ldp-prog-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #7a524c;
+    }
+
+    .ldp-prog-pct {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #622822;
+    }
+
+    /* Dynamic N-Node Track */
     .ldp-track-wrap {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
       align-items: start;
       padding: 2px 0;
     }
 
     .ldp-track-line {
       position: absolute;
-      top: 15px;
-      left: 12%;
-      right: 12%;
-      height: 4px;
+      top: 17px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 5px;
       background-color: #efe2d5;
       border-radius: 999px;
       z-index: 0;
       overflow: hidden;
     }
 
-    .ldp-track-fill { height: 100%; width: 0%; background-color: #bad37e; transition: width 0.25s ease; }
+    .ldp-track-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #bad37e;
+      transition: width 0.25s ease;
+    }
 
     .ldp-node-col {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+      margin: 0;
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 5px;
+      min-width: 0;
+      cursor: pointer;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .ldp-node {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: 2px solid #cbb5a2;
       background-color: #fffaf4;
       color: #7a524c;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 0 #cbb5a2;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .ldp-node.done { background-color: #bad37e; border-color: #622822; color: #622822; box-shadow: 0 2px 0 #622822; }
-    .ldp-node.active { background-color: #f77551; border-color: #622822; color: #ffffff; box-shadow: 0 3px 0 #622822; transform: translateY(-1px); }
+    .ldp-node-col:hover .ldp-node {
+      transform: translateY(-1px);
+      border-color: #f77551;
+    }
 
-    .ldp-node-lbl { font-size: 0.65rem; font-weight: 700; color: #7a524c; line-height: 1.18; }
+    .ldp-node.done {
+      background-color: #bad37e;
+      border-color: #622822;
+      color: #622822;
+      box-shadow: 0 2px 0 #622822;
+    }
+
+    .ldp-node.active {
+      background-color: #f77551;
+      border-color: #622822;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #622822;
+      transform: translateY(-1px);
+    }
+
+    .ldp-node-col.is-previewing .ldp-node {
+      outline: 2px dashed #a59efd;
+      outline-offset: 2px;
+    }
+
+    .ldp-node-lbl {
+      font-size: clamp(0.62rem, 1.8vw, 0.68rem);
+      font-weight: 700;
+      color: #7a524c;
+      line-height: 1.18;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
     .ldp-node-col.is-active .ldp-node-lbl,
-    .ldp-node-col.is-done .ldp-node-lbl { color: #622822; font-weight: 800; }
+    .ldp-node-col.is-done .ldp-node-lbl {
+      color: #622822;
+      font-weight: 800;
+    }
 
+    /* Active Step Callout Strip */
     .ldp-step-note {
       background-color: #fff3eb;
       border: 1.5px dashed #f77551;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.74rem;
-      line-height: 1.33;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      line-height: 1.35;
       color: #422926;
     }
 
-    .ldp-step-note strong { color: #622822; }
+    .ldp-step-note strong {
+      color: #622822;
+    }
 
+    .ldp-preview-reset {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      color: #622822;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      margin-left: 6px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    /* Optional Client Homework / Studio Notepad Strip */
     .ldp-notepad {
       flex-shrink: 0;
       background-color: #fffdf7;
       border: 2px dashed #a59efd;
-      border-radius: 12px;
-      padding: 8px 11px;
+      border-radius: 13px;
+      padding: 10px 13px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .ldp-notepad-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ldp-notepad-badge { display: inline-block; background-color: #ebe9fe; color: #4e58af; border: 1.5px solid #622822; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px; }
-    .ldp-notepad-body { font-size: 0.78rem; font-weight: 600; line-height: 1.42; color: #3a221f; white-space: pre-line; word-break: break-word; padding-left: 2px; }
-
-    @media (max-width: 580px) {
-      .ldp-hud-card { padding: 10px 11px; gap: 7px; }
-      .ldp-hud-body { grid-template-columns: 1fr; gap: 7px; }
-      .ldp-snap-box, .ldp-prog-box { padding: 8px 10px; gap: 6px; }
-      .ldp-snap-row { font-size: 0.75rem; padding-bottom: 3px; }
-      .ldp-node { width: 25px; height: 25px; font-size: 0.66rem; border-radius: 7px; }
-      .ldp-track-line { top: 13px; }
-      .ldp-node-lbl { font-size: 0.6rem; }
-      .ldp-step-note { font-size: 0.71rem; padding: 5px 8px; }
-      .ldp-notepad-body { font-size: 0.73rem; }
+    .ldp-notepad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Dark Mode Overrides */
-    html.dark-mode, body.dark-mode { background-color: #191919; color: #fff8f0; }
-    html.bg-transparent, body.bg-transparent { background-color: transparent !important; }
-    body.dark-mode .ldp-hud-card { background-color: #231b19; border-color: #9e584f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
-    body.dark-mode .ldp-theme-btn { background-color: #2f2421; border-color: #9e584f; }
-    body.dark-mode .ldp-rev-pill { border-color: #9e584f; }
-    body.dark-mode .ldp-snap-box, body.dark-mode .ldp-prog-box { background-color: #2f2421; border-color: #4d3934; }
-    body.dark-mode .ldp-snap-row { border-bottom-color: #45332f; }
-    body.dark-mode .ldp-snap-key, body.dark-mode .ldp-prog-title { color: #cbb6aa; }
-    body.dark-mode .ldp-snap-val, body.dark-mode .ldp-prog-pct { color: #fff8f0; }
-    body.dark-mode .ldp-snap-cta { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
-    body.dark-mode .ldp-track-line { background-color: #45332f; }
-    body.dark-mode .ldp-node { background-color: #3a2d29; border-color: #664d47; color: #cbb6aa; box-shadow: 0 2px 0 #140e0d; }
-    body.dark-mode .ldp-node.done { background-color: #bad37e; border-color: #140e0d; color: #2d1714; }
-    body.dark-mode .ldp-node.active { background-color: #f77551; border-color: #140e0d; color: #ffffff; }
-    body.dark-mode .ldp-node-lbl { color: #b59e92; }
-    body.dark-mode .ldp-node-col.is-active .ldp-node-lbl, body.dark-mode .ldp-node-col.is-done .ldp-node-lbl { color: #fff8f0; }
-    body.dark-mode .ldp-step-note { background-color: #382824; border-color: #f77551; color: #efe2d8; }
-    body.dark-mode .ldp-step-note strong { color: #fff8f0; }
-    body.dark-mode .ldp-notepad { background-color: #2b2126; border-color: #a59efd; }
-    body.dark-mode .ldp-notepad-badge { border-color: #140e0d; }
-    body.dark-mode .ldp-notepad-body { color: #f4eae4; }
+    .ldp-notepad-badge {
+      display: inline-block;
+      background-color: #ebe9fe;
+      color: #4e58af;
+      border: 1.5px solid #622822;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
 
-    /* Builder Panel */
-    .ldp-builder { max-width: 720px; margin: 14px auto; background-color: #ffffff; border: 2px dashed #cbb5a2; border-radius: 16px; padding: 16px; }
-    body.dark-mode .ldp-builder { background-color: #231b19; border-color: #6e4741; }
-    .ldp-builder h3 { margin: 0 0 4px 0; font-size: 1rem; color: #622822; }
-    body.dark-mode .ldp-builder h3 { color: #fff8f0; }
-    .ldp-builder p { margin: 0 0 12px 0; font-size: 0.82rem; color: #523531; }
-    body.dark-mode .ldp-builder p { color: #d6c3b8; }
-    .ldp-b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .ldp-b-group { margin-bottom: 10px; }
-    .ldp-b-group label { display: block; font-size: 0.75rem; font-weight: 800; color: #622822; margin-bottom: 4px; }
-    body.dark-mode .ldp-b-group label { color: #fff8f0; }
-    .ldp-b-input, .ldp-b-select, .ldp-b-textarea { width: 100%; padding: 7px 10px; border: 1.5px solid #d9c4b1; border-radius: 8px; font-size: 0.82rem; font-family: inherit; color: #2d1714; background: #fffaf4; }
-    .ldp-b-textarea { resize: vertical; line-height: 1.4; }
-    body.dark-mode .ldp-b-input, body.dark-mode .ldp-b-select, body.dark-mode .ldp-b-textarea { background: #2f2421; border-color: #6e4741; color: #fff8f0; }
-    .ldp-step-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ldp-step-pick { flex: 1; min-width: 105px; padding: 7px 8px; border: 1.5px solid #622822; border-radius: 8px; background: #fffaf4; color: #622822; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
-    body.dark-mode .ldp-step-pick { background: #2f2421; border-color: #9e584f; color: #fff8f0; }
-    .ldp-step-pick.active { background: #f77551; color: #ffffff; }
-    .ldp-copy-btn { margin-top: 6px; background: #f77551; color: #ffffff; border: 2px solid #622822; font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #622822; }
-    body.dark-mode .ldp-copy-btn { border-color: #9e584f; box-shadow: 0 3px 0 #120c0b; }
-    .ldp-copy-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #622822; }
-    .ldp-url-out { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #bad37e; background: #f7fbee; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #2d1714; }
-    body.dark-mode .ldp-url-out { background: #1b2416; color: #d9efb2; }
+    .ldp-notepad-body {
+      font-size: 0.81rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #3a221f;
+      white-space: pre-line;
+      word-break: break-word;
+      padding-left: 2px;
+    }
+
+    /* Mobile Anti-Squish & Anti-Cutoff */
+    @media (max-width: 560px) {
+      html.is-embed,
+      body.is-embed {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      body.is-embed .ldp-hud-card {
+        height: auto;
+        min-height: calc(100vh - 8px);
+      }
+
+      .ldp-hud-body {
+        grid-template-columns: 1fr;
+      }
+
+      .ldp-node {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+        border-radius: 9px;
+      }
+
+      .ldp-track-line {
+        top: 15px;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-hud-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-rev-pill {
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-snap-box,
+    body.dark-mode .ldp-prog-box {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-snap-row {
+      border-bottom-color: #45332f;
+    }
+
+    body.dark-mode .ldp-snap-key,
+    body.dark-mode .ldp-prog-title {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-snap-val,
+    body.dark-mode .ldp-prog-pct {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-snap-cta {
+      border-color: #9e584f;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-track-line {
+      background-color: #45332f;
+    }
+
+    body.dark-mode .ldp-node {
+      background-color: #3a2d29;
+      border-color: #664d47;
+      color: #cbb6aa;
+      box-shadow: 0 2px 0 #140e0d;
+    }
+
+    body.dark-mode .ldp-node.done {
+      background-color: #bad37e;
+      border-color: #140e0d;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-node.active {
+      background-color: #f77551;
+      border-color: #140e0d;
+      color: #ffffff;
+    }
+
+    body.dark-mode .ldp-node-lbl {
+      color: #b59e92;
+    }
+
+    body.dark-mode .ldp-node-col.is-active .ldp-node-lbl,
+    body.dark-mode .ldp-node-col.is-done .ldp-node-lbl {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-step-note {
+      background-color: #382824;
+      border-color: #f77551;
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-step-note strong {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-preview-reset {
+      background-color: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-notepad {
+      background-color: #2b2126;
+      border-color: #a59efd;
+    }
+
+    body.dark-mode .ldp-notepad-badge {
+      border-color: #140e0d;
+    }
+
+    body.dark-mode .ldp-notepad-body {
+      color: #f4eae4;
+    }
+
+    /* Builder Panel (Hidden automatically when query params are present) */
+    .ldp-builder {
+      max-width: 760px;
+      margin: 14px auto;
+      background-color: #ffffff;
+      border: 2px dashed #cbb5a2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    body.dark-mode .ldp-builder {
+      background-color: #231b19;
+      border-color: #6e4741;
+    }
+
+    .ldp-builder h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #622822;
+    }
+
+    body.dark-mode .ldp-builder h3 {
+      color: #fff8f0;
+    }
+
+    .ldp-builder p {
+      margin: 0 0 12px 0;
+      font-size: 0.82rem;
+      color: #523531;
+    }
+
+    body.dark-mode .ldp-builder p {
+      color: #d6c3b8;
+    }
+
+    .ldp-b-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ldp-b-group {
+      margin-bottom: 12px;
+    }
+
+    .ldp-b-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #622822;
+      margin-bottom: 4px;
+    }
+
+    body.dark-mode .ldp-b-group label {
+      color: #fff8f0;
+    }
+
+    .ldp-b-input, .ldp-b-select, .ldp-b-textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid #d9c4b1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: #2d1714;
+      background: #fffaf4;
+    }
+
+    .ldp-b-textarea {
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    body.dark-mode .ldp-b-input,
+    body.dark-mode .ldp-b-select,
+    body.dark-mode .ldp-b-textarea {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #fff8f0;
+    }
+
+    /* Preset Pills & Custom Phase Editor */
+    .ldp-preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .ldp-preset-btn {
+      appearance: none;
+      background: #f3e6d8;
+      border: 1.5px solid #cbb5a2;
+      color: #622822;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .ldp-preset-btn:hover {
+      border-color: #f77551;
+    }
+
+    body.dark-mode .ldp-preset-btn {
+      background: #2f2421;
+      border-color: #6e4741;
+      color: #eadbd2;
+    }
+
+    .ldp-phase-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .ldp-phase-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fffaf4;
+      border: 1.5px solid #eadbc8;
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    body.dark-mode .ldp-phase-row {
+      background: #2a201d;
+      border-color: #4d3934;
+    }
+
+    .ldp-phase-num {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #7a524c;
+      min-width: 24px;
+    }
+
+    body.dark-mode .ldp-phase-num {
+      color: #cbb6aa;
+    }
+
+    .ldp-phase-name {
+      width: 145px;
+      flex-shrink: 0;
+    }
+
+    .ldp-phase-focus {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .ldp-b-btn {
+      background: #fffaf4;
+      border: 2px solid #622822;
+      color: #622822;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-b-btn {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-b-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-b-del {
+      background: #ffe4dc;
+      border: 1.5px solid #622822;
+      color: #622822;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-step-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ldp-step-pick {
+      flex: 1;
+      min-width: 105px;
+      padding: 7px 8px;
+      border: 1.5px solid #622822;
+      border-radius: 8px;
+      background: #fffaf4;
+      color: #622822;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.dark-mode .ldp-step-pick {
+      background: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+    }
+
+    .ldp-step-pick.active {
+      background: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-copy-btn {
+      margin-top: 6px;
+      background: #f77551;
+      color: #ffffff;
+      border: 2px solid #622822;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+    }
+
+    body.dark-mode .ldp-copy-btn {
+      border-color: #9e584f;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    .ldp-copy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #622822;
+    }
+
+    .ldp-url-out {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #bad37e;
+      background: #f7fbee;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: #2d1714;
+    }
+
+    body.dark-mode .ldp-url-out {
+      background: #1b2416;
+      color: #d9efb2;
+    }
   </style>
 </head>
 <body>
   <div class="ldp-hud-card">
+    <!-- Top Bar -->
     <div class="ldp-hud-top">
       <div class="ldp-hud-pills">
         <span class="ldp-status-pill" id="statusPill">
           <span class="ldp-pulse-dot"></span>
-          <span id="statusText">Phase 2: Rough Sketching</span>
+          <span id="statusText">Phase 2: Rough Sketch</span>
         </span>
         <span class="ldp-rev-pill" id="revPill">Revisions: 0 / 3</span>
       </div>
       <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
     </div>
 
+    <!-- Main Split Content -->
     <div class="ldp-hud-body">
+      <!-- Left: Project Snapshot -->
       <div class="ldp-snap-box">
         <div class="ldp-snap-list">
           <div class="ldp-snap-row">
@@ -384,44 +887,25 @@
         </a>
       </div>
 
+      <!-- Right: Dynamic Studio Progress -->
       <div class="ldp-prog-box">
         <div class="ldp-prog-header">
           <span class="ldp-prog-title">🗺️ Studio Progress</span>
           <span class="ldp-prog-pct" id="progPct">Step 2 of 4</span>
         </div>
 
-        <div class="ldp-track-wrap">
-          <div class="ldp-track-line">
+        <div class="ldp-track-wrap" id="trackWrap">
+          <div class="ldp-track-line" id="trackLine">
             <div class="ldp-track-fill" id="trackFill"></div>
           </div>
-
-          <div class="ldp-node-col" data-node="1">
-            <div class="ldp-node">01</div>
-            <span class="ldp-node-lbl">Kickoff &amp; Deposit</span>
-          </div>
-
-          <div class="ldp-node-col" data-node="2">
-            <div class="ldp-node">02</div>
-            <span class="ldp-node-lbl">Rough Sketch</span>
-          </div>
-
-          <div class="ldp-node-col" data-node="3">
-            <div class="ldp-node">03</div>
-            <span class="ldp-node-lbl">Color &amp; Revisions</span>
-          </div>
-
-          <div class="ldp-node-col" data-node="4">
-            <div class="ldp-node">04</div>
-            <span class="ldp-node-lbl">Final Delivery</span>
-          </div>
+          <div id="trackNodes" style="display: contents;"></div>
         </div>
 
-        <div class="ldp-step-note" id="stepNote">
-          <strong>Current Focus:</strong> Sketching rough concepts! Once posted below, drop your bundled notes in the feedback form.
-        </div>
+        <div class="ldp-step-note" id="stepNote"></div>
       </div>
     </div>
 
+    <!-- Optional Client Homework / Studio Notepad (Hidden automatically if empty) -->
     <div class="ldp-notepad" id="notepadBox" style="display: none;">
       <div class="ldp-notepad-head">
         <span class="ldp-notepad-badge" id="notepadBadge">📝 Client Homework</span>
@@ -430,9 +914,10 @@
     </div>
   </div>
 
+  <!-- URL Builder (Hidden automatically when query params are present) -->
   <div class="ldp-builder" id="hudBuilder" style="display: none;">
-    <h3>📌 Project Snapshot &amp; Progress URL Generator</h3>
-    <p>Fill in your client’s details below, then copy the link into Notion’s <strong>/embed</strong> block:</p>
+    <h3>📌 Project Snapshot &amp; Custom Phase URL Generator</h3>
+    <p>Fill in your client’s details, customize the project phases below, and copy the link into Notion’s <strong>/embed</strong> block:</p>
 
     <div class="ldp-b-grid">
       <div class="ldp-b-group">
@@ -449,15 +934,22 @@
       </div>
     </div>
 
+    <!-- Custom Phases Editor -->
     <div class="ldp-b-group">
-      <label>Current Project Phase</label>
-      <div class="ldp-step-btns" id="stepPicker">
-        <button type="button" class="ldp-step-pick" data-step="1">1. Kickoff</button>
-        <button type="button" class="ldp-step-pick active" data-step="2">2. Rough Sketch</button>
-        <button type="button" class="ldp-step-pick" data-step="3">3. Revisions</button>
-        <button type="button" class="ldp-step-pick" data-step="4">4. Final Polish</button>
-        <button type="button" class="ldp-step-pick" data-step="5">🎉 All Done</button>
+      <label>Project Phases &amp; Focus Notes (Custom Step Count + Text)</label>
+      <div class="ldp-preset-bar">
+        <button type="button" class="ldp-preset-btn" data-preset="standard">✨ Standard 4-Step</button>
+        <button type="button" class="ldp-preset-btn" data-preset="packaging">📦 Packaging &amp; Print (5)</button>
+        <button type="button" class="ldp-preset-btn" data-preset="branding">🎨 Brand Identity (5)</button>
+        <button type="button" class="ldp-preset-btn" data-preset="quick">⚡ Quick 3-Step</button>
       </div>
+      <div class="ldp-phase-editor" id="phaseEditor"></div>
+      <button type="button" class="ldp-b-btn" id="addPhaseBtn">+ Add Phase</button>
+    </div>
+
+    <div class="ldp-b-group">
+      <label>Active Project Phase</label>
+      <div class="ldp-step-btns" id="stepPicker"></div>
     </div>
 
     <div class="ldp-b-grid">
@@ -509,16 +1001,95 @@
 
   <script>
     (function () {
-      const stepInfo = {
-        1: { status: "Phase 1: Kickoff & Deposit", pct: "Step 1 of 4", fill: "0%", note: "<strong>Current Focus:</strong> Reviewing your intake form, visual references, and confirming deposit so sketching can begin!" },
-        2: { status: "Phase 2: Rough Sketching", pct: "Step 2 of 4", fill: "33%", note: "<strong>Current Focus:</strong> Sketching rough concepts! Once posted below, drop your bundled notes in the feedback form." },
-        3: { status: "Phase 3: Color & Revisions", pct: "Step 3 of 4", fill: "66%", note: "<strong>Current Focus:</strong> Refining colors, linework, and details based on your bundled revision feedback." },
-        4: { status: "Phase 4: Final Polish", pct: "Step 4 of 4", fill: "100%", note: "<strong>Current Focus:</strong> Wrapping final high-res exports and preparing your ready-to-use files for delivery!" },
-        5: { status: "Completed & Delivered 🎉", pct: "4 of 4 Complete", fill: "100%", note: "<strong>All Wrapped Up:</strong> Final files are unlocked in your Deliverables Vault below. Thank you for creating with me!" }
+      const presets = {
+        standard: [
+          {
+            label: "Kickoff & Deposit",
+            focus: "Reviewing your intake form, visual references, and confirming deposit so sketching can begin!"
+          },
+          {
+            label: "Rough Sketch",
+            focus: "Sketching rough concepts! Once posted below, drop your bundled notes in the feedback form."
+          },
+          {
+            label: "Color & Revisions",
+            focus: "Refining colors, linework, and details based on your bundled revision feedback."
+          },
+          {
+            label: "Final Delivery",
+            focus: "Wrapping final high-res exports and preparing your ready-to-use files for delivery!"
+          }
+        ],
+        packaging: [
+          {
+            label: "Kickoff & Specs",
+            focus: "Confirming dieline dimensions, print finish, and mandatory label copy before layout starts."
+          },
+          {
+            label: "Concept & Layout",
+            focus: "Building initial packaging compositions and typography hierarchy on the flat dieline."
+          },
+          {
+            label: "3D Mockup Review",
+            focus: "Checking wrap alignment and shelf impact on 3D mockups—drop your bundled notes below!"
+          },
+          {
+            label: "Pre-Press & Bleed",
+            focus: "Converting colors to CMYK/Pantone, extending 0.125\" bleeds, and outlining fonts."
+          },
+          {
+            label: "Print-Ready Vault",
+            focus: "Exporting press-ready PDF/X files and packaged source vectors for your printer."
+          }
+        ],
+        branding: [
+          {
+            label: "Discovery & Vibe",
+            focus: "Locking in brand personality, audience positioning, and visual direction moodboards."
+          },
+          {
+            label: "Logo Concepts",
+            focus: "Exploring primary logo marks, custom lettering, and badge lockups."
+          },
+          {
+            label: "Color & Type",
+            focus: "Pairing your brand color palette (HEX/CMYK/PMS) and custom typography system."
+          },
+          {
+            label: "Suite & Revisions",
+            focus: "Refining submarks, patterns, and collateral based on your bundled revision notes."
+          },
+          {
+            label: "Brand Kit Delivery",
+            focus: "Packaging all vector logos, web PNGs, and your mini brand style guide!"
+          }
+        ],
+        quick: [
+          {
+            label: "Kickoff",
+            focus: "Reviewing your brief and references so we can jump straight into production!"
+          },
+          {
+            label: "WIP & Revisions",
+            focus: "Sharing work-in-progress art below—review and send over any bundled edits."
+          },
+          {
+            label: "Final Files",
+            focus: "Polishing final details and uploading your finished files to the vault below."
+          }
+        ]
       };
 
+      const doneFocusDefault = "Final files are unlocked in your Deliverables Vault below. Thank you for creating with me!";
+
       const params = new URLSearchParams(window.location.search);
-      const hasParams = params.has("client") || params.has("project") || params.has("step") || params.has("note");
+      const hasParams =
+        params.has("client") ||
+        params.has("project") ||
+        params.has("step") ||
+        params.has("phases") ||
+        params.has("note");
+
       const rawTheme = params.get("theme");
       const rawBg = params.get("bg");
 
@@ -532,6 +1103,7 @@
         document.body.classList.add("bg-transparent");
       }
 
+      // Theme Setup
       const themeBtn = document.getElementById("themeToggle");
       function applyTheme(dark) {
         document.documentElement.classList.toggle("dark-mode", dark);
@@ -547,11 +1119,31 @@
         applyTheme(!document.body.classList.contains("dark-mode"));
       });
 
+      // Parse custom phases if provided via ?phases=Step1|Step2|Step3 & ?focus=Note1|Note2|Note3
+      function parseInitialPhases() {
+        const rawPhases = params.get("phases");
+        const rawFocus = params.get("focus");
+        if (!rawPhases) {
+          return JSON.parse(JSON.stringify(presets.standard));
+        }
+        const labels = rawPhases.split("|").map(s => s.trim()).filter(Boolean);
+        const focuses = rawFocus ? rawFocus.split("|").map(s => s.trim()) : [];
+        if (!labels.length) {
+          return JSON.parse(JSON.stringify(presets.standard));
+        }
+        return labels.map((label, idx) => ({
+          label,
+          focus: focuses[idx] !== undefined ? focuses[idx] : `Working through ${label}!`
+        }));
+      }
+
       const state = {
         client: params.get("client") || "Client Name",
         project: params.get("project") || "Custom Emote Pack",
         turnaround: params.get("turnaround") || "1–4 Weeks",
-        step: Math.min(5, Math.max(1, parseInt(params.get("step")) || 2)),
+        phases: parseInitialPhases(),
+        step: Math.max(1, parseInt(params.get("step")) || 2),
+        previewStep: null,
         rev: params.get("rev") !== null ? params.get("rev") : "0 / 3",
         btnLabel: params.get("btnLabel") || "",
         btnUrl: params.get("btnUrl") || "",
@@ -559,19 +1151,34 @@
         note: params.get("note") || ""
       };
 
+      function clampStep() {
+        const maxDoneStep = state.phases.length + 1;
+        if (state.step > maxDoneStep) state.step = maxDoneStep;
+        if (state.step < 1) state.step = 1;
+      }
+
       function renderHud() {
+        clampStep();
+        const total = state.phases.length;
+        const isDone = state.step > total;
+
         document.getElementById("valClient").textContent = state.client;
         document.getElementById("valProject").textContent = state.project;
         document.getElementById("valTurnaround").textContent = state.turnaround;
 
-        const info = stepInfo[state.step] || stepInfo[2];
+        // Top Pill
         const statusPill = document.getElementById("statusPill");
-        statusPill.classList.toggle("is-done", state.step === 5);
-        document.getElementById("statusText").textContent = info.status;
-        document.getElementById("progPct").textContent = info.pct;
-        document.getElementById("trackFill").style.width = info.fill;
-        document.getElementById("stepNote").innerHTML = info.note;
+        statusPill.classList.toggle("is-done", isDone);
+        if (isDone) {
+          document.getElementById("statusText").textContent = "Completed & Delivered 🎉";
+          document.getElementById("progPct").textContent = `${total} of ${total} Complete`;
+        } else {
+          const activePhase = state.phases[state.step - 1];
+          document.getElementById("statusText").textContent = `Phase ${state.step}: ${activePhase.label}`;
+          document.getElementById("progPct").textContent = `Step ${state.step} of ${total}`;
+        }
 
+        // Revision Pill
         const revPill = document.getElementById("revPill");
         if (!state.rev || state.rev.toLowerCase() === "none") {
           revPill.style.display = "none";
@@ -580,6 +1187,7 @@
           revPill.textContent = "Revisions: " + state.rev;
         }
 
+        // Optional CTA
         const cta = document.getElementById("snapCta");
         if (state.btnLabel.trim() && state.btnUrl.trim()) {
           cta.style.display = "inline-flex";
@@ -589,6 +1197,7 @@
           cta.style.display = "none";
         }
 
+        // Optional Client Homework Notepad
         const notepadBox = document.getElementById("notepadBox");
         if (state.note.trim()) {
           notepadBox.style.display = "flex";
@@ -598,24 +1207,101 @@
           notepadBox.style.display = "none";
         }
 
-        document.querySelectorAll(".ldp-node-col").forEach(col => {
-          const n = parseInt(col.dataset.node);
-          const circle = col.querySelector(".ldp-node");
-          col.classList.remove("is-done", "is-active");
-          circle.classList.remove("done", "active");
+        // Dynamic Track Geometry
+        const trackWrap = document.getElementById("trackWrap");
+        const trackLine = document.getElementById("trackLine");
+        const trackFill = document.getElementById("trackFill");
+        const trackNodes = document.getElementById("trackNodes");
 
-          if (n < state.step) {
-            col.classList.add("is-done");
+        trackWrap.style.gridTemplateColumns = `repeat(${total}, minmax(0, 1fr))`;
+
+        if (total <= 1) {
+          trackLine.style.display = "none";
+        } else {
+          trackLine.style.display = "block";
+          const insetPct = 100 / (2 * total);
+          trackLine.style.left = insetPct + "%";
+          trackLine.style.right = insetPct + "%";
+          const clampedActive = Math.min(total, state.step);
+          const fillPct = isDone ? 100 : ((clampedActive - 1) / (total - 1)) * 100;
+          trackFill.style.width = fillPct + "%";
+        }
+
+        // Render Step Nodes
+        trackNodes.innerHTML = "";
+        state.phases.forEach((phase, idx) => {
+          const stepNum = idx + 1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ldp-node-col";
+          btn.title = `Preview Phase ${stepNum}: ${phase.label}`;
+
+          const circle = document.createElement("div");
+          circle.className = "ldp-node";
+
+          if (stepNum < state.step) {
+            btn.classList.add("is-done");
             circle.classList.add("done");
             circle.textContent = "✓";
-          } else if (n === state.step) {
-            col.classList.add("is-active");
+          } else if (stepNum === state.step) {
+            btn.classList.add("is-active");
             circle.classList.add("active");
-            circle.textContent = "0" + n;
+            circle.textContent = stepNum < 10 ? "0" + stepNum : String(stepNum);
           } else {
-            circle.textContent = "0" + n;
+            circle.textContent = stepNum < 10 ? "0" + stepNum : String(stepNum);
           }
+
+          if (state.previewStep === stepNum && stepNum !== state.step) {
+            btn.classList.add("is-previewing");
+          }
+
+          const lbl = document.createElement("span");
+          lbl.className = "ldp-node-lbl";
+          lbl.textContent = phase.label;
+
+          btn.appendChild(circle);
+          btn.appendChild(lbl);
+
+          btn.addEventListener("click", () => {
+            state.previewStep = (state.previewStep === stepNum || stepNum === state.step) ? null : stepNum;
+            renderHud();
+          });
+
+          trackNodes.appendChild(btn);
         });
+
+        // Focus / Preview Note Strip
+        const stepNoteEl = document.getElementById("stepNote");
+        stepNoteEl.innerHTML = "";
+
+        if (state.previewStep && state.phases[state.previewStep - 1]) {
+          const p = state.phases[state.previewStep - 1];
+          const strong = document.createElement("strong");
+          strong.textContent = `Phase ${state.previewStep} (${p.label}): `;
+          stepNoteEl.appendChild(strong);
+          stepNoteEl.appendChild(document.createTextNode(p.focus || `Working through ${p.label}.`));
+
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "ldp-preview-reset";
+          resetBtn.textContent = "↩ Current";
+          resetBtn.addEventListener("click", () => {
+            state.previewStep = null;
+            renderHud();
+          });
+          stepNoteEl.appendChild(resetBtn);
+        } else if (isDone) {
+          const strong = document.createElement("strong");
+          strong.textContent = "All Wrapped Up: ";
+          stepNoteEl.appendChild(strong);
+          stepNoteEl.appendChild(document.createTextNode(doneFocusDefault));
+        } else {
+          const activePhase = state.phases[state.step - 1];
+          const strong = document.createElement("strong");
+          strong.textContent = "Current Focus: ";
+          stepNoteEl.appendChild(strong);
+          stepNoteEl.appendChild(document.createTextNode(activePhase.focus || `Working through ${activePhase.label}!`));
+        }
       }
 
       renderHud();
@@ -625,6 +1311,9 @@
         const inClient = document.getElementById("inClient");
         const inProject = document.getElementById("inProject");
         const inTurnaround = document.getElementById("inTurnaround");
+        const phaseEditor = document.getElementById("phaseEditor");
+        const addPhaseBtn = document.getElementById("addPhaseBtn");
+        const stepPicker = document.getElementById("stepPicker");
         const inRev = document.getElementById("inRev");
         const inBtnLabel = document.getElementById("inBtnLabel");
         const inBtnUrl = document.getElementById("inBtnUrl");
@@ -635,6 +1324,97 @@
         const copyBtn = document.getElementById("copyHudBtn");
 
         builder.style.display = "block";
+
+        function isDefaultStandardPhases() {
+          const std = presets.standard;
+          if (state.phases.length !== std.length) return false;
+          return state.phases.every((p, i) => p.label === std[i].label && p.focus === std[i].focus);
+        }
+
+        function renderStepPicker() {
+          clampStep();
+          stepPicker.innerHTML = "";
+          state.phases.forEach((p, idx) => {
+            const stepNum = idx + 1;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ldp-step-pick" + (state.step === stepNum ? " active" : "");
+            btn.textContent = `${stepNum}. ${p.label}`;
+            btn.addEventListener("click", () => {
+              state.step = stepNum;
+              state.previewStep = null;
+              renderStepPicker();
+              syncUrl();
+            });
+            stepPicker.appendChild(btn);
+          });
+
+          const doneNum = state.phases.length + 1;
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "ldp-step-pick" + (state.step === doneNum ? " active" : "");
+          doneBtn.textContent = "🎉 All Done";
+          doneBtn.addEventListener("click", () => {
+            state.step = doneNum;
+            state.previewStep = null;
+            renderStepPicker();
+            syncUrl();
+          });
+          stepPicker.appendChild(doneBtn);
+        }
+
+        function renderPhaseEditor() {
+          phaseEditor.innerHTML = "";
+          state.phases.forEach((phase, idx) => {
+            const row = document.createElement("div");
+            row.className = "ldp-phase-row";
+
+            const num = document.createElement("span");
+            num.className = "ldp-phase-num";
+            num.textContent = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+
+            const nameIn = document.createElement("input");
+            nameIn.type = "text";
+            nameIn.className = "ldp-b-input ldp-phase-name";
+            nameIn.placeholder = "Phase name";
+            nameIn.value = phase.label;
+
+            const focusIn = document.createElement("input");
+            focusIn.type = "text";
+            focusIn.className = "ldp-b-input ldp-phase-focus";
+            focusIn.placeholder = "Focus note shown when active...";
+            focusIn.value = phase.focus;
+
+            nameIn.addEventListener("input", () => {
+              state.phases[idx].label = nameIn.value || `Step ${idx + 1}`;
+              renderStepPicker();
+              syncUrl();
+            });
+
+            focusIn.addEventListener("input", () => {
+              state.phases[idx].focus = focusIn.value;
+              syncUrl();
+            });
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "ldp-b-del";
+            del.textContent = "✕";
+            del.title = "Remove phase";
+            del.addEventListener("click", () => {
+              if (state.phases.length > 2) {
+                state.phases.splice(idx, 1);
+                state.previewStep = null;
+                renderPhaseEditor();
+                renderStepPicker();
+                syncUrl();
+              }
+            });
+
+            row.append(num, nameIn, focusIn, del);
+            phaseEditor.appendChild(row);
+          });
+        }
 
         function syncUrl() {
           renderHud();
@@ -648,6 +1428,12 @@
           u.searchParams.set("turnaround", state.turnaround);
           u.searchParams.set("step", state.step);
           u.searchParams.set("rev", state.rev);
+
+          if (!isDefaultStandardPhases()) {
+            u.searchParams.set("phases", state.phases.map(p => p.label.replace(/\|/g, "/")).join("|"));
+            u.searchParams.set("focus", state.phases.map(p => (p.focus || "").replace(/\|/g, "/")).join("|"));
+          }
+
           if (state.btnLabel.trim() && state.btnUrl.trim()) {
             u.searchParams.set("btnLabel", state.btnLabel.trim());
             u.searchParams.set("btnUrl", state.btnUrl.trim());
@@ -658,9 +1444,38 @@
             }
             u.searchParams.set("note", state.note.trim());
           }
-          if (isTrans) u.searchParams.set("bg", "transparent");
+          if (isTrans) {
+            u.searchParams.set("bg", "transparent");
+          }
           urlOut.value = u.toString();
         }
+
+        document.querySelectorAll(".ldp-preset-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.preset;
+            if (presets[key]) {
+              state.phases = JSON.parse(JSON.stringify(presets[key]));
+              state.step = Math.min(state.step, state.phases.length);
+              state.previewStep = null;
+              renderPhaseEditor();
+              renderStepPicker();
+              syncUrl();
+            }
+          });
+        });
+
+        addPhaseBtn.addEventListener("click", () => {
+          if (state.phases.length < 7) {
+            const n = state.phases.length + 1;
+            state.phases.push({
+              label: `Phase ${n}`,
+              focus: `Working through Phase ${n}!`
+            });
+            renderPhaseEditor();
+            renderStepPicker();
+            syncUrl();
+          }
+        });
 
         inClient.addEventListener("input", () => { state.client = inClient.value || "Client Name"; syncUrl(); });
         inProject.addEventListener("input", () => { state.project = inProject.value || "Custom Project"; syncUrl(); });
@@ -671,15 +1486,6 @@
         inNoteTitle.addEventListener("input", () => { state.noteTitle = inNoteTitle.value; syncUrl(); });
         inNote.addEventListener("input", () => { state.note = inNote.value; syncUrl(); });
         inBg.addEventListener("change", syncUrl);
-
-        document.querySelectorAll(".ldp-step-pick").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.step = parseInt(btn.dataset.step);
-            document.querySelectorAll(".ldp-step-pick").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            syncUrl();
-          });
-        });
 
         copyBtn.addEventListener("click", () => {
           if (navigator.clipboard && window.isSecureContext) {
@@ -692,6 +1498,8 @@
           setTimeout(() => { copyBtn.textContent = "📋 Copy Notion Embed Link"; }, 1500);
         });
 
+        renderPhaseEditor();
+        renderStepPicker();
         syncUrl();
       }
     })();
