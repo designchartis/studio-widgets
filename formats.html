@@ -25,6 +25,7 @@
 
     /* Main Card */
     .ldp-fmt-card {
+      position: relative;
       width: 100%;
       height: 100%;
       background-color: #fff8f0;
@@ -64,7 +65,15 @@
       text-overflow: ellipsis;
     }
 
-    .ldp-theme-btn {
+    .ldp-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .ldp-icon-btn {
       appearance: none;
       background: #fffaf4;
       border: 1.5px solid #622822;
@@ -78,13 +87,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-left: auto;
       flex-shrink: 0;
       transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
+    .ldp-icon-btn:hover {
       transform: scale(1.08);
       border-color: #f77551;
     }
@@ -92,7 +100,7 @@
     /* Tab Bar */
     .ldp-tab-bar {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
       gap: 6px;
       flex-shrink: 0;
     }
@@ -132,10 +140,12 @@
     .ldp-fmt-grid {
       flex: 1;
       min-height: 0;
+      overflow-y: auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: clamp(7px, 1.4vw, 10px);
       align-content: stretch;
+      padding-right: 1px;
     }
 
     .ldp-fmt-item {
@@ -223,6 +233,184 @@
       color: #622822;
     }
 
+    /* ================= EDITOR DRAWER OVERLAY ================= */
+    .ldp-editor-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background-color: #fff8f0;
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ldp-editor-overlay.open {
+      display: flex;
+    }
+
+    .ldp-ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #622822;
+      color: #fff8f0;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-header h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .ldp-ed-close {
+      appearance: none;
+      background: #f77551;
+      color: #ffffff;
+      border: 1.5px solid #fff8f0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-ed-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ldp-ed-section {
+      background: #ffffff;
+      border: 1.5px solid #e2d1c1;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ldp-ed-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ldp-ed-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #622822;
+    }
+
+    .ldp-ed-input,
+    .ldp-ed-select,
+    .ldp-ed-textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c4b1;
+      background-color: #fffaf4;
+      color: #2d1714;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .ldp-ed-input:focus,
+    .ldp-ed-select:focus,
+    .ldp-ed-textarea:focus {
+      outline: none;
+      border-color: #f77551;
+      background-color: #ffffff;
+    }
+
+    .ldp-ed-textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    .ldp-ed-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .ldp-ed-item-box {
+      border: 1.5px dashed #d9c4b1;
+      background-color: #fffcf8;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ldp-ed-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ldp-mini-btn {
+      appearance: none;
+      border: 1.5px solid #622822;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #622822;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ldp-mini-btn.sage {
+      background-color: #bad37e;
+      color: #622822;
+    }
+
+    .ldp-mini-btn.coral {
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-mini-btn.danger {
+      background-color: #ffe8e0;
+      color: #9e2a1c;
+      border-color: #9e2a1c;
+    }
+
+    .ldp-ed-footer {
+      padding: 9px 14px;
+      background-color: #fff3eb;
+      border-top: 1.5px solid #e2d1c1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-status {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #3d5214;
+    }
+
     /* Mobile Anti-Squish & Anti-Cutoff */
     @media (max-width: 540px) {
       html, body {
@@ -248,10 +436,15 @@
       .ldp-fmt-grid {
         grid-template-columns: 1fr;
         gap: 7px;
+        overflow-y: visible;
+      }
+
+      .ldp-ed-grid-2 {
+        grid-template-columns: 1fr;
       }
     }
 
-    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    /* Dark Mode Overrides */
     html.dark-mode,
     body.dark-mode {
       background-color: #191919;
@@ -269,7 +462,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    body.dark-mode .ldp-theme-btn {
+    body.dark-mode .ldp-icon-btn {
       background-color: #2f2421;
       border-color: #9e584f;
     }
@@ -319,6 +512,33 @@
     body.dark-mode .ldp-fmt-tip strong {
       color: #f77551;
     }
+
+    body.dark-mode .ldp-editor-overlay {
+      background-color: #231b19;
+    }
+
+    body.dark-mode .ldp-ed-section,
+    body.dark-mode .ldp-ed-item-box {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-ed-label {
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-ed-input,
+    body.dark-mode .ldp-ed-select,
+    body.dark-mode .ldp-ed-textarea {
+      background-color: #231b19;
+      border-color: #5c433d;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-ed-footer {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
   </style>
 </head>
 <body>
@@ -326,114 +546,224 @@
     <!-- Top Header -->
     <div class="ldp-fmt-top">
       <span class="ldp-fmt-badge">📁 File Format &amp; Delivery Guide</span>
-      <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+      <div class="ldp-top-actions">
+        <button type="button" class="ldp-icon-btn" id="editToggle" title="Customize & Edit Cheat-Sheet" aria-label="Customize cheat-sheet">⚙️</button>
+        <button type="button" class="ldp-icon-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
 
-    <!-- Category Tabs -->
-    <div class="ldp-tab-bar" role="tablist" aria-label="File Format Categories">
-      <button type="button" class="ldp-tab-btn active" role="tab" aria-selected="true" data-tab="print">🖨️ Print Files</button>
-      <button type="button" class="ldp-tab-btn" role="tab" aria-selected="false" data-tab="web">💻 Web &amp; Social</button>
-      <button type="button" class="ldp-tab-btn" role="tab" aria-selected="false" data-tab="vector">✏️ Source Vectors</button>
-    </div>
+    <!-- Dynamic Category Tabs -->
+    <div class="ldp-tab-bar" id="tabBar" role="tablist" aria-label="File Format Categories"></div>
 
     <!-- Dynamic Format Cards -->
     <div class="ldp-fmt-grid" id="fmtGrid"></div>
 
     <!-- Bottom Quick Rule -->
     <div class="ldp-fmt-tip" id="fmtTip"></div>
+
+    <!-- ================= CUSTOMIZER DRAWER ================= -->
+    <div class="ldp-editor-overlay" id="editorOverlay" aria-hidden="true">
+      <div class="ldp-ed-header">
+        <h3>⚙️ Edit File Format Cheat-Sheet</h3>
+        <button type="button" class="ldp-ed-close" id="closeEditorBtn">Done ✓</button>
+      </div>
+
+      <div class="ldp-ed-body">
+        <!-- Tab Selector & Tab Management -->
+        <div class="ldp-ed-section">
+          <div class="ldp-ed-row" style="justify-content: space-between;">
+            <span class="ldp-ed-label">1. Select or Add Category Tab</span>
+            <div class="ldp-ed-row">
+              <button type="button" class="ldp-mini-btn sage" id="addTabBtn">+ Add Tab</button>
+              <button type="button" class="ldp-mini-btn danger" id="delTabBtn">Delete Tab</button>
+            </div>
+          </div>
+
+          <div class="ldp-ed-grid-2">
+            <div>
+              <label class="ldp-ed-label" for="edTabSelect">Editing Tab:</label>
+              <select id="edTabSelect" class="ldp-ed-select"></select>
+            </div>
+            <div>
+              <label class="ldp-ed-label" for="edTabLabel">Tab Button Label:</label>
+              <input type="text" id="edTabLabel" class="ldp-ed-input" placeholder="e.g. 🖨️ Print Files" />
+            </div>
+          </div>
+
+          <div>
+            <label class="ldp-ed-label" for="edTabTip">Bottom Quick Rule (supports &lt;strong&gt;):</label>
+            <textarea id="edTabTip" class="ldp-ed-textarea"></textarea>
+          </div>
+        </div>
+
+        <!-- Format Cards Editor -->
+        <div class="ldp-ed-section">
+          <div class="ldp-ed-row" style="justify-content: space-between;">
+            <span class="ldp-ed-label">2. File Cards in This Tab</span>
+            <button type="button" class="ldp-mini-btn sage" id="addCardBtn">+ Add File Card</button>
+          </div>
+          <div id="edCardsContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+      </div>
+
+      <div class="ldp-ed-footer">
+        <div class="ldp-ed-row">
+          <button type="button" class="ldp-mini-btn coral" id="copyUrlBtn">🔗 Copy Custom Embed URL</button>
+          <button type="button" class="ldp-mini-btn sage" id="downloadHtmlBtn">💾 Download Updated HTML</button>
+          <button type="button" class="ldp-mini-btn" id="resetDefaultBtn">↺ Reset Default</button>
+        </div>
+        <span class="ldp-ed-status" id="edStatus">Auto-saved locally</span>
+      </div>
+    </div>
   </div>
+
+  <script id="ldpDefaultConfig" type="application/json">
+    [
+      {
+        "id": "print",
+        "label": "🖨️ Print Files",
+        "tip": "<strong>Quick Rule:</strong> Sending files to a local print shop, packaging vendor, or sticker printer? Always upload the <strong>Print-Ready .PDF</strong> first!",
+        "items": [
+          {
+            "ext": ".PDF (Print-Ready)",
+            "tone": "peach",
+            "profile": "CMYK • 300 DPI",
+            "desc": "Your press-ready master file with fonts outlined and 0.125\" bleed margins locked in so colors and text never shift.",
+            "best": "Best for: Packaging, labels, stickers, cards & posters"
+          },
+          {
+            "ext": ".PNG (300 DPI)",
+            "tone": "sage",
+            "profile": "Transparent • High-Res",
+            "desc": "Crisp high-resolution artwork with a clear background—ideal for print-on-demand uploaders that require PNGs.",
+            "best": "Best for: Fourthwall, Printful, tees, mugs & totes"
+          },
+          {
+            "ext": ".JPG (300 DPI)",
+            "tone": "peri",
+            "profile": "Flat • Full-Bleed",
+            "desc": "High-resolution flattened image with no transparency, sized cleanly for standard photo and frame labs.",
+            "best": "Best for: Wall art prints & quick visual proofs"
+          }
+        ]
+      },
+      {
+        "id": "web",
+        "label": "💻 Web & Social",
+        "tip": "<strong>Quick Rule:</strong> Uploading to Twitch, Discord, Canva, or your website? Stick to <strong>.PNG</strong> for crisp transparent edges and <strong>.GIF</strong> for loops!",
+        "items": [
+          {
+            "ext": ".PNG (sRGB)",
+            "tone": "sage",
+            "profile": "Transparent BG",
+            "desc": "Lossless web image with clean transparent edges so your art sits smoothly over dark or light screens.",
+            "best": "Best for: Emotes, sub badges, logos, overlays & Canva"
+          },
+          {
+            "ext": ".GIF",
+            "tone": "peach",
+            "profile": "Looping Animation",
+            "desc": "Lightweight animated image format pre-sized to stay under platform file-size caps.",
+            "best": "Best for: Animated emotes, alerts & stream stickers"
+          },
+          {
+            "ext": ".ZIP",
+            "tone": "peri",
+            "profile": "Delivery Bundle",
+            "desc": "A neat compressed folder containing all your organized sizes plus your ReadMe guide—unzip before uploading!",
+            "best": "Best for: Downloading your entire deliverable pack at once"
+          }
+        ]
+      },
+      {
+        "id": "vector",
+        "label": "✏️ Source Vectors",
+        "tip": "<strong>Quick Rule:</strong> Source vectors scale infinitely without ever getting blurry—keep these backed up safely for future merch, signage, or recolors!",
+        "items": [
+          {
+            "ext": ".SVG",
+            "tone": "peri",
+            "profile": "Scalable Vector",
+            "desc": "Mathematical vector paths that scale from a 24px browser favicon up to a storefront sign with zero pixelation.",
+            "best": "Best for: Websites, Canva Pro, laser/vinyl cutters & logos"
+          },
+          {
+            "ext": ".EPS / .PDF Vector",
+            "tone": "peach",
+            "profile": "Universal Vector",
+            "desc": "Industry-standard editable vector artwork that commercial printers, embroiderers, and sign makers can open directly.",
+            "best": "Best for: Screen printers, embroidery & foil stamping"
+          },
+          {
+            "ext": ".AFDESIGN / .AI",
+            "tone": "sage",
+            "profile": "Master Working File",
+            "desc": "Editable layered source file (included when source files are part of your project scope or buyout).",
+            "best": "Best for: Future in-house edits & brand archive"
+          }
+        ]
+      }
+    ]
+  </script>
 
   <script>
     (function () {
-      const formatData = {
-        print: {
-          tip: "<strong>Quick Rule:</strong> Sending files to a local print shop, packaging vendor, or sticker printer? Always upload the <strong>Print-Ready .PDF</strong> first!",
-          items: [
-            {
-              ext: ".PDF (Print-Ready)",
-              tone: "peach",
-              profile: "CMYK • 300 DPI",
-              desc: "Your press-ready master file with fonts outlined and 0.125\" bleed margins locked in so colors and text never shift.",
-              best: "Best for: Packaging, labels, stickers, cards & posters"
-            },
-            {
-              ext: ".PNG (300 DPI)",
-              tone: "sage",
-              profile: "Transparent • High-Res",
-              desc: "Crisp high-resolution artwork with a clear background—ideal for print-on-demand uploaders that require PNGs.",
-              best: "Best for: Fourthwall, Printful, tees, mugs & totes"
-            },
-            {
-              ext: ".JPG (300 DPI)",
-              tone: "peri",
-              profile: "Flat • Full-Bleed",
-              desc: "High-resolution flattened image with no transparency, sized cleanly for standard photo and frame labs.",
-              best: "Best for: Wall art prints & quick visual proofs"
-            }
-          ]
-        },
-        web: {
-          tip: "<strong>Quick Rule:</strong> Uploading to Twitch, Discord, Canva, or your website? Stick to <strong>.PNG</strong> for crisp transparent edges and <strong>.GIF</strong> for loops!",
-          items: [
-            {
-              ext: ".PNG (sRGB)",
-              tone: "sage",
-              profile: "Transparent BG",
-              desc: "Lossless web image with clean transparent edges so your art sits smoothly over dark or light screens.",
-              best: "Best for: Emotes, sub badges, logos, overlays & Canva"
-            },
-            {
-              ext: ".GIF",
-              tone: "peach",
-              profile: "Looping Animation",
-              desc: "Lightweight animated image format pre-sized to stay under platform file-size caps.",
-              best: "Best for: Animated emotes, alerts & stream stickers"
-            },
-            {
-              ext: ".ZIP",
-              tone: "peri",
-              profile: "Delivery Bundle",
-              desc: "A neat compressed folder containing all your organized sizes plus your ReadMe guide—unzip before uploading!",
-              best: "Best for: Downloading your entire deliverable pack at once"
-            }
-          ]
-        },
-        vector: {
-          tip: "<strong>Quick Rule:</strong> Source vectors scale infinitely without ever getting blurry—keep these backed up safely for future merch, signage, or recolors!",
-          items: [
-            {
-              ext: ".SVG",
-              tone: "peri",
-              profile: "Scalable Vector",
-              desc: "Mathematical vector paths that scale from a 24px browser favicon up to a storefront sign with zero pixelation.",
-              best: "Best for: Websites, Canva Pro, laser/vinyl cutters & logos"
-            },
-            {
-              ext: ".EPS / .PDF Vector",
-              tone: "peach",
-              profile: "Universal Vector",
-              desc: "Industry-standard editable vector artwork that commercial printers, embroiderers, and sign makers can open directly.",
-              best: "Best for: Screen printers, embroidery & foil stamping"
-            },
-            {
-              ext: ".AFDESIGN / .AI",
-              tone: "sage",
-              profile: "Master Working File",
-              desc: "Editable layered source file (included when source files are part of your project scope or buyout).",
-              best: "Best for: Future in-house edits & brand archive"
-            }
-          ]
+      const STORAGE_KEY = "ldp_formats_widget_v1";
+      const defaultTabs = JSON.parse(document.getElementById("ldpDefaultConfig").textContent);
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      // Base64 UTF-8 helpers for URL sharing
+      function encodeConfig(data) {
+        const json = JSON.stringify(data);
+        return btoa(encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode("0x" + p1)));
+      }
+
+      function decodeConfig(str) {
+        try {
+          const decoded = decodeURIComponent(
+            Array.prototype.map.call(atob(str), c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")
+          );
+          const parsed = JSON.parse(decoded);
+          return Array.isArray(parsed) && parsed.length ? parsed : null;
+        } catch (e) {
+          return null;
         }
-      };
+      }
 
       const params = new URLSearchParams(window.location.search);
       const rawTheme = params.get("theme");
       const rawBg = params.get("bg");
-      const rawTab = (params.get("tab") || "print").toLowerCase();
+      const rawTab = (params.get("tab") || "").toLowerCase();
+      const rawLock = params.get("lock") === "1";
+      const rawData = params.get("data");
 
       if (rawBg === "transparent") {
         document.documentElement.classList.add("bg-transparent");
         document.body.classList.add("bg-transparent");
+      }
+
+      // Load config priority: ?data= URL param -> localStorage -> embedded default
+      let tabsData = clone(defaultTabs);
+      if (rawData) {
+        const fromUrl = decodeConfig(rawData);
+        if (fromUrl) tabsData = fromUrl;
+      } else {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length) tabsData = parsed;
+          }
+        } catch (e) {}
+      }
+
+      let activeTabIdx = 0;
+      if (rawTab) {
+        const found = tabsData.findIndex(t => t.id.toLowerCase() === rawTab || t.label.toLowerCase().includes(rawTab));
+        if (found !== -1) activeTabIdx = found;
       }
 
       // Theme Setup
@@ -452,21 +782,45 @@
         applyTheme(!document.body.classList.contains("dark-mode"));
       });
 
+      // Lock mode hides the gear button for client embeds
+      const editToggle = document.getElementById("editToggle");
+      if (rawLock) {
+        editToggle.style.display = "none";
+      }
+
+      const tabBar = document.getElementById("tabBar");
       const grid = document.getElementById("fmtGrid");
       const tipEl = document.getElementById("fmtTip");
-      const tabBtns = document.querySelectorAll(".ldp-tab-btn");
 
-      function renderTab(tabKey) {
-        const data = formatData[tabKey] || formatData.print;
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tabsData));
+        } catch (e) {}
+      }
 
-        tabBtns.forEach(btn => {
-          const active = btn.dataset.tab === tabKey;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", active ? "true" : "false");
+      function renderWidget() {
+        if (activeTabIdx >= tabsData.length) activeTabIdx = Math.max(0, tabsData.length - 1);
+        const currentTab = tabsData[activeTabIdx];
+
+        // Render Tab Buttons
+        tabBar.innerHTML = "";
+        tabsData.forEach((tab, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ldp-tab-btn" + (idx === activeTabIdx ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", idx === activeTabIdx ? "true" : "false");
+          btn.textContent = tab.label;
+          btn.addEventListener("click", () => {
+            activeTabIdx = idx;
+            renderWidget();
+          });
+          tabBar.appendChild(btn);
         });
 
+        // Render Cards
         grid.innerHTML = "";
-        data.items.forEach(item => {
+        (currentTab.items || []).forEach(item => {
           const card = document.createElement("div");
           card.className = "ldp-fmt-item";
 
@@ -495,15 +849,283 @@
           grid.appendChild(card);
         });
 
-        tipEl.innerHTML = data.tip;
+        // Render Bottom Tip
+        tipEl.innerHTML = currentTab.tip || "";
       }
 
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => renderTab(btn.dataset.tab));
+      /* ================= EDITOR LOGIC ================= */
+      const editorOverlay = document.getElementById("editorOverlay");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+      const edTabSelect = document.getElementById("edTabSelect");
+      const edTabLabel = document.getElementById("edTabLabel");
+      const edTabTip = document.getElementById("edTabTip");
+      const edCardsContainer = document.getElementById("edCardsContainer");
+      const addTabBtn = document.getElementById("addTabBtn");
+      const delTabBtn = document.getElementById("delTabBtn");
+      const addCardBtn = document.getElementById("addCardBtn");
+      const copyUrlBtn = document.getElementById("copyUrlBtn");
+      const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+      const resetDefaultBtn = document.getElementById("resetDefaultBtn");
+      const edStatus = document.getElementById("edStatus");
+
+      function flashStatus(msg) {
+        edStatus.textContent = msg;
+        setTimeout(() => {
+          edStatus.textContent = "Auto-saved locally";
+        }, 2400);
+      }
+
+      function renderEditor() {
+        if (activeTabIdx >= tabsData.length) activeTabIdx = Math.max(0, tabsData.length - 1);
+        const tab = tabsData[activeTabIdx];
+
+        // Populate Tab Dropdown
+        edTabSelect.innerHTML = "";
+        tabsData.forEach((t, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = t.label;
+          if (idx === activeTabIdx) opt.selected = true;
+          edTabSelect.appendChild(opt);
+        });
+
+        delTabBtn.disabled = tabsData.length <= 1;
+        delTabBtn.style.opacity = tabsData.length <= 1 ? "0.45" : "1";
+
+        edTabLabel.value = tab.label;
+        edTabTip.value = tab.tip;
+
+        // Populate Cards in Current Tab
+        edCardsContainer.innerHTML = "";
+        tab.items.forEach((item, itemIdx) => {
+          const box = document.createElement("div");
+          box.className = "ldp-ed-item-box";
+
+          const top = document.createElement("div");
+          top.className = "ldp-ed-item-top";
+          top.innerHTML = `<span class="ldp-ed-label">Card #${itemIdx + 1}</span>`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "ldp-mini-btn danger";
+          delBtn.textContent = "✕ Remove";
+          delBtn.addEventListener("click", () => {
+            tab.items.splice(itemIdx, 1);
+            saveLocal();
+            renderEditor();
+            renderWidget();
+            flashStatus("Card removed");
+          });
+          top.appendChild(delBtn);
+
+          const row1 = document.createElement("div");
+          row1.className = "ldp-ed-grid-2";
+
+          const extInput = document.createElement("input");
+          extInput.type = "text";
+          extInput.className = "ldp-ed-input";
+          extInput.value = item.ext;
+          extInput.placeholder = "Extension (e.g. .PNG)";
+          extInput.addEventListener("input", () => {
+            item.ext = extInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          const profInput = document.createElement("input");
+          profInput.type = "text";
+          profInput.className = "ldp-ed-input";
+          profInput.value = item.profile;
+          profInput.placeholder = "Specs tag (e.g. CMYK • 300 DPI)";
+          profInput.addEventListener("input", () => {
+            item.profile = profInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          row1.append(extInput, profInput);
+
+          const row2 = document.createElement("div");
+          row2.className = "ldp-ed-grid-2";
+
+          const toneSelect = document.createElement("select");
+          toneSelect.className = "ldp-ed-select";
+          [
+            { val: "peach", label: "Badge Color: Peach" },
+            { val: "sage", label: "Badge Color: Sage" },
+            { val: "peri", label: "Badge Color: Periwinkle" }
+          ].forEach(optData => {
+            const o = document.createElement("option");
+            o.value = optData.val;
+            o.textContent = optData.label;
+            if (item.tone === optData.val) o.selected = true;
+            toneSelect.appendChild(o);
+          });
+          toneSelect.addEventListener("change", () => {
+            item.tone = toneSelect.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          const bestInput = document.createElement("input");
+          bestInput.type = "text";
+          bestInput.className = "ldp-ed-input";
+          bestInput.value = item.best;
+          bestInput.placeholder = "Best for: ...";
+          bestInput.addEventListener("input", () => {
+            item.best = bestInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          row2.append(toneSelect, bestInput);
+
+          const descArea = document.createElement("textarea");
+          descArea.className = "ldp-ed-textarea";
+          descArea.value = item.desc;
+          descArea.placeholder = "Plain-English explanation...";
+          descArea.addEventListener("input", () => {
+            item.desc = descArea.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          box.append(top, row1, row2, descArea);
+          edCardsContainer.appendChild(box);
+        });
+      }
+
+      editToggle.addEventListener("click", () => {
+        editorOverlay.classList.add("open");
+        editorOverlay.setAttribute("aria-hidden", "false");
+        renderEditor();
       });
 
-      const initialTab = formatData[rawTab] ? rawTab : "print";
-      renderTab(initialTab);
+      closeEditorBtn.addEventListener("click", () => {
+        editorOverlay.classList.remove("open");
+        editorOverlay.setAttribute("aria-hidden", "true");
+        renderWidget();
+      });
+
+      edTabSelect.addEventListener("change", () => {
+        activeTabIdx = Number(edTabSelect.value);
+        renderEditor();
+        renderWidget();
+      });
+
+      edTabLabel.addEventListener("input", () => {
+        tabsData[activeTabIdx].label = edTabLabel.value;
+        edTabSelect.options[activeTabIdx].textContent = edTabLabel.value;
+        saveLocal();
+        renderWidget();
+      });
+
+      edTabTip.addEventListener("input", () => {
+        tabsData[activeTabIdx].tip = edTabTip.value;
+        saveLocal();
+        renderWidget();
+      });
+
+      addTabBtn.addEventListener("click", () => {
+        const newNum = tabsData.length + 1;
+        tabsData.push({
+          id: "custom-" + Date.now().toString(36),
+          label: "✨ Category " + newNum,
+          tip: "<strong>Quick Rule:</strong> Add a helpful delivery tip for this category here!",
+          items: [
+            {
+              ext: ".NEW",
+              tone: "peach",
+              profile: "Specs • Info",
+              desc: "Describe what this file format does in plain, client-friendly language.",
+              best: "Best for: Specific use cases"
+            }
+          ]
+        });
+        activeTabIdx = tabsData.length - 1;
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("New tab added!");
+      });
+
+      delTabBtn.addEventListener("click", () => {
+        if (tabsData.length <= 1) return;
+        tabsData.splice(activeTabIdx, 1);
+        activeTabIdx = Math.max(0, activeTabIdx - 1);
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("Tab deleted");
+      });
+
+      addCardBtn.addEventListener("click", () => {
+        tabsData[activeTabIdx].items.push({
+          ext: ".EXT",
+          tone: "sage",
+          profile: "Format Specs",
+          desc: "Short explanation of what this file is for.",
+          best: "Best for: Specific platforms or printers"
+        });
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("New card added!");
+      });
+
+      copyUrlBtn.addEventListener("click", async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareParams = new URLSearchParams();
+        shareParams.set("lock", "1");
+        if (rawBg) shareParams.set("bg", rawBg);
+        if (rawTheme) shareParams.set("theme", rawTheme);
+        shareParams.set("data", encodeConfig(tabsData));
+        const finalUrl = baseUrl + "?" + shareParams.toString();
+
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          flashStatus("✅ Embed URL copied!");
+        } catch (e) {
+          prompt("Copy your custom Notion embed URL:", finalUrl);
+        }
+      });
+
+      downloadHtmlBtn.addEventListener("click", () => {
+        const docClone = document.documentElement.cloneNode(true);
+        const overlayClone = docClone.querySelector("#editorOverlay");
+        if (overlayClone) {
+          overlayClone.classList.remove("open");
+          overlayClone.setAttribute("aria-hidden", "true");
+        }
+        const configNode = docClone.querySelector("#ldpDefaultConfig");
+        if (configNode) {
+          configNode.textContent = "\n    " + JSON.stringify(tabsData, null, 2).replace(/\n/g, "\n    ") + "\n  ";
+        }
+        const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "formats.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        flashStatus("✅ Downloaded updated formats.html!");
+      });
+
+      resetDefaultBtn.addEventListener("click", () => {
+        tabsData = clone(defaultTabs);
+        activeTabIdx = 0;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderEditor();
+        renderWidget();
+        flashStatus("↺ Reset to original base");
+      });
+
+      renderWidget();
     })();
   </script>
 </body>
