@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Before / After Design-to-Mockup Slider</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 4px;
+    }
+
+    /* Main Card */
+    .ldp-cmp-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      padding: clamp(11px, 2.2vw, 16px);
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.5vh, 11px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Top Header */
+    .ldp-cmp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .ldp-cmp-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #622822;
+      background-color: #bad37e;
+      border: 1.5px solid #622822;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ldp-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .ldp-icon-btn {
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-icon-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    /* Interactive Comparison Stage */
+    .ldp-stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 160px;
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid #622822;
+      background-color: #ffffff;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .ldp-img-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      background-color: #fffaf4;
+    }
+
+    .ldp-img-layer.is-cover {
+      object-fit: cover;
+    }
+
+    /* Clipped Foreground (Before) Layer */
+    .ldp-before-clip {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 50% 0 0);
+      -webkit-clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+    }
+
+    /* Corner Pill Labels */
+    .ldp-corner-pill {
+      position: absolute;
+      top: 10px;
+      z-index: 6;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #622822;
+      box-shadow: 0 2px 6px rgba(45, 23, 20, 0.15);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .ldp-corner-pill.is-before {
+      left: 10px;
+      background-color: #ffe8e0;
+      color: #622822;
+    }
+
+    .ldp-corner-pill.is-after {
+      right: 10px;
+      background-color: #ebe9fe;
+      color: #4e58af;
+    }
+
+    /* Divider Line & Tactile Handle */
+    .ldp-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background-color: #622822;
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      box-shadow: 0 0 0 1.5px rgba(255, 248, 240, 0.85);
+    }
+
+    .ldp-slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f77551;
+      border: 2.5px solid #622822;
+      box-shadow: 0 3px 0 #622822, 0 6px 14px rgba(45, 23, 20, 0.25);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -1px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .ldp-stage-wrap:hover .ldp-slider-knob,
+    .ldp-stage-wrap.dragging .ldp-slider-knob {
+      background-color: #e45d38;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Accessible Hidden Range Overlay for Keyboard + Pointer Sync */
+    .ldp-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 10;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Bottom Bar: Caption + Quick Snap Buttons */
+    .ldp-cmp-bottom {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: #fff3eb;
+      border: 1.5px dashed #f77551;
+      border-radius: 10px;
+      padding: 6px 10px;
+      min-width: 0;
+    }
+
+    .ldp-cmp-caption {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #422926;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ldp-snap-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ldp-snap-btn {
+      appearance: none;
+      background-color: #ffffff;
+      border: 1.5px solid #622822;
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #622822;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .ldp-snap-btn:hover {
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    /* ================= CUSTOMIZER DRAWER ================= */
+    .ldp-editor-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background-color: #fff8f0;
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ldp-editor-overlay.open {
+      display: flex;
+    }
+
+    .ldp-ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #622822;
+      color: #fff8f0;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-header h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .ldp-ed-close {
+      appearance: none;
+      background: #f77551;
+      color: #ffffff;
+      border: 1.5px solid #fff8f0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-ed-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ldp-ed-section {
+      background: #ffffff;
+      border: 1.5px solid #e2d1c1;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ldp-ed-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ldp-ed-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #622822;
+      margin-bottom: 3px;
+    }
+
+    .ldp-ed-input,
+    .ldp-ed-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c4b1;
+      background-color: #fffaf4;
+      color: #2d1714;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .ldp-ed-input:focus,
+    .ldp-ed-select:focus {
+      outline: none;
+      border-color: #f77551;
+      background-color: #ffffff;
+    }
+
+    .ldp-ed-hint {
+      margin: 0;
+      font-size: 0.71rem;
+      line-height: 1.4;
+      color: #6e4b45;
+    }
+
+    .ldp-ed-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ldp-mini-btn {
+      appearance: none;
+      border: 1.5px solid #622822;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #622822;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ldp-mini-btn.coral {
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-mini-btn.sage {
+      background-color: #bad37e;
+      color: #622822;
+    }
+
+    .ldp-ed-footer {
+      padding: 9px 14px;
+      background-color: #fff3eb;
+      border-top: 1.5px solid #e2d1c1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-status {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #3d5214;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 540px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .ldp-cmp-card {
+        height: auto;
+        min-height: calc(100vh - 8px);
+        padding: 10px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+
+      .ldp-stage-wrap {
+        min-height: 230px;
+      }
+
+      .ldp-cmp-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .ldp-cmp-caption {
+        white-space: normal;
+      }
+
+      .ldp-snap-group {
+        justify-content: center;
+      }
+
+      .ldp-ed-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-cmp-card {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-icon-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-stage-wrap {
+      border-color: #9e584f;
+      background-color: #1a1412;
+    }
+
+    body.dark-mode .ldp-img-layer {
+      background-color: #1a1412;
+    }
+
+    body.dark-mode .ldp-cmp-bottom {
+      background-color: #382824;
+      border-color: #f77551;
+    }
+
+    body.dark-mode .ldp-cmp-caption {
+      color: #efe2d8;
+    }
+
+    body.dark-mode .ldp-snap-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-snap-btn:hover {
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    body.dark-mode .ldp-editor-overlay {
+      background-color: #231b19;
+    }
+
+    body.dark-mode .ldp-ed-section {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-ed-label {
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-ed-hint {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-ed-input,
+    body.dark-mode .ldp-ed-select {
+      background-color: #231b19;
+      border-color: #5c433d;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-ed-footer {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-cmp-card">
+    <!-- Top Header -->
+    <div class="ldp-cmp-top">
+      <span class="ldp-cmp-badge" id="badgeEl">✨ Design → Mockup Preview</span>
+      <div class="ldp-top-actions">
+        <button type="button" class="ldp-icon-btn" id="editToggle" title="Swap Images & Customize" aria-label="Customize slider">⚙️</button>
+        <button type="button" class="ldp-icon-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+
+    <!-- Interactive Before / After Stage -->
+    <div class="ldp-stage-wrap" id="stageWrap">
+      <!-- Base Layer: AFTER (Full Width Underneath) -->
+      <img class="ldp-img-layer" id="afterImg" alt="After Mockup Preview" />
+
+      <!-- Clipped Foreground Layer: BEFORE -->
+      <div class="ldp-before-clip" id="beforeClip">
+        <img class="ldp-img-layer" id="beforeImg" alt="Before Artwork Preview" />
+      </div>
+
+      <!-- Corner Labels -->
+      <span class="ldp-corner-pill is-before" id="beforeLabelEl">Flat Artwork</span>
+      <span class="ldp-corner-pill is-after" id="afterLabelEl">Final Mockup</span>
+
+      <!-- Vertical Handle -->
+      <div class="ldp-divider-line" id="dividerLine">
+        <div class="ldp-slider-knob" aria-hidden="true">◀▶</div>
+      </div>
+
+      <!-- Full-Stage Accessible Slider Input -->
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        class="ldp-range-input"
+        id="compareRange"
+        aria-label="Slide to compare before and after images"
+      />
+    </div>
+
+    <!-- Bottom Caption & Quick Snap Controls -->
+    <div class="ldp-cmp-bottom">
+      <span class="ldp-cmp-caption" id="captionEl">Drag the slider handle left or right to compare flat artwork vs. finished mockup!</span>
+      <div class="ldp-snap-group">
+        <button type="button" class="ldp-snap-btn" data-pos="100">Before</button>
+        <button type="button" class="ldp-snap-btn" data-pos="50">50 / 50</button>
+        <button type="button" class="ldp-snap-btn" data-pos="0">After</button>
+      </div>
+    </div>
+
+    <!-- ================= IMAGE-SWAP GENERATOR DRAWER ================= -->
+    <div class="ldp-editor-overlay" id="editorOverlay" aria-hidden="true">
+      <div class="ldp-ed-header">
+        <h3>⚙️ Swap Before / After Images</h3>
+        <button type="button" class="ldp-ed-close" id="closeEditorBtn">Done ✓</button>
+      </div>
+
+      <div class="ldp-ed-body">
+        <div class="ldp-ed-section">
+          <div class="ldp-ed-grid-2">
+            <div>
+              <label class="ldp-ed-label" for="edBadge">Top Badge Title:</label>
+              <input type="text" id="edBadge" class="ldp-ed-input" placeholder="e.g. ✨ Design → Mockup Preview" />
+            </div>
+            <div>
+              <label class="ldp-ed-label" for="edFit">Image Fit Mode:</label>
+              <select id="edFit" class="ldp-ed-select">
+                <option value="contain">Fit Whole Image (Contain)</option>
+                <option value="cover">Fill Frame Edge-to-Edge (Cover)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ldp-ed-grid-2">
+            <div>
+              <label class="ldp-ed-label" for="edBeforeLabel">Left Pill Label (Before):</label>
+              <input type="text" id="edBeforeLabel" class="ldp-ed-input" placeholder="e.g. Flat Artwork" />
+            </div>
+            <div>
+              <label class="ldp-ed-label" for="edBeforeUrl">Before Image URL:</label>
+              <input type="url" id="edBeforeUrl" class="ldp-ed-input" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="ldp-ed-grid-2">
+            <div>
+              <label class="ldp-ed-label" for="edAfterLabel">Right Pill Label (After):</label>
+              <input type="text" id="edAfterLabel" class="ldp-ed-input" placeholder="e.g. Final Mockup" />
+            </div>
+            <div>
+              <label class="ldp-ed-label" for="edAfterUrl">After Image URL:</label>
+              <input type="url" id="edAfterUrl" class="ldp-ed-input" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div>
+            <label class="ldp-ed-label" for="edCaption">Bottom Caption Note:</label>
+            <input type="text" id="edCaption" class="ldp-ed-input" placeholder="Drag the slider handle to compare..." />
+          </div>
+
+          <p class="ldp-ed-hint">
+            💡 <strong>Tip:</strong> Using Google Drive links? Format them as <code>https://drive.google.com/thumbnail?id=FILE_ID&amp;sz=w1000</code> with sharing set to <em>Anyone with the link</em>. Both images work best when exported at the same aspect ratio!
+          </p>
+        </div>
+      </div>
+
+      <div class="ldp-ed-footer">
+        <div class="ldp-ed-row">
+          <button type="button" class="ldp-mini-btn coral" id="copyUrlBtn">🔗 Copy Client Embed URL</button>
+          <button type="button" class="ldp-mini-btn sage" id="downloadHtmlBtn">💾 Download HTML</button>
+          <button type="button" class="ldp-mini-btn" id="resetBtn">↺ Reset Demo</button>
+        </div>
+        <span class="ldp-ed-status" id="edStatus">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <script id="ldpCompareConfig" type="application/json">
+    {
+      "badge": "✨ Design → Mockup Preview",
+      "beforeLabel": "Flat Artwork",
+      "afterLabel": "Final Mockup",
+      "beforeUrl": "",
+      "afterUrl": "",
+      "caption": "Drag the slider handle left or right to compare flat artwork vs. finished mockup!",
+      "fit": "contain"
+    }
+  </script>
+
+  <script>
+    (function () {
+      // Built-in vector demo illustrations so the widget looks adorable out of the box
+      const DEMO_BEFORE_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="#fff8f0"/>
+          <g stroke="#eadbc8" stroke-width="1">
+            <line x1="0" y1="75" x2="800" y2="75"/><line x1="0" y1="150" x2="800" y2="150"/>
+            <line x1="0" y1="225" x2="800" y2="225"/><line x1="0" y1="300" x2="800" y2="300"/>
+            <line x1="0" y1="375" x2="800" y2="375"/><line x1="200" y1="0" x2="200" y2="450"/>
+            <line x1="400" y1="0" x2="400" y2="450"/><line x1="600" y1="0" x2="600" y2="450"/>
+          </g>
+          <rect x="245" y="70" width="310" height="310" rx="28" fill="#ffe8e0" stroke="#622822" stroke-width="5" stroke-dasharray="12 8"/>
+          <circle cx="400" cy="225" r="115" fill="#ffffff" stroke="#622822" stroke-width="4"/>
+          <circle cx="400" cy="225" r="98" fill="#eef6dc" stroke="#bad37e" stroke-width="4"/>
+          <text x="400" y="210" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="26" fill="#622822">FLAT DIELINE</text>
+          <text x="400" y="242" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#7a524c">300 DPI • CMYK + 0.125" BLEED</text>
+          <text x="400" y="272" text-anchor="middle" font-family="sans-serif" font-size="26">🌿🕯️✨</text>
+        </svg>
+      `);
+
+      const DEMO_AFTER_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5e6d8"/>
+              <stop offset="100%" stop-color="#e7d1be"/>
+            </linearGradient>
+            <linearGradient id="tin" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4e1f1a"/>
+              <stop offset="50%" stop-color="#75322b"/>
+              <stop offset="100%" stop-color="#421915"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bg)"/>
+          <ellipse cx="400" cy="378" rx="175" ry="26" fill="rgba(45,23,20,0.22)"/>
+          <rect x="255" y="135" width="290" height="235" rx="32" fill="url(#tin)" stroke="#2d1714" stroke-width="4"/>
+          <ellipse cx="400" cy="138" rx="145" ry="42" fill="#853b33" stroke="#2d1714" stroke-width="4"/>
+          <ellipse cx="400" cy="138" rx="112" ry="30" fill="#bad37e" stroke="#622822" stroke-width="3"/>
+          <text x="400" y="144" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#622822">COZY STUDIO CANDLE</text>
+          <rect x="295" y="210" width="210" height="115" rx="16" fill="#fff8f0" stroke="#622822" stroke-width="3"/>
+          <text x="400" y="254" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" fill="#622822">FINAL MOCKUP</text>
+          <text x="400" y="282" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#f77551">MATTE FINISH • PRINTED</text>
+          <text x="400" y="308" text-anchor="middle" font-family="sans-serif" font-size="20">✨🕯️✨</text>
+        </svg>
+      `);
+
+      const defaultConfig = JSON.parse(document.getElementById("ldpCompareConfig").textContent);
+      const params = new URLSearchParams(window.location.search);
+
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+      const rawLock = params.get("lock") === "1";
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Merge URL overrides with embedded defaults
+      let config = {
+        badge: params.get("badge") || defaultConfig.badge,
+        beforeLabel: params.get("blabel") || defaultConfig.beforeLabel,
+        afterLabel: params.get("alabel") || defaultConfig.afterLabel,
+        beforeUrl: params.get("before") || defaultConfig.beforeUrl,
+        afterUrl: params.get("after") || defaultConfig.afterUrl,
+        caption: params.get("cap") !== null ? params.get("cap") : defaultConfig.caption,
+        fit: params.get("fit") || defaultConfig.fit
+      };
+
+      // Theme Setup
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      // Lock mode hides gear button on client embeds
+      const editToggle = document.getElementById("editToggle");
+      if (rawLock) {
+        editToggle.style.display = "none";
+      }
+
+      // DOM Elements
+      const badgeEl = document.getElementById("badgeEl");
+      const beforeImg = document.getElementById("beforeImg");
+      const afterImg = document.getElementById("afterImg");
+      const beforeLabelEl = document.getElementById("beforeLabelEl");
+      const afterLabelEl = document.getElementById("afterLabelEl");
+      const captionEl = document.getElementById("captionEl");
+      const stageWrap = document.getElementById("stageWrap");
+      const beforeClip = document.getElementById("beforeClip");
+      const dividerLine = document.getElementById("dividerLine");
+      const compareRange = document.getElementById("compareRange");
+      const snapBtns = document.querySelectorAll(".ldp-snap-btn");
+
+      function updateSliderPosition(val) {
+        const pct = Math.max(0, Math.min(100, Number(val)));
+        compareRange.value = pct;
+        const rightInset = 100 - pct;
+        beforeClip.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+        beforeClip.style.webkitClipPath = `inset(0 ${rightInset}% 0 0)`;
+        dividerLine.style.left = `${pct}%`;
+
+        // Gently fade corner badges if handle passes right over them
+        beforeLabelEl.style.opacity = pct < 14 ? "0.2" : "1";
+        afterLabelEl.style.opacity = pct > 86 ? "0.2" : "1";
+      }
+
+      function renderWidget() {
+        badgeEl.textContent = config.badge || "✨ Design → Mockup Preview";
+        beforeLabelEl.textContent = config.beforeLabel || "Before";
+        afterLabelEl.textContent = config.afterLabel || "After";
+        beforeImg.src = config.beforeUrl.trim() ? config.beforeUrl.trim() : DEMO_BEFORE_SVG;
+        afterImg.src = config.afterUrl.trim() ? config.afterUrl.trim() : DEMO_AFTER_SVG;
+
+        const isCover = config.fit === "cover";
+        beforeImg.classList.toggle("is-cover", isCover);
+        afterImg.classList.toggle("is-cover", isCover);
+
+        captionEl.textContent = config.caption || "Drag the slider handle to compare!";
+      }
+
+      compareRange.addEventListener("input", (e) => {
+        updateSliderPosition(e.target.value);
+      });
+
+      compareRange.addEventListener("pointerdown", () => stageWrap.classList.add("dragging"));
+      window.addEventListener("pointerup", () => stageWrap.classList.remove("dragging"));
+
+      snapBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          updateSliderPosition(btn.dataset.pos);
+        });
+      });
+
+      /* ================= CUSTOMIZER DRAWER LOGIC ================= */
+      const editorOverlay = document.getElementById("editorOverlay");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+      const edBadge = document.getElementById("edBadge");
+      const edFit = document.getElementById("edFit");
+      const edBeforeLabel = document.getElementById("edBeforeLabel");
+      const edBeforeUrl = document.getElementById("edBeforeUrl");
+      const edAfterLabel = document.getElementById("edAfterLabel");
+      const edAfterUrl = document.getElementById("edAfterUrl");
+      const edCaption = document.getElementById("edCaption");
+      const copyUrlBtn = document.getElementById("copyUrlBtn");
+      const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const edStatus = document.getElementById("edStatus");
+
+      function flashStatus(msg) {
+        edStatus.textContent = msg;
+        setTimeout(() => {
+          edStatus.textContent = "Ready";
+        }, 2400);
+      }
+
+      function populateEditor() {
+        edBadge.value = config.badge;
+        edFit.value = config.fit;
+        edBeforeLabel.value = config.beforeLabel;
+        edBeforeUrl.value = config.beforeUrl;
+        edAfterLabel.value = config.afterLabel;
+        edAfterUrl.value = config.afterUrl;
+        edCaption.value = config.caption;
+      }
+
+      function syncFromEditor() {
+        config.badge = edBadge.value;
+        config.fit = edFit.value;
+        config.beforeLabel = edBeforeLabel.value;
+        config.beforeUrl = edBeforeUrl.value;
+        config.afterLabel = edAfterLabel.value;
+        config.afterUrl = edAfterUrl.value;
+        config.caption = edCaption.value;
+        renderWidget();
+      }
+
+      [edBadge, edFit, edBeforeLabel, edBeforeUrl, edAfterLabel, edAfterUrl, edCaption].forEach(el => {
+        el.addEventListener("input", syncFromEditor);
+        el.addEventListener("change", syncFromEditor);
+      });
+
+      editToggle.addEventListener("click", () => {
+        populateEditor();
+        editorOverlay.classList.add("open");
+        editorOverlay.setAttribute("aria-hidden", "false");
+      });
+
+      closeEditorBtn.addEventListener("click", () => {
+        editorOverlay.classList.remove("open");
+        editorOverlay.setAttribute("aria-hidden", "true");
+        renderWidget();
+      });
+
+      copyUrlBtn.addEventListener("click", async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareParams = new URLSearchParams();
+        shareParams.set("lock", "1");
+        if (rawBg) shareParams.set("bg", rawBg);
+        if (rawTheme) shareParams.set("theme", rawTheme);
+        if (config.badge) shareParams.set("badge", config.badge);
+        if (config.beforeLabel) shareParams.set("blabel", config.beforeLabel);
+        if (config.afterLabel) shareParams.set("alabel", config.afterLabel);
+        if (config.beforeUrl.trim()) shareParams.set("before", config.beforeUrl.trim());
+        if (config.afterUrl.trim()) shareParams.set("after", config.afterUrl.trim());
+        if (config.caption) shareParams.set("cap", config.caption);
+        if (config.fit && config.fit !== "contain") shareParams.set("fit", config.fit);
+
+        const finalUrl = baseUrl + "?" + shareParams.toString();
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          flashStatus("✅ Client Embed URL copied!");
+        } catch (e) {
+          prompt("Copy your client Notion embed URL:", finalUrl);
+        }
+      });
+
+      downloadHtmlBtn.addEventListener("click", () => {
+        const docClone = document.documentElement.cloneNode(true);
+        const overlayClone = docClone.querySelector("#editorOverlay");
+        if (overlayClone) {
+          overlayClone.classList.remove("open");
+          overlayClone.setAttribute("aria-hidden", "true");
+        }
+        const configNode = docClone.querySelector("#ldpCompareConfig");
+        if (configNode) {
+          configNode.textContent = "\n    " + JSON.stringify(config, null, 2).replace(/\n/g, "\n    ") + "\n  ";
+        }
+        const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "compare.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        flashStatus("✅ Downloaded compare.html!");
+      });
+
+      resetBtn.addEventListener("click", () => {
+        config = {
+          badge: "✨ Design → Mockup Preview",
+          beforeLabel: "Flat Artwork",
+          afterLabel: "Final Mockup",
+          beforeUrl: "",
+          afterUrl: "",
+          caption: "Drag the slider handle left or right to compare flat artwork vs. finished mockup!",
+          fit: "contain"
+        };
+        populateEditor();
+        renderWidget();
+        updateSliderPosition(50);
+        flashStatus("↺ Reset to demo");
+      });
+
+      const initialPos = params.get("pos") !== null ? params.get("pos") : 50;
+      renderWidget();
+      updateSliderPosition(initialPos);
+    })();
+  </script>
+</body>
+</html>
