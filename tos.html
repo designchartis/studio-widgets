@@ -34,11 +34,18 @@
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Top Theme Toggle */
-    .ldp-theme-btn {
+    /* Top Action Buttons */
+    .ldp-top-actions {
       position: absolute;
       top: 14px;
       right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .ldp-icon-btn {
       appearance: none;
       background: #fffaf4;
       border: 1.5px solid #622822;
@@ -56,7 +63,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
+    .ldp-icon-btn:hover {
       transform: scale(1.08);
       border-color: #f77551;
     }
@@ -243,15 +250,8 @@
       margin-bottom: 10px;
     }
 
-    .pill-sage {
-      background-color: #bad37e;
-      color: #622822;
-    }
-
-    .pill-peri {
-      background-color: #a59efd;
-      color: #ffffff;
-    }
+    .pill-sage { background-color: #bad37e; color: #622822; }
+    .pill-peri { background-color: #a59efd; color: #ffffff; }
 
     .ldp-license-sub {
       font-size: 0.83rem !important;
@@ -265,17 +265,9 @@
       margin-bottom: 10px;
     }
 
-    .ldp-rule-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .ldp-rule-block.can {
-      background-color: #f4f9e8;
-    }
-
-    .ldp-rule-block.cannot {
-      background-color: #fff3ef;
-    }
+    .ldp-rule-block:last-child { margin-bottom: 0; }
+    .ldp-rule-block.can { background-color: #f4f9e8; }
+    .ldp-rule-block.cannot { background-color: #fff3ef; }
 
     .ldp-rule-block strong {
       display: block;
@@ -328,6 +320,170 @@
       text-decoration: underline;
     }
 
+    /* ================= VISUAL EDITOR MODAL ================= */
+    .ldp-editor-overlay {
+      position: fixed;
+      inset: 10px;
+      z-index: 999;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(45, 23, 20, 0.35);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ldp-editor-overlay.open {
+      display: flex;
+    }
+
+    .ldp-ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background-color: #622822;
+      color: #fff8f0;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-header h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .ldp-ed-close {
+      appearance: none;
+      background: #f77551;
+      color: #ffffff;
+      border: 1.5px solid #fff8f0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-ed-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ldp-ed-section {
+      background: #ffffff;
+      border: 1.5px solid #e2d1c1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ldp-ed-item-box {
+      border: 1.5px dashed #d9c4b1;
+      background-color: #fffcf8;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ldp-ed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-ed-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ldp-ed-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #622822;
+      margin-bottom: 3px;
+    }
+
+    .ldp-ed-input,
+    .ldp-ed-select,
+    .ldp-ed-textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c4b1;
+      background-color: #fffaf4;
+      color: #2d1714;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .ldp-ed-input:focus,
+    .ldp-ed-select:focus,
+    .ldp-ed-textarea:focus {
+      outline: none;
+      border-color: #f77551;
+      background-color: #ffffff;
+    }
+
+    .ldp-ed-textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .ldp-mini-btn {
+      appearance: none;
+      border: 1.5px solid #622822;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #622822;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ldp-mini-btn.sage { background-color: #bad37e; color: #622822; }
+    .ldp-mini-btn.coral { background-color: #f77551; color: #ffffff; }
+    .ldp-mini-btn.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+    .ldp-ed-footer {
+      padding: 10px 14px;
+      background-color: #fff3eb;
+      border-top: 1.5px solid #e2d1c1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #3d5214;
+    }
+
     @media (max-width: 720px) {
       .ldp-tos-split {
         grid-template-columns: 1fr;
@@ -345,9 +501,13 @@
       .ldp-tos-all-btn {
         align-self: center;
       }
+
+      .ldp-ed-grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    /* Dark Mode Overrides */
     html.dark-mode,
     body.dark-mode {
       background-color: #191919;
@@ -365,7 +525,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    body.dark-mode .ldp-theme-btn {
+    body.dark-mode .ldp-icon-btn {
       background-color: #2f2421;
       border-color: #9e584f;
     }
@@ -442,168 +602,274 @@
     body.dark-mode .ldp-rule-block.cannot {
       background-color: #3a2320;
     }
+
+    body.dark-mode .ldp-editor-overlay {
+      background-color: #231b19;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-ed-section,
+    body.dark-mode .ldp-ed-item-box {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-ed-label {
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-ed-input,
+    body.dark-mode .ldp-ed-select,
+    body.dark-mode .ldp-ed-textarea {
+      background-color: #231b19;
+      border-color: #5c433d;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-ed-footer {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
   </style>
 </head>
 <body>
   <div class="ldp-tos-wrapper" ontouchstart="">
-    <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    <div class="ldp-top-actions">
+      <button type="button" class="ldp-icon-btn" id="editToggle" title="Edit Terms & Clauses" aria-label="Edit Terms">⚙️</button>
+      <button type="button" class="ldp-icon-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
 
     <!-- Header -->
     <div class="ldp-tos-header">
-      <span class="ldp-tos-badge">Studio Policies</span>
-      <h2>Terms &amp; Conditions</h2>
-      <p class="ldp-tos-intro">
-        Welcome to <strong>LaDeParDee Studio</strong>. This website and shop are owned and operated by <strong>Crista Hartis (LaDeParDee)</strong>. By browsing our site, purchasing print-on-demand merchandise, downloading digital products, or commissioning custom creative assets, you agree to be bound by the following Terms &amp; Conditions.
-      </p>
+      <span class="ldp-tos-badge" id="tosBadge">Studio Policies</span>
+      <h2 id="tosTitle">Terms &amp; Conditions</h2>
+      <p class="ldp-tos-intro" id="tosIntro"></p>
     </div>
 
     <!-- Chapter Navigation + Full View Toggle -->
     <div class="ldp-tos-nav-bar">
-      <div class="ldp-tos-tabs" role="tablist">
-        <button type="button" class="ldp-tos-tab active" data-chapter="licenses">⚖️ Copyright &amp; Licenses</button>
-        <button type="button" class="ldp-tos-tab" data-chapter="shop">🛍️ POD &amp; Downloads</button>
-        <button type="button" class="ldp-tos-tab" data-chapter="commissions">🎨 Custom Commissions</button>
-        <button type="button" class="ldp-tos-tab" data-chapter="general">🛡️ AI &amp; General Terms</button>
-      </div>
+      <div class="ldp-tos-tabs" id="tosTabs" role="tablist"></div>
       <button type="button" id="ldpTosShowAll" class="ldp-tos-all-btn">Show Full Text</button>
     </div>
 
-    <!-- CHAPTER 1: COPYRIGHT & LICENSES -->
-    <div class="ldp-tos-panel active" id="ldp-tos-licenses">
-      <div class="ldp-tos-card">
-        <h3>Intellectual Property &amp; Copyright Ownership</h3>
-        <p>
-          All artwork, designs, illustrations, and digital assets available on this site or created through custom services are the sole intellectual property of <strong>Crista Hartis (LaDeParDee)</strong>, protected under international copyright laws. Purchasing a product, digital download, or commission does not transfer copyright ownership to the buyer. All rights not expressly granted in these terms are reserved by the artist.
-        </p>
-        <p class="ldp-tos-note">
-          <strong>Personal Use vs. Commercial Use Rules:</strong> The usage rights of your purchase depend entirely on the type of product you buy.
-        </p>
-      </div>
-
-      <!-- Side-by-Side Comparison Grid -->
-      <div class="ldp-tos-split">
-        <!-- Personal Use Column -->
-        <div class="ldp-tos-card license-personal">
-          <div class="ldp-license-pill pill-sage">Personal Use License</div>
-          <p class="ldp-license-sub">
-            Applies automatically to all Print on Demand merchandise and standard Digital Downloads (such as wallpapers, personal icons, or pre-made prints) unless a commercial license is explicitly stated or purchased.
-          </p>
-          <div class="ldp-rule-block can">
-            <strong>✅ What you CAN do:</strong>
-            <p>
-              You may use digital downloads for personal enjoyment, display them on your personal devices, or have digital files printed at a local print shop strictly for personal, non-commercial display in your home or office.
-            </p>
-          </div>
-          <div class="ldp-rule-block cannot">
-            <strong>🚫 What you CANNOT do:</strong>
-            <p>
-              You may not resell, redistribute, share, or sub-license the files. You may not use the artwork for any business branding, advertising, social media promotion for a business, or on any products intended for sale.
-            </p>
-          </div>
-        </div>
-
-        <!-- Commercial Use Column -->
-        <div class="ldp-tos-card license-commercial">
-          <div class="ldp-license-pill pill-peri">Commercial Use License</div>
-          <p class="ldp-license-sub">
-            Applies exclusively to custom commission projects (such as packaging designs, branding assets, or custom project elements) and specific digital products explicitly sold with commercial rights.
-          </p>
-          <div class="ldp-rule-block can">
-            <strong>✅ What you CAN do:</strong>
-            <p>
-              Upon receipt of final payment, the client is granted a non-exclusive, worldwide, perpetual license to use the final approved artwork for their business packaging, marketing materials, social media promotion, and commercial merchandise lines.
-            </p>
-          </div>
-          <div class="ldp-rule-block cannot">
-            <strong>🚫 What you CANNOT do:</strong>
-            <p>
-              The client may not resell or redistribute the raw, unedited digital source files. The client may not claim authorship of the artwork, alter the core artwork without permission, or register the designs as a personal trademark or copyright. The only exception being if we discuss a logo or full branding package.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHAPTER 2: POD & DIGITAL DOWNLOADS -->
-    <div class="ldp-tos-panel" id="ldp-tos-shop">
-      <div class="ldp-tos-card">
-        <h3>Print on Demand (POD) &amp; Physical Goods</h3>
-        <p>
-          All physical merchandise, manufacturing, shipping, and fulfillment services are handled via third-party providers integrated through the Fourthwall platform. Because fulfillment is managed directly through Fourthwall, all shipping timelines, tracking, and return/refund policies for physical items are strictly governed by Fourthwall's standard merchant and customer terms. If an item arrives damaged or defective, please contact customer support through the platform links provided on your order confirmation to arrange a replacement.
-        </p>
-      </div>
-
-      <div class="ldp-tos-card">
-        <h3>Digital Downloads Policy</h3>
-        <p>
-          Due to the immediate, irreversible nature of digital files, all sales of pre-made digital downloads, assets, and tools are <strong>final</strong>. No refunds, cancellations, or exchanges will be issued once the download link has been generated. Please review product descriptions carefully before completing your purchase.
-        </p>
-      </div>
-    </div>
-
-    <!-- CHAPTER 3: CUSTOM COMMISSIONS -->
-    <div class="ldp-tos-panel" id="ldp-tos-commissions">
-      <div class="ldp-tos-card">
-        <h3>Custom Commissions &amp; Client Projects</h3>
-        <p>
-          For all custom design projects, including packaging and custom business assets, the following process applies:
-        </p>
-        <ul class="ldp-tos-list">
-          <li>
-            <strong>Deposits &amp; Payments:</strong> For projects $50 and over, a non-refundable 50% upfront deposit is required before any design work, sketching, or conceptualization begins, with the remaining 50% balance paid in full upon final design approval and before any final high-resolution files or commercial licensing rights are delivered. (For smaller commissions under $50, 100% payment is required upfront.)
-          </li>
-          <li>
-            <strong>Revision Policy:</strong> Custom projects include up to three (3) rounds of revisions during the rough draft and proofing stages. Any additional revisions requested beyond these three rounds, or any major revisions requested after final approval, will incur an additional design fee calculated at the artist's current hourly or flat rate.
-          </li>
-          <li>
-            <strong>Abandonment:</strong> If a commission client goes silent and fails to communicate or provide feedback for more than 30 consecutive days without prior written notice, the project will be considered abandoned. The deposit will be forfeited, and the artist reserves the right to archive or reuse the concepts.
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- CHAPTER 4: AI & GENERAL TERMS -->
-    <div class="ldp-tos-panel" id="ldp-tos-general">
-      <div class="ldp-tos-card ai-highlight">
-        <h3>Prohibited Uses (AI &amp; Scraping)</h3>
-        <p>
-          Under no circumstances may any artwork, designs, prints, or digital assets from <strong>LaDeParDee Studio</strong> be used for artificial intelligence (AI) training models, machine learning, data scraping, or the generation of AI-generated content. Doing so constitutes a direct violation of copyright.
-        </p>
-      </div>
-
-      <div class="ldp-tos-card">
-        <h3>Limitation of Liability</h3>
-        <p>
-          LaDeParDee Studio is not liable for any indirect, incidental, or consequential damages resulting from the use, misuse, or inability to use our digital or physical products, or from any delays in third-party shipping networks.
-        </p>
-      </div>
-
-      <div class="ldp-tos-card">
-        <h3>Changes to Terms</h3>
-        <p>
-          LaDeParDee Studio reserves the right to modify or update these Terms &amp; Conditions at any time without prior notice. The terms in effect at the time of your purchase or commission agreement will govern that specific transaction.
-        </p>
-      </div>
-    </div>
+    <!-- Dynamic Panels Container -->
+    <div id="tosPanelsContainer"></div>
 
     <!-- Footer Contact Strip -->
     <div class="ldp-tos-footer">
-      <p>
-        For any questions regarding these terms, licensing requests, or custom work inquiries, please reach out through the <a href="https://ladepardee.studio/pages/commissions_work" target="_blank" rel="noopener noreferrer">Commissions &amp; Work page</a> or official contact channels on the Fourthwall site.
-      </p>
+      <p id="tosFooter"></p>
     </div>
   </div>
 
+  <!-- ================= VISUAL EDITOR MODAL ================= -->
+  <div class="ldp-editor-overlay" id="editorOverlay" aria-hidden="true">
+    <div class="ldp-ed-header">
+      <h3>⚙️ Edit Terms &amp; Conditions</h3>
+      <button type="button" class="ldp-ed-close" id="closeEditorBtn">Done ✓</button>
+    </div>
+
+    <div class="ldp-ed-body">
+      <div class="ldp-ed-section">
+        <span class="ldp-ed-label">Header &amp; Footer</span>
+        <div class="ldp-ed-grid-2">
+          <div>
+            <label class="ldp-ed-label" for="edBadge">Badge:</label>
+            <input type="text" id="edBadge" class="ldp-ed-input" />
+          </div>
+          <div>
+            <label class="ldp-ed-label" for="edTitle">Heading:</label>
+            <input type="text" id="edTitle" class="ldp-ed-input" />
+          </div>
+        </div>
+        <div>
+          <label class="ldp-ed-label" for="edIntro">Intro Paragraph (supports &lt;strong&gt;):</label>
+          <textarea id="edIntro" class="ldp-ed-textarea"></textarea>
+        </div>
+        <div>
+          <label class="ldp-ed-label" for="edFooter">Footer Note (supports &lt;a href=...&gt;):</label>
+          <textarea id="edFooter" class="ldp-ed-textarea" style="min-height: 44px;"></textarea>
+        </div>
+      </div>
+
+      <div class="ldp-ed-section">
+        <div class="ldp-ed-row">
+          <span class="ldp-ed-label">Chapter Tabs &amp; Policy Cards</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="ldp-mini-btn sage" id="addChapterBtn">+ Add Chapter</button>
+            <button type="button" class="ldp-mini-btn danger" id="delChapterBtn">Delete Chapter</button>
+          </div>
+        </div>
+
+        <div class="ldp-ed-grid-2">
+          <div>
+            <label class="ldp-ed-label" for="edChapterSelect">Editing Chapter:</label>
+            <select id="edChapterSelect" class="ldp-ed-select"></select>
+          </div>
+          <div>
+            <label class="ldp-ed-label" for="edChapterLabel">Chapter Tab Label:</label>
+            <input type="text" id="edChapterLabel" class="ldp-ed-input" />
+          </div>
+        </div>
+
+        <div class="ldp-ed-row" style="margin-top:4px;">
+          <span class="ldp-ed-label">Cards Inside This Chapter</span>
+          <button type="button" class="ldp-mini-btn sage" id="addCardBtn">+ Add Policy Card</button>
+        </div>
+        <div id="edCardsContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </div>
+
+    <div class="ldp-ed-footer">
+      <div class="ldp-ed-row">
+        <button type="button" class="ldp-mini-btn coral" id="downloadHtmlBtn">💾 Download Updated HTML</button>
+        <button type="button" class="ldp-mini-btn sage" id="copyLockUrlBtn">🔗 Copy Locked Embed URL (?lock=1)</button>
+        <button type="button" class="ldp-mini-btn" id="resetBtn">↺ Reset Default</button>
+      </div>
+      <span class="ldp-ed-status" id="edStatus">Auto-saved locally</span>
+    </div>
+  </div>
+
+  <script id="ldpTosConfig" type="application/json">
+    {
+      "badge": "Studio Policies",
+      "title": "Terms & Conditions",
+      "intro": "Welcome to <strong>LaDeParDee Studio</strong>. This website and shop are owned and operated by <strong>Crista Hartis (LaDeParDee)</strong>. By browsing our site, purchasing print-on-demand merchandise, downloading digital products, or commissioning custom creative assets, you agree to be bound by the following Terms &amp; Conditions.",
+      "footer": "For any questions regarding these terms, licensing requests, or custom work inquiries, please reach out through the <a href=\"https://ladepardee.studio/pages/commissions_work\" target=\"_blank\" rel=\"noopener noreferrer\">Commissions &amp; Work page</a> or official contact channels on the Fourthwall site.",
+      "chapters": [
+        {
+          "id": "licenses",
+          "label": "⚖️ Copyright & Licenses",
+          "cards": [
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Intellectual Property & Copyright Ownership",
+              "body": "All artwork, designs, illustrations, and digital assets available on this site or created through custom services are the sole intellectual property of <strong>Crista Hartis (LaDeParDee)</strong>, protected under international copyright laws. Purchasing a product, digital download, or commission does not transfer copyright ownership to the buyer. All rights not expressly granted in these terms are reserved by the artist.",
+              "note": "<strong>Personal Use vs. Commercial Use Rules:</strong> The usage rights of your purchase depend entirely on the type of product you buy.",
+              "bullets": []
+            },
+            {
+              "type": "split",
+              "personal": {
+                "pill": "Personal Use License",
+                "sub": "Applies automatically to all Print on Demand merchandise and standard Digital Downloads (such as wallpapers, personal icons, or pre-made prints) unless a commercial license is explicitly stated or purchased.",
+                "can": "You may use digital downloads for personal enjoyment, display them on your personal devices, or have digital files printed at a local print shop strictly for personal, non-commercial display in your home or office.",
+                "cannot": "You may not resell, redistribute, share, or sub-license the files. You may not use the artwork for any business branding, advertising, social media promotion for a business, or on any products intended for sale."
+              },
+              "commercial": {
+                "pill": "Commercial Use License",
+                "sub": "Applies exclusively to custom commission projects (such as packaging designs, branding assets, or custom project elements) and specific digital products explicitly sold with commercial rights.",
+                "can": "Upon receipt of final payment, the client is granted a non-exclusive, worldwide, perpetual license to use the final approved artwork for their business packaging, marketing materials, social media promotion, and commercial merchandise lines.",
+                "cannot": "The client may not resell or redistribute the raw, unedited digital source files. The client may not claim authorship of the artwork, alter the core artwork without permission, or register the designs as a personal trademark or copyright. The only exception being if we discuss a logo or full branding package."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shop",
+          "label": "🛍️ POD & Downloads",
+          "cards": [
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Print on Demand (POD) & Physical Goods",
+              "body": "All physical merchandise, manufacturing, shipping, and fulfillment services are handled via third-party providers integrated through the Fourthwall platform. Because fulfillment is managed directly through Fourthwall, all shipping timelines, tracking, and return/refund policies for physical items are strictly governed by Fourthwall's standard merchant and customer terms. If an item arrives damaged or defective, please contact customer support through the platform links provided on your order confirmation to arrange a replacement.",
+              "note": "",
+              "bullets": []
+            },
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Digital Downloads Policy",
+              "body": "Due to the immediate, irreversible nature of digital files, all sales of pre-made digital downloads, assets, and tools are <strong>final</strong>. No refunds, cancellations, or exchanges will be issued once the download link has been generated. Please review product descriptions carefully before completing your purchase.",
+              "note": "",
+              "bullets": []
+            }
+          ]
+        },
+        {
+          "id": "commissions",
+          "label": "🎨 Custom Commissions",
+          "cards": [
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Custom Commissions & Client Projects",
+              "body": "For all custom design projects, including packaging and custom business assets, the following process applies:",
+              "note": "",
+              "bullets": [
+                "<strong>Deposits &amp; Payments:</strong> For projects $50 and over, a non-refundable 50% upfront deposit is required before any design work, sketching, or conceptualization begins, with the remaining 50% balance paid in full upon final design approval and before any final high-resolution files or commercial licensing rights are delivered. (For smaller commissions under $50, 100% payment is required upfront.)",
+                "<strong>Revision Policy:</strong> Custom projects include up to three (3) rounds of revisions during the rough draft and proofing stages. Any additional revisions requested beyond these three rounds, or any major revisions requested after final approval, will incur an additional design fee calculated at the artist's current hourly or flat rate.",
+                "<strong>Abandonment:</strong> If a commission client goes silent and fails to communicate or provide feedback for more than 30 consecutive days without prior written notice, the project will be considered abandoned. The deposit will be forfeited, and the artist reserves the right to archive or reuse the concepts."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general",
+          "label": "🛡️ AI & General Terms",
+          "cards": [
+            {
+              "type": "standard",
+              "highlight": true,
+              "heading": "Prohibited Uses (AI & Scraping)",
+              "body": "Under no circumstances may any artwork, designs, prints, or digital assets from <strong>LaDeParDee Studio</strong> be used for artificial intelligence (AI) training models, machine learning, data scraping, or the generation of AI-generated content. Doing so constitutes a direct violation of copyright.",
+              "note": "",
+              "bullets": []
+            },
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Limitation of Liability",
+              "body": "LaDeParDee Studio is not liable for any indirect, incidental, or consequential damages resulting from the use, misuse, or inability to use our digital or physical products, or from any delays in third-party shipping networks.",
+              "note": "",
+              "bullets": []
+            },
+            {
+              "type": "standard",
+              "highlight": false,
+              "heading": "Changes to Terms",
+              "body": "LaDeParDee Studio reserves the right to modify or update these Terms &amp; Conditions at any time without prior notice. The terms in effect at the time of your purchase or commission agreement will govern that specific transaction.",
+              "note": "",
+              "bullets": []
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <script>
     (function () {
+      const STORAGE_KEY = "ldp_tos_widget_v1";
+      const defaultData = JSON.parse(document.getElementById("ldpTosConfig").textContent);
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
       const params = new URLSearchParams(window.location.search);
       const rawTheme = params.get("theme");
       const rawBg = params.get("bg");
       const rawChapter = (params.get("chapter") || "").toLowerCase();
+      const rawLock = params.get("lock") === "1";
 
       if (rawBg === "transparent") {
         document.documentElement.classList.add("bg-transparent");
         document.body.classList.add("bg-transparent");
+      }
+
+      let tosData = clone(defaultData);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length) tosData = parsed;
+        }
+      } catch (e) {}
+
+      function saveLocal() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tosData)); } catch (e) {}
       }
 
       // Theme Setup
@@ -622,47 +888,379 @@
         applyTheme(!document.body.classList.contains("dark-mode"));
       });
 
-      // Chapter Tabs & Full Text Toggle
-      const tosWrap = document.querySelector(".ldp-tos-wrapper");
-      const tabs = tosWrap.querySelectorAll(".ldp-tos-tab");
-      const panels = tosWrap.querySelectorAll(".ldp-tos-panel");
-      const showAllBtn = tosWrap.querySelector("#ldpTosShowAll");
-      let isAllShown = false;
-
-      function activateChapter(chapterKey) {
-        isAllShown = false;
-        tosWrap.classList.remove("show-all");
-        showAllBtn.textContent = "Show Full Text";
-
-        tabs.forEach(t => t.classList.remove("active"));
-        panels.forEach(p => p.classList.remove("active"));
-
-        const matchedTab = tosWrap.querySelector(`.ldp-tos-tab[data-chapter="${chapterKey}"]`) || tabs[0];
-        matchedTab.classList.add("active");
-        const target = tosWrap.querySelector(`#ldp-tos-${matchedTab.dataset.chapter}`);
-        if (target) target.classList.add("active");
+      const editToggle = document.getElementById("editToggle");
+      if (rawLock) {
+        editToggle.style.display = "none";
       }
 
-      tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-          activateChapter(tab.dataset.chapter);
+      // DOM Refs
+      const tosWrap = document.querySelector(".ldp-tos-wrapper");
+      const tosBadge = document.getElementById("tosBadge");
+      const tosTitle = document.getElementById("tosTitle");
+      const tosIntro = document.getElementById("tosIntro");
+      const tosTabs = document.getElementById("tosTabs");
+      const panelsContainer = document.getElementById("tosPanelsContainer");
+      const tosFooter = document.getElementById("tosFooter");
+      const showAllBtn = document.getElementById("ldpTosShowAll");
+
+      let activeChapterIdx = 0;
+      if (rawChapter) {
+        const idx = tosData.chapters.findIndex(c => c.id.toLowerCase() === rawChapter || c.label.toLowerCase().includes(rawChapter));
+        if (idx !== -1) activeChapterIdx = idx;
+      }
+      let isAllShown = false;
+
+      function renderWidget() {
+        if (activeChapterIdx >= tosData.chapters.length) activeChapterIdx = Math.max(0, tosData.chapters.length - 1);
+
+        tosBadge.textContent = tosData.badge;
+        tosTitle.textContent = tosData.title;
+        tosIntro.innerHTML = tosData.intro;
+        tosFooter.innerHTML = tosData.footer;
+
+        tosTabs.innerHTML = "";
+        panelsContainer.innerHTML = "";
+
+        tosData.chapters.forEach((chap, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ldp-tos-tab" + (!isAllShown && idx === activeChapterIdx ? " active" : "");
+          btn.textContent = chap.label;
+          btn.addEventListener("click", () => {
+            isAllShown = false;
+            tosWrap.classList.remove("show-all");
+            showAllBtn.textContent = "Show Full Text";
+            activeChapterIdx = idx;
+            renderWidget();
+          });
+          tosTabs.appendChild(btn);
+
+          const panel = document.createElement("div");
+          panel.className = "ldp-tos-panel" + (!isAllShown && idx === activeChapterIdx ? " active" : "");
+
+          (chap.cards || []).forEach(card => {
+            if (card.type === "split") {
+              const split = document.createElement("div");
+              split.className = "ldp-tos-split";
+              split.innerHTML = `
+                <div class="ldp-tos-card license-personal">
+                  <div class="ldp-license-pill pill-sage">${card.personal.pill}</div>
+                  <p class="ldp-license-sub">${card.personal.sub}</p>
+                  <div class="ldp-rule-block can">
+                    <strong>✅ What you CAN do:</strong>
+                    <p>${card.personal.can}</p>
+                  </div>
+                  <div class="ldp-rule-block cannot">
+                    <strong>🚫 What you CANNOT do:</strong>
+                    <p>${card.personal.cannot}</p>
+                  </div>
+                </div>
+                <div class="ldp-tos-card license-commercial">
+                  <div class="ldp-license-pill pill-peri">${card.commercial.pill}</div>
+                  <p class="ldp-license-sub">${card.commercial.sub}</p>
+                  <div class="ldp-rule-block can">
+                    <strong>✅ What you CAN do:</strong>
+                    <p>${card.commercial.can}</p>
+                  </div>
+                  <div class="ldp-rule-block cannot">
+                    <strong>🚫 What you CANNOT do:</strong>
+                    <p>${card.commercial.cannot}</p>
+                  </div>
+                </div>
+              `;
+              panel.appendChild(split);
+            } else {
+              const cDiv = document.createElement("div");
+              cDiv.className = "ldp-tos-card" + (card.highlight ? " ai-highlight" : "");
+              let html = `<h3>${card.heading}</h3>`;
+              if (card.body) html += `<p>${card.body}</p>`;
+              if (card.note) html += `<p class="ldp-tos-note">${card.note}</p>`;
+              if (Array.isArray(card.bullets) && card.bullets.length) {
+                html += `<ul class="ldp-tos-list">` + card.bullets.map(b => `<li>${b}</li>`).join("") + `</ul>`;
+              }
+              cDiv.innerHTML = html;
+              panel.appendChild(cDiv);
+            }
+          });
+
+          panelsContainer.appendChild(panel);
         });
-      });
+      }
 
       showAllBtn.addEventListener("click", () => {
         isAllShown = !isAllShown;
         tosWrap.classList.toggle("show-all", isAllShown);
         showAllBtn.textContent = isAllShown ? "Back to Tabs" : "Show Full Text";
+        renderWidget();
+      });
 
-        if (!isAllShown) {
-          const activeTab = tosWrap.querySelector(".ldp-tos-tab.active") || tabs[0];
-          activateChapter(activeTab.dataset.chapter);
+      /* ================= EDITOR LOGIC ================= */
+      const editorOverlay = document.getElementById("editorOverlay");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+      const edBadge = document.getElementById("edBadge");
+      const edTitle = document.getElementById("edTitle");
+      const edIntro = document.getElementById("edIntro");
+      const edFooter = document.getElementById("edFooter");
+      const edChapterSelect = document.getElementById("edChapterSelect");
+      const edChapterLabel = document.getElementById("edChapterLabel");
+      const addChapterBtn = document.getElementById("addChapterBtn");
+      const delChapterBtn = document.getElementById("delChapterBtn");
+      const addCardBtn = document.getElementById("addCardBtn");
+      const edCardsContainer = document.getElementById("edCardsContainer");
+      const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+      const copyLockUrlBtn = document.getElementById("copyLockUrlBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const edStatus = document.getElementById("edStatus");
+
+      function flashStatus(msg) {
+        edStatus.textContent = msg;
+        setTimeout(() => { edStatus.textContent = "Auto-saved locally"; }, 2500);
+      }
+
+      function renderEditor() {
+        if (activeChapterIdx >= tosData.chapters.length) activeChapterIdx = Math.max(0, tosData.chapters.length - 1);
+        const chap = tosData.chapters[activeChapterIdx];
+
+        edBadge.value = tosData.badge;
+        edTitle.value = tosData.title;
+        edIntro.value = tosData.intro;
+        edFooter.value = tosData.footer;
+
+        edChapterSelect.innerHTML = "";
+        tosData.chapters.forEach((c, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = c.label;
+          if (idx === activeChapterIdx) opt.selected = true;
+          edChapterSelect.appendChild(opt);
+        });
+
+        delChapterBtn.disabled = tosData.chapters.length <= 1;
+        delChapterBtn.style.opacity = tosData.chapters.length <= 1 ? "0.45" : "1";
+        edChapterLabel.value = chap.label;
+
+        edCardsContainer.innerHTML = "";
+        chap.cards.forEach((card, cardIdx) => {
+          const box = document.createElement("div");
+          box.className = "ldp-ed-item-box";
+
+          const top = document.createElement("div");
+          top.className = "ldp-ed-row";
+          top.innerHTML = `<span class="ldp-ed-label">${card.type === "split" ? "Side-by-Side License Comparison" : "Policy Card #" + (cardIdx + 1)}</span>`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "ldp-mini-btn danger";
+          delBtn.textContent = "✕ Remove";
+          delBtn.addEventListener("click", () => {
+            chap.cards.splice(cardIdx, 1);
+            saveLocal();
+            renderEditor();
+            renderWidget();
+            flashStatus("Card removed");
+          });
+          top.appendChild(delBtn);
+          box.appendChild(top);
+
+          if (card.type === "split") {
+            const pCan = document.createElement("textarea");
+            pCan.className = "ldp-ed-textarea";
+            pCan.value = card.personal.can;
+            pCan.addEventListener("input", () => { card.personal.can = pCan.value; saveLocal(); renderWidget(); });
+
+            const pCannot = document.createElement("textarea");
+            pCannot.className = "ldp-ed-textarea";
+            pCannot.value = card.personal.cannot;
+            pCannot.addEventListener("input", () => { card.personal.cannot = pCannot.value; saveLocal(); renderWidget(); });
+
+            const cCan = document.createElement("textarea");
+            cCan.className = "ldp-ed-textarea";
+            cCan.value = card.commercial.can;
+            cCan.addEventListener("input", () => { card.commercial.can = cCan.value; saveLocal(); renderWidget(); });
+
+            const cCannot = document.createElement("textarea");
+            cCannot.className = "ldp-ed-textarea";
+            cCannot.value = card.commercial.cannot;
+            cCannot.addEventListener("input", () => { card.commercial.cannot = cCannot.value; saveLocal(); renderWidget(); });
+
+            box.insertAdjacentHTML("beforeend", `<span class="ldp-ed-label">Personal Use — CAN:</span>`);
+            box.appendChild(pCan);
+            box.insertAdjacentHTML("beforeend", `<span class="ldp-ed-label">Personal Use — CANNOT:</span>`);
+            box.appendChild(pCannot);
+            box.insertAdjacentHTML("beforeend", `<span class="ldp-ed-label">Commercial Use — CAN:</span>`);
+            box.appendChild(cCan);
+            box.insertAdjacentHTML("beforeend", `<span class="ldp-ed-label">Commercial Use — CANNOT:</span>`);
+            box.appendChild(cCannot);
+          } else {
+            const hInput = document.createElement("input");
+            hInput.type = "text";
+            hInput.className = "ldp-ed-input";
+            hInput.value = card.heading;
+            hInput.placeholder = "Card Heading...";
+            hInput.addEventListener("input", () => { card.heading = hInput.value; saveLocal(); renderWidget(); });
+
+            const bArea = document.createElement("textarea");
+            bArea.className = "ldp-ed-textarea";
+            bArea.value = card.body;
+            bArea.placeholder = "Paragraph text (supports <strong>)...";
+            bArea.addEventListener("input", () => { card.body = bArea.value; saveLocal(); renderWidget(); });
+
+            const nInput = document.createElement("input");
+            nInput.type = "text";
+            nInput.className = "ldp-ed-input";
+            nInput.value = card.note || "";
+            nInput.placeholder = "Optional cream highlight note (leave blank if none)...";
+            nInput.addEventListener("input", () => { card.note = nInput.value; saveLocal(); renderWidget(); });
+
+            const bulArea = document.createElement("textarea");
+            bulArea.className = "ldp-ed-textarea";
+            bulArea.value = (card.bullets || []).join("\n");
+            bulArea.placeholder = "Optional bullet points (one bullet per line)...";
+            bulArea.addEventListener("input", () => {
+              card.bullets = bulArea.value.split("\n").map(s => s.trim()).filter(Boolean);
+              saveLocal();
+              renderWidget();
+            });
+
+            box.append(hInput, bArea, nInput, bulArea);
+          }
+
+          edCardsContainer.appendChild(box);
+        });
+      }
+
+      editToggle.addEventListener("click", () => {
+        editorOverlay.classList.add("open");
+        editorOverlay.setAttribute("aria-hidden", "false");
+        renderEditor();
+      });
+
+      closeEditorBtn.addEventListener("click", () => {
+        editorOverlay.classList.remove("open");
+        editorOverlay.setAttribute("aria-hidden", "true");
+        renderWidget();
+      });
+
+      [edBadge, edTitle, edIntro, edFooter].forEach(el => {
+        el.addEventListener("input", () => {
+          tosData.badge = edBadge.value;
+          tosData.title = edTitle.value;
+          tosData.intro = edIntro.value;
+          tosData.footer = edFooter.value;
+          saveLocal();
+          renderWidget();
+        });
+      });
+
+      edChapterSelect.addEventListener("change", () => {
+        activeChapterIdx = Number(edChapterSelect.value);
+        renderEditor();
+        renderWidget();
+      });
+
+      edChapterLabel.addEventListener("input", () => {
+        tosData.chapters[activeChapterIdx].label = edChapterLabel.value;
+        edChapterSelect.options[activeChapterIdx].textContent = edChapterLabel.value;
+        saveLocal();
+        renderWidget();
+      });
+
+      addChapterBtn.addEventListener("click", () => {
+        tosData.chapters.push({
+          id: "chap-" + Date.now().toString(36),
+          label: "📌 New Policy Tab",
+          cards: [
+            {
+              type: "standard",
+              highlight: false,
+              heading: "New Policy Section",
+              body: "Describe your policy clearly here.",
+              note: "",
+              bullets: []
+            }
+          ]
+        });
+        activeChapterIdx = tosData.chapters.length - 1;
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("New chapter added!");
+      });
+
+      delChapterBtn.addEventListener("click", () => {
+        if (tosData.chapters.length <= 1) return;
+        tosData.chapters.splice(activeChapterIdx, 1);
+        activeChapterIdx = Math.max(0, activeChapterIdx - 1);
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("Chapter deleted");
+      });
+
+      addCardBtn.addEventListener("click", () => {
+        tosData.chapters[activeChapterIdx].cards.push({
+          type: "standard",
+          highlight: false,
+          heading: "New Policy Clause",
+          body: "Write your clause details here.",
+          note: "",
+          bullets: []
+        });
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("Policy card added!");
+      });
+
+      downloadHtmlBtn.addEventListener("click", () => {
+        const docClone = document.documentElement.cloneNode(true);
+        const overlayClone = docClone.querySelector("#editorOverlay");
+        if (overlayClone) {
+          overlayClone.classList.remove("open");
+          overlayClone.setAttribute("aria-hidden", "true");
+        }
+        const configNode = docClone.querySelector("#ldpTosConfig");
+        if (configNode) {
+          configNode.textContent = "\n    " + JSON.stringify(tosData, null, 2).replace(/\n/g, "\n    ") + "\n  ";
+        }
+        const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "terms.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        flashStatus("✅ Downloaded updated terms.html!");
+      });
+
+      copyLockUrlBtn.addEventListener("click", async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareParams = new URLSearchParams();
+        shareParams.set("lock", "1");
+        if (rawBg) shareParams.set("bg", rawBg);
+        if (rawTheme) shareParams.set("theme", rawTheme);
+        const finalUrl = baseUrl + "?" + shareParams.toString();
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          flashStatus("✅ Locked Notion URL copied!");
+        } catch (e) {
+          prompt("Copy your locked Notion embed URL:", finalUrl);
         }
       });
 
-      if (["licenses", "shop", "commissions", "general"].includes(rawChapter)) {
-        activateChapter(rawChapter);
-      }
+      resetBtn.addEventListener("click", () => {
+        tosData = clone(defaultData);
+        activeChapterIdx = 0;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderEditor();
+        renderWidget();
+        flashStatus("↺ Reset to original base");
+      });
+
+      renderWidget();
     })();
   </script>
 </body>
