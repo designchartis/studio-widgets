@@ -34,11 +34,18 @@
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Top Theme Toggle */
-    .ldp-theme-btn {
+    /* Top Action Buttons */
+    .ldp-top-actions {
       position: absolute;
       top: 14px;
       right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .ldp-icon-btn {
       appearance: none;
       background: #fffaf4;
       border: 1.5px solid #622822;
@@ -56,7 +63,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ldp-theme-btn:hover {
+    .ldp-icon-btn:hover {
       transform: scale(1.08);
       border-color: #f77551;
     }
@@ -342,6 +349,170 @@
       border: 1.5px solid #eadbc8;
     }
 
+    /* ================= VISUAL EDITOR MODAL ================= */
+    .ldp-editor-overlay {
+      position: fixed;
+      inset: 10px;
+      z-index: 999;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(45, 23, 20, 0.35);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ldp-editor-overlay.open {
+      display: flex;
+    }
+
+    .ldp-ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background-color: #622822;
+      color: #fff8f0;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-header h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .ldp-ed-close {
+      appearance: none;
+      background: #f77551;
+      color: #ffffff;
+      border: 1.5px solid #fff8f0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ldp-ed-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ldp-ed-section {
+      background: #ffffff;
+      border: 1.5px solid #e2d1c1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ldp-ed-item-box {
+      border: 1.5px dashed #d9c4b1;
+      background-color: #fffcf8;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ldp-ed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ldp-ed-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ldp-ed-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #622822;
+      margin-bottom: 3px;
+    }
+
+    .ldp-ed-input,
+    .ldp-ed-select,
+    .ldp-ed-textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c4b1;
+      background-color: #fffaf4;
+      color: #2d1714;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .ldp-ed-input:focus,
+    .ldp-ed-select:focus,
+    .ldp-ed-textarea:focus {
+      outline: none;
+      border-color: #f77551;
+      background-color: #ffffff;
+    }
+
+    .ldp-ed-textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .ldp-mini-btn {
+      appearance: none;
+      border: 1.5px solid #622822;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #622822;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ldp-mini-btn.sage { background-color: #bad37e; color: #622822; }
+    .ldp-mini-btn.coral { background-color: #f77551; color: #ffffff; }
+    .ldp-mini-btn.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+    .ldp-ed-footer {
+      padding: 10px 14px;
+      background-color: #fff3eb;
+      border-top: 1.5px solid #e2d1c1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ldp-ed-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #3d5214;
+    }
+
     @media (max-width: 640px) {
       .ldp-hd-toolbar {
         flex-direction: column;
@@ -355,9 +526,13 @@
       .ldp-hd-expand-btn {
         align-self: center;
       }
+
+      .ldp-ed-grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    /* Dark Mode Overrides */
     html.dark-mode,
     body.dark-mode {
       background-color: #191919;
@@ -375,7 +550,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    body.dark-mode .ldp-theme-btn {
+    body.dark-mode .ldp-icon-btn {
       background-color: #2f2421;
       border-color: #9e584f;
     }
@@ -461,17 +636,48 @@
       border-color: #4d3934;
       color: #eadbd2;
     }
+
+    body.dark-mode .ldp-editor-overlay {
+      background-color: #231b19;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-ed-section,
+    body.dark-mode .ldp-ed-item-box {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-ed-label {
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-ed-input,
+    body.dark-mode .ldp-ed-select,
+    body.dark-mode .ldp-ed-textarea {
+      background-color: #231b19;
+      border-color: #5c433d;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-ed-footer {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
   </style>
 </head>
 <body>
   <div class="ldp-hd-wrapper" ontouchstart="">
-    <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    <div class="ldp-top-actions">
+      <button type="button" class="ldp-icon-btn" id="editToggle" title="Edit Questions & Content" aria-label="Edit FAQ">⚙️</button>
+      <button type="button" class="ldp-icon-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+    </div>
 
     <!-- Header -->
     <div class="ldp-hd-header">
-      <span class="ldp-hd-badge">Studio Help Desk</span>
-      <h2>Frequently Asked Questions</h2>
-      <p class="ldp-hd-sub">
+      <span class="ldp-hd-badge" id="hdBadge">Studio Help Desk</span>
+      <h2 id="hdTitle">Frequently Asked Questions</h2>
+      <p class="ldp-hd-sub" id="hdSub">
         Filter by topic, type a keyword to search, or tap any question below for the full scoop!
       </p>
     </div>
@@ -491,135 +697,12 @@
 
     <!-- Category Filter Pills + Expand All Toggle -->
     <div class="ldp-hd-toolbar">
-      <div class="ldp-hd-filters" role="tablist">
-        <button type="button" class="ldp-hd-pill active" data-filter="all">✨ All (7)</button>
-        <button type="button" class="ldp-hd-pill" data-filter="commissions">🎨 Commissions &amp; Custom (3)</button>
-        <button type="button" class="ldp-hd-pill" data-filter="shop">🛍️ POD &amp; Downloads (4)</button>
-      </div>
+      <div class="ldp-hd-filters" id="ldpHdFilters" role="tablist"></div>
       <button type="button" id="ldpHdToggleAll" class="ldp-hd-expand-btn">Expand All</button>
     </div>
 
-    <!-- FAQ Cards List -->
-    <div class="ldp-hd-list" id="ldpHdList">
-      <!-- COMMISSIONS 1 -->
-      <details class="ldp-hd-item" data-cat="commissions" open>
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-comm">Commissions</span>
-            <span class="ldp-hd-q-text">Can I use your custom designs for my business and merchandise?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">✅ <strong>Quick Answer:</strong> Yes — a Commercial Merchandise License is included!</div>
-          <p>
-            All custom commissions (like packaging design and custom brand assets) come with a <strong>Commercial Merchandise License</strong> once your final payment clears. This means you can use the art on your business packaging, marketing materials, and products you intend to sell. However, Crista Hartis (LaDeParDee) retains the original copyright, meaning you cannot resell the raw digital files or register the artwork as your own trademark.
-          </p>
-        </div>
-      </details>
-
-      <!-- COMMISSIONS 2 -->
-      <details class="ldp-hd-item" data-cat="commissions">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-comm">Commissions</span>
-            <span class="ldp-hd-q-text">How many changes can I make to my commission?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">✏️ <strong>Quick Answer:</strong> Up to 3 rounds of revisions are included.</div>
-          <p>
-            Every custom project includes up to <strong>three (3) rounds of revisions</strong> during the rough draft and proofing stages. It is highly recommended to bundle your feedback together so we can make the most of each round! Any edits requested after the third round or after final approval will require an additional design fee.
-          </p>
-        </div>
-      </details>
-
-      <!-- COMMISSIONS 3 -->
-      <details class="ldp-hd-item" data-cat="commissions">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-comm">Commissions</span>
-            <span class="ldp-hd-q-text">What happens if I need to cancel my commission?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">📌 <strong>Quick Answer:</strong> Initial deposits cover early sketching &amp; admin time.</div>
-          <p>
-            To start a project, a <strong>50% non-refundable deposit</strong> is required to secure your spot in my schedule (or <strong>100% upfront for projects under $50</strong>). If you choose to cancel the project before it is finished, the initial deposit is retained to cover the design time already spent on brainstorming and rough sketches.
-          </p>
-        </div>
-      </details>
-
-      <!-- SHOP / POD 1 -->
-      <details class="ldp-hd-item" data-cat="shop">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-shop">Digital Downloads</span>
-            <span class="ldp-hd-q-text">Can I buy a digital download and print it myself?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">🖨️ <strong>Quick Answer:</strong> Yes, for your own personal space &amp; gifting!</div>
-          <p>
-            Absolutely! If you purchase a standard digital download, you are welcome to print it out at home or take it to a local print shop to make a physical poster for your room, office, or personal space—or if you purchase a card, print enough for your own personal use, etc.
-          </p>
-        </div>
-      </details>
-
-      <!-- SHOP / POD 2 -->
-      <details class="ldp-hd-item" data-cat="shop">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-shop">Shop &amp; POD</span>
-            <span class="ldp-hd-q-text">Can I use your digital downloads or merch designs for my own business?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">🚫 <strong>Quick Answer:</strong> No — shop items are strictly Personal Use only.</div>
-          <p>
-            No. All standard digital downloads and physical merch bought directly from the shop are strictly for <strong>Personal Use</strong>. You cannot use them to promote a business, resell them, or use them on products you plan to sell. If you want something for commercial use, please fill out my <a href="https://ladepardee.studio/pages/commissions_work#intake-form" target="_blank" rel="noopener noreferrer">custom commission intake form</a>!
-          </p>
-        </div>
-      </details>
-
-      <!-- SHOP / POD 3 -->
-      <details class="ldp-hd-item" data-cat="shop">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-shop">Physical Merch</span>
-            <span class="ldp-hd-q-text">What is your return policy for physical merch (shirts, mugs, prints)?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">📦 <strong>Quick Answer:</strong> Fulfilled via Fourthwall — damaged items get replaced!</div>
-          <p>
-            All physical products are printed and shipped by third-party providers integrated directly through Fourthwall (their full Terms &amp; FAQ are linked in the footer). Because of this, shipping and returns are handled according to Fourthwall’s official merchant terms. If your item arrives damaged, defective, or misprinted, please reach out to customer support via your order confirmation email so they can get a replacement sorted out for you!
-          </p>
-        </div>
-      </details>
-
-      <!-- SHOP / POD 4 -->
-      <details class="ldp-hd-item" data-cat="shop">
-        <summary class="ldp-hd-q">
-          <div class="ldp-hd-q-left">
-            <span class="ldp-hd-tag tag-shop">Digital Downloads</span>
-            <span class="ldp-hd-q-text">Can I return a digital download?</span>
-          </div>
-          <span class="ldp-hd-plus">+</span>
-        </summary>
-        <div class="ldp-hd-a">
-          <div class="ldp-hd-tldr">⚡ <strong>Quick Answer:</strong> Digital files are final sale, but I’ll always fix file errors!</div>
-          <p>
-            Due to the instant nature of digital files, all sales for digital downloads are <strong>final and cannot be refunded</strong>. Please read the product description carefully before purchasing. If you ever experience or notice an error within the files themselves, feel free to reach out for assistance or to report it!
-          </p>
-        </div>
-      </details>
-    </div>
+    <!-- Dynamic FAQ Cards List -->
+    <div class="ldp-hd-list" id="ldpHdList"></div>
 
     <!-- Empty Search State -->
     <div class="ldp-hd-empty" id="ldpHdEmpty" style="display: none;">
@@ -627,16 +710,150 @@
     </div>
   </div>
 
+  <!-- ================= VISUAL EDITOR MODAL ================= -->
+  <div class="ldp-editor-overlay" id="editorOverlay" aria-hidden="true">
+    <div class="ldp-ed-header">
+      <h3>⚙️ Edit Studio Help Desk (FAQ)</h3>
+      <button type="button" class="ldp-ed-close" id="closeEditorBtn">Done ✓</button>
+    </div>
+
+    <div class="ldp-ed-body">
+      <div class="ldp-ed-section">
+        <span class="ldp-ed-label">Header Text</span>
+        <div class="ldp-ed-grid-2">
+          <div>
+            <label class="ldp-ed-label" for="edBadge">Badge:</label>
+            <input type="text" id="edBadge" class="ldp-ed-input" />
+          </div>
+          <div>
+            <label class="ldp-ed-label" for="edTitle">Heading:</label>
+            <input type="text" id="edTitle" class="ldp-ed-input" />
+          </div>
+        </div>
+        <div>
+          <label class="ldp-ed-label" for="edSub">Subtitle:</label>
+          <input type="text" id="edSub" class="ldp-ed-input" />
+        </div>
+      </div>
+
+      <div class="ldp-ed-section">
+        <div class="ldp-ed-row">
+          <span class="ldp-ed-label">FAQ Questions &amp; Answers</span>
+          <button type="button" class="ldp-mini-btn sage" id="addFaqBtn">+ Add Question</button>
+        </div>
+        <div id="edItemsContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </div>
+
+    <div class="ldp-ed-footer">
+      <div class="ldp-ed-row">
+        <button type="button" class="ldp-mini-btn coral" id="downloadHtmlBtn">💾 Download Updated HTML</button>
+        <button type="button" class="ldp-mini-btn sage" id="copyLockUrlBtn">🔗 Copy Locked Embed URL (?lock=1)</button>
+        <button type="button" class="ldp-mini-btn" id="resetBtn">↺ Reset Default</button>
+      </div>
+      <span class="ldp-ed-status" id="edStatus">Auto-saved locally</span>
+    </div>
+  </div>
+
+  <script id="ldpFaqConfig" type="application/json">
+    {
+      "badge": "Studio Help Desk",
+      "title": "Frequently Asked Questions",
+      "sub": "Filter by topic, type a keyword to search, or tap any question below for the full scoop!",
+      "items": [
+        {
+          "cat": "commissions",
+          "tag": "Commissions",
+          "open": true,
+          "q": "Can I use your custom designs for my business and merchandise?",
+          "tldr": "✅ <strong>Quick Answer:</strong> Yes — a Commercial Merchandise License is included!",
+          "a": "All custom commissions (like packaging design and custom brand assets) come with a <strong>Commercial Merchandise License</strong> once your final payment clears. This means you can use the art on your business packaging, marketing materials, and products you intend to sell. However, Crista Hartis (LaDeParDee) retains the original copyright, meaning you cannot resell the raw digital files or register the artwork as your own trademark."
+        },
+        {
+          "cat": "commissions",
+          "tag": "Commissions",
+          "open": false,
+          "q": "How many changes can I make to my commission?",
+          "tldr": "✏️ <strong>Quick Answer:</strong> Up to 3 rounds of revisions are included.",
+          "a": "Every custom project includes up to <strong>three (3) rounds of revisions</strong> during the rough draft and proofing stages. It is highly recommended to bundle your feedback together so we can make the most of each round! Any edits requested after the third round or after final approval will require an additional design fee."
+        },
+        {
+          "cat": "commissions",
+          "tag": "Commissions",
+          "open": false,
+          "q": "What happens if I need to cancel my commission?",
+          "tldr": "📌 <strong>Quick Answer:</strong> Initial deposits cover early sketching &amp; admin time.",
+          "a": "To start a project, a <strong>50% non-refundable deposit</strong> is required to secure your spot in my schedule (or <strong>100% upfront for projects under $50</strong>). If you choose to cancel the project before it is finished, the initial deposit is retained to cover the design time already spent on brainstorming and rough sketches."
+        },
+        {
+          "cat": "shop",
+          "tag": "Digital Downloads",
+          "open": false,
+          "q": "Can I buy a digital download and print it myself?",
+          "tldr": "🖨️ <strong>Quick Answer:</strong> Yes, for your own personal space &amp; gifting!",
+          "a": "Absolutely! If you purchase a standard digital download, you are welcome to print it out at home or take it to a local print shop to make a physical poster for your room, office, or personal space—or if you purchase a card, print enough for your own personal use, etc."
+        },
+        {
+          "cat": "shop",
+          "tag": "Shop & POD",
+          "open": false,
+          "q": "Can I use your digital downloads or merch designs for my own business?",
+          "tldr": "🚫 <strong>Quick Answer:</strong> No — shop items are strictly Personal Use only.",
+          "a": "No. All standard digital downloads and physical merch bought directly from the shop are strictly for <strong>Personal Use</strong>. You cannot use them to promote a business, resell them, or use them on products you plan to sell. If you want something for commercial use, please fill out my <a href=\"https://ladepardee.studio/pages/commissions_work#intake-form\" target=\"_blank\" rel=\"noopener noreferrer\">custom commission intake form</a>!"
+        },
+        {
+          "cat": "shop",
+          "tag": "Physical Merch",
+          "open": false,
+          "q": "What is your return policy for physical merch (shirts, mugs, prints)?",
+          "tldr": "📦 <strong>Quick Answer:</strong> Fulfilled via Fourthwall — damaged items get replaced!",
+          "a": "All physical products are printed and shipped by third-party providers integrated directly through Fourthwall (their full Terms &amp; FAQ are linked in the footer). Because of this, shipping and returns are handled according to Fourthwall’s official merchant terms. If your item arrives damaged, defective, or misprinted, please reach out to customer support via your order confirmation email so they can get a replacement sorted out for you!"
+        },
+        {
+          "cat": "shop",
+          "tag": "Digital Downloads",
+          "open": false,
+          "q": "Can I return a digital download?",
+          "tldr": "⚡ <strong>Quick Answer:</strong> Digital files are final sale, but I’ll always fix file errors!",
+          "a": "Due to the instant nature of digital files, all sales for digital downloads are <strong>final and cannot be refunded</strong>. Please read the product description carefully before purchasing. If you ever experience or notice an error within the files themselves, feel free to reach out for assistance or to report it!"
+        }
+      ]
+    }
+  </script>
+
   <script>
     (function () {
+      const STORAGE_KEY = "ldp_faq_widget_v1";
+      const defaultData = JSON.parse(document.getElementById("ldpFaqConfig").textContent);
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
       const params = new URLSearchParams(window.location.search);
       const rawTheme = params.get("theme");
       const rawBg = params.get("bg");
       const rawCat = (params.get("cat") || "").toLowerCase();
+      const rawLock = params.get("lock") === "1";
 
       if (rawBg === "transparent") {
         document.documentElement.classList.add("bg-transparent");
         document.body.classList.add("bg-transparent");
+      }
+
+      let faqData = clone(defaultData);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.items)) faqData = parsed;
+        }
+      } catch (e) {}
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(faqData));
+        } catch (e) {}
       }
 
       // Theme Setup
@@ -655,14 +872,21 @@
         applyTheme(!document.body.classList.contains("dark-mode"));
       });
 
-      // FAQ Filter & Search Logic
-      const wrapper = document.querySelector(".ldp-hd-wrapper");
-      const searchInput = wrapper.querySelector("#ldpHdSearch");
-      const clearBtn = wrapper.querySelector("#ldpHdClearSearch");
-      const pills = wrapper.querySelectorAll(".ldp-hd-pill");
-      const items = wrapper.querySelectorAll(".ldp-hd-item");
-      const emptyState = wrapper.querySelector("#ldpHdEmpty");
-      const toggleAllBtn = wrapper.querySelector("#ldpHdToggleAll");
+      const editToggle = document.getElementById("editToggle");
+      if (rawLock) {
+        editToggle.style.display = "none";
+      }
+
+      // DOM Refs
+      const hdBadge = document.getElementById("hdBadge");
+      const hdTitle = document.getElementById("hdTitle");
+      const hdSub = document.getElementById("hdSub");
+      const filtersWrap = document.getElementById("ldpHdFilters");
+      const listWrap = document.getElementById("ldpHdList");
+      const searchInput = document.getElementById("ldpHdSearch");
+      const clearBtn = document.getElementById("ldpHdClearSearch");
+      const emptyState = document.getElementById("ldpHdEmpty");
+      const toggleAllBtn = document.getElementById("ldpHdToggleAll");
 
       let currentFilter = ["all", "commissions", "shop"].includes(rawCat) ? rawCat : "all";
       let allExpanded = false;
@@ -672,7 +896,7 @@
         clearBtn.style.display = q.length > 0 ? "inline-flex" : "none";
         let visibleCount = 0;
 
-        items.forEach(item => {
+        listWrap.querySelectorAll(".ldp-hd-item").forEach(item => {
           const matchesCat = currentFilter === "all" || item.dataset.cat === currentFilter;
           const matchesText = q === "" || item.textContent.toLowerCase().includes(q);
           const show = matchesCat && matchesText;
@@ -686,18 +910,64 @@
         emptyState.style.display = visibleCount === 0 ? "block" : "none";
       }
 
-      pills.forEach(pill => {
-        pill.classList.toggle("active", pill.dataset.filter === currentFilter);
-        pill.addEventListener("click", () => {
-          pills.forEach(p => p.classList.remove("active"));
-          pill.classList.add("active");
-          currentFilter = pill.dataset.filter;
-          applyFilters();
+      function renderWidget() {
+        hdBadge.textContent = faqData.badge;
+        hdTitle.textContent = faqData.title;
+        hdSub.textContent = faqData.sub;
+
+        const commCount = faqData.items.filter(i => i.cat === "commissions").length;
+        const shopCount = faqData.items.filter(i => i.cat === "shop").length;
+
+        const filterDefs = [
+          { key: "all", label: `✨ All (${faqData.items.length})` },
+          { key: "commissions", label: `🎨 Commissions & Custom (${commCount})` },
+          { key: "shop", label: `🛍️ POD & Downloads (${shopCount})` }
+        ];
+
+        filtersWrap.innerHTML = "";
+        filterDefs.forEach(f => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ldp-hd-pill" + (currentFilter === f.key ? " active" : "");
+          btn.dataset.filter = f.key;
+          btn.textContent = f.label;
+          btn.addEventListener("click", () => {
+            currentFilter = f.key;
+            filtersWrap.querySelectorAll(".ldp-hd-pill").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            applyFilters();
+          });
+          filtersWrap.appendChild(btn);
         });
-      });
+
+        listWrap.innerHTML = "";
+        faqData.items.forEach(item => {
+          const details = document.createElement("details");
+          details.className = "ldp-hd-item";
+          details.dataset.cat = item.cat;
+          if (item.open) details.open = true;
+
+          const tagClass = item.cat === "commissions" ? "tag-comm" : "tag-shop";
+          details.innerHTML = `
+            <summary class="ldp-hd-q">
+              <div class="ldp-hd-q-left">
+                <span class="ldp-hd-tag ${tagClass}">${item.tag}</span>
+                <span class="ldp-hd-q-text">${item.q}</span>
+              </div>
+              <span class="ldp-hd-plus">+</span>
+            </summary>
+            <div class="ldp-hd-a">
+              ${item.tldr ? `<div class="ldp-hd-tldr">${item.tldr}</div>` : ""}
+              <p>${item.a}</p>
+            </div>
+          `;
+          listWrap.appendChild(details);
+        });
+
+        applyFilters();
+      }
 
       searchInput.addEventListener("input", applyFilters);
-
       clearBtn.addEventListener("click", () => {
         searchInput.value = "";
         applyFilters();
@@ -706,13 +976,213 @@
 
       toggleAllBtn.addEventListener("click", () => {
         allExpanded = !allExpanded;
-        items.forEach(item => {
+        listWrap.querySelectorAll(".ldp-hd-item").forEach(item => {
           if (item.style.display !== "none") item.open = allExpanded;
         });
         toggleAllBtn.textContent = allExpanded ? "Collapse All" : "Expand All";
       });
 
-      applyFilters();
+      /* ================= EDITOR LOGIC ================= */
+      const editorOverlay = document.getElementById("editorOverlay");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+      const edBadge = document.getElementById("edBadge");
+      const edTitle = document.getElementById("edTitle");
+      const edSub = document.getElementById("edSub");
+      const edItemsContainer = document.getElementById("edItemsContainer");
+      const addFaqBtn = document.getElementById("addFaqBtn");
+      const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+      const copyLockUrlBtn = document.getElementById("copyLockUrlBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const edStatus = document.getElementById("edStatus");
+
+      function flashStatus(msg) {
+        edStatus.textContent = msg;
+        setTimeout(() => { edStatus.textContent = "Auto-saved locally"; }, 2500);
+      }
+
+      function renderEditor() {
+        edBadge.value = faqData.badge;
+        edTitle.value = faqData.title;
+        edSub.value = faqData.sub;
+
+        edItemsContainer.innerHTML = "";
+        faqData.items.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "ldp-ed-item-box";
+
+          const top = document.createElement("div");
+          top.className = "ldp-ed-row";
+          top.innerHTML = `<span class="ldp-ed-label">Question #${idx + 1}</span>`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "ldp-mini-btn danger";
+          delBtn.textContent = "✕ Delete";
+          delBtn.addEventListener("click", () => {
+            faqData.items.splice(idx, 1);
+            saveLocal();
+            renderEditor();
+            renderWidget();
+            flashStatus("Question deleted");
+          });
+          top.appendChild(delBtn);
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "ldp-ed-grid-2";
+
+          const catSelect = document.createElement("select");
+          catSelect.className = "ldp-ed-select";
+          [
+            { val: "commissions", label: "Category: Commissions & Custom" },
+            { val: "shop", label: "Category: POD & Downloads" }
+          ].forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt.val;
+            o.textContent = opt.label;
+            if (item.cat === opt.val) o.selected = true;
+            catSelect.appendChild(o);
+          });
+          catSelect.addEventListener("change", () => {
+            item.cat = catSelect.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          const tagInput = document.createElement("input");
+          tagInput.type = "text";
+          tagInput.className = "ldp-ed-input";
+          tagInput.value = item.tag;
+          tagInput.placeholder = "Pill Tag (e.g. Commissions)";
+          tagInput.addEventListener("input", () => {
+            item.tag = tagInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          metaRow.append(catSelect, tagInput);
+
+          const qInput = document.createElement("input");
+          qInput.type = "text";
+          qInput.className = "ldp-ed-input";
+          qInput.value = item.q;
+          qInput.placeholder = "Question text...";
+          qInput.addEventListener("input", () => {
+            item.q = qInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          const tldrInput = document.createElement("input");
+          tldrInput.type = "text";
+          tldrInput.className = "ldp-ed-input";
+          tldrInput.value = item.tldr;
+          tldrInput.placeholder = "Quick Answer TL;DR (supports <strong>)...";
+          tldrInput.addEventListener("input", () => {
+            item.tldr = tldrInput.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          const aArea = document.createElement("textarea");
+          aArea.className = "ldp-ed-textarea";
+          aArea.value = item.a;
+          aArea.placeholder = "Full answer (supports <strong> and <a href=...>)...";
+          aArea.addEventListener("input", () => {
+            item.a = aArea.value;
+            saveLocal();
+            renderWidget();
+          });
+
+          box.append(top, metaRow, qInput, tldrInput, aArea);
+          edItemsContainer.appendChild(box);
+        });
+      }
+
+      editToggle.addEventListener("click", () => {
+        editorOverlay.classList.add("open");
+        editorOverlay.setAttribute("aria-hidden", "false");
+        renderEditor();
+      });
+
+      closeEditorBtn.addEventListener("click", () => {
+        editorOverlay.classList.remove("open");
+        editorOverlay.setAttribute("aria-hidden", "true");
+        renderWidget();
+      });
+
+      [edBadge, edTitle, edSub].forEach(el => {
+        el.addEventListener("input", () => {
+          faqData.badge = edBadge.value;
+          faqData.title = edTitle.value;
+          faqData.sub = edSub.value;
+          saveLocal();
+          renderWidget();
+        });
+      });
+
+      addFaqBtn.addEventListener("click", () => {
+        faqData.items.push({
+          cat: "commissions",
+          tag: "Commissions",
+          open: true,
+          q: "New Question?",
+          tldr: "✨ <strong>Quick Answer:</strong> Short summary goes here!",
+          a: "Write your detailed, friendly studio answer here."
+        });
+        saveLocal();
+        renderEditor();
+        renderWidget();
+        flashStatus("New question added!");
+      });
+
+      downloadHtmlBtn.addEventListener("click", () => {
+        const docClone = document.documentElement.cloneNode(true);
+        const overlayClone = docClone.querySelector("#editorOverlay");
+        if (overlayClone) {
+          overlayClone.classList.remove("open");
+          overlayClone.setAttribute("aria-hidden", "true");
+        }
+        const configNode = docClone.querySelector("#ldpFaqConfig");
+        if (configNode) {
+          configNode.textContent = "\n    " + JSON.stringify(faqData, null, 2).replace(/\n/g, "\n    ") + "\n  ";
+        }
+        const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "faq.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        flashStatus("✅ Downloaded updated faq.html!");
+      });
+
+      copyLockUrlBtn.addEventListener("click", async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareParams = new URLSearchParams();
+        shareParams.set("lock", "1");
+        if (rawBg) shareParams.set("bg", rawBg);
+        if (rawTheme) shareParams.set("theme", rawTheme);
+        const finalUrl = baseUrl + "?" + shareParams.toString();
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          flashStatus("✅ Locked Notion URL copied!");
+        } catch (e) {
+          prompt("Copy your locked Notion embed URL:", finalUrl);
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        faqData = clone(defaultData);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderEditor();
+        renderWidget();
+        flashStatus("↺ Reset to original base");
+      });
+
+      renderWidget();
     })();
   </script>
 </body>
