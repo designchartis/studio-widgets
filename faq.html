@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Frequently Asked Questions</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding: 6px;
+    }
+
+    .ldp-hd-wrapper {
+      position: relative;
+      max-width: 950px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 26px) clamp(14px, 3vw, 22px);
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(98, 40, 34, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Top Theme Toggle */
+    .ldp-theme-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      appearance: none;
+      background: #fffaf4;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #f77551;
+    }
+
+    .ldp-hd-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-top: 4px;
+    }
+
+    .ldp-hd-badge {
+      display: inline-block;
+      background-color: #bad37e;
+      color: #622822;
+      border: 1.5px solid #622822;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .ldp-hd-header h2 {
+      margin: 0 0 6px 0;
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      font-weight: 800;
+      color: #622822;
+    }
+
+    .ldp-hd-sub {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 0.86rem;
+      color: #523531;
+      line-height: 1.45;
+    }
+
+    /* Search Input */
+    .ldp-hd-search-wrap {
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto 16px auto;
+    }
+
+    .ldp-hd-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .ldp-hd-search {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: 12px;
+      border: 1.5px solid #e6d5c3;
+      background-color: #ffffff;
+      color: #2d1714;
+      font-size: 0.86rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ldp-hd-search:focus {
+      outline: none;
+      border-color: #f77551;
+      box-shadow: 0 0 0 3px rgba(247, 117, 81, 0.15);
+    }
+
+    .ldp-hd-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #f3e6d8;
+      border: none;
+      color: #622822;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Filter Toolbar */
+    .ldp-hd-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ldp-hd-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ldp-hd-pill {
+      background-color: #ffffff;
+      color: #622822;
+      border: 1.5px solid #622822;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #622822;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ldp-hd-pill:hover {
+      background-color: #fff3eb;
+    }
+
+    .ldp-hd-pill.active {
+      background-color: #f77551;
+      border-color: #622822;
+      color: #ffffff;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #622822;
+    }
+
+    .ldp-hd-expand-btn {
+      background: transparent;
+      border: 1.5px dashed #cbb5a2;
+      color: #622822;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .ldp-hd-expand-btn:hover {
+      background-color: #f6ebde;
+    }
+
+    /* FAQ Cards */
+    .ldp-hd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ldp-hd-item {
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(98, 40, 34, 0.05);
+      border: 1.5px solid #eadbc8;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+
+    .ldp-hd-item:hover,
+    .ldp-hd-item[open] {
+      border-color: #d6b69c;
+      box-shadow: 0 6px 16px rgba(98, 40, 34, 0.08);
+    }
+
+    .ldp-hd-q {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .ldp-hd-q::-webkit-details-marker {
+      display: none;
+    }
+
+    .ldp-hd-q-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .ldp-hd-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .tag-comm {
+      background-color: #ebe9fe;
+      color: #4e58af;
+    }
+
+    .tag-shop {
+      background-color: #e6f2cc;
+      color: #355414;
+    }
+
+    .ldp-hd-q-text {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #622822;
+      line-height: 1.35;
+    }
+
+    .ldp-hd-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #fff3eb;
+      color: #f77551;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ldp-hd-item[open] .ldp-hd-plus {
+      transform: rotate(45deg);
+      background-color: #f77551;
+      color: #ffffff;
+    }
+
+    .ldp-hd-a {
+      padding: 12px 16px 16px 16px;
+      border-top: 1px dashed #efe2d5;
+    }
+
+    .ldp-hd-tldr {
+      display: inline-block;
+      background-color: #fff8f0;
+      border-left: 3px solid #bad37e;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.79rem;
+      color: #422926;
+      margin-bottom: 10px;
+    }
+
+    .ldp-hd-a p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: #422926;
+    }
+
+    .ldp-hd-a strong {
+      color: #622822;
+    }
+
+    .ldp-hd-a a {
+      color: #f77551;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .ldp-hd-empty {
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.86rem;
+      color: #523531;
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #eadbc8;
+    }
+
+    @media (max-width: 640px) {
+      .ldp-hd-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ldp-hd-filters {
+        justify-content: center;
+      }
+
+      .ldp-hd-expand-btn {
+        align-self: center;
+      }
+    }
+
+    /* Dark Mode Overrides (Matches Notion #191919 Dark Page Canvas) */
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191919;
+      color: #fff8f0;
+    }
+
+    html.bg-transparent,
+    body.bg-transparent {
+      background-color: transparent !important;
+    }
+
+    body.dark-mode .ldp-hd-wrapper {
+      background-color: #231b19;
+      border-color: #9e584f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark-mode .ldp-theme-btn {
+      background-color: #2f2421;
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-hd-header h2 {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-hd-sub {
+      color: #cbb6aa;
+    }
+
+    body.dark-mode .ldp-hd-search {
+      background-color: #2f2421;
+      border-color: #5c433d;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-hd-clear-btn {
+      background-color: #3d2e2a;
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-hd-pill {
+      background-color: #2f2421;
+      border-color: #9e584f;
+      color: #fff8f0;
+      box-shadow: 0 3px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-hd-pill.active {
+      background-color: #f77551;
+      color: #ffffff;
+      box-shadow: 0 1px 0 #120c0b;
+    }
+
+    body.dark-mode .ldp-hd-expand-btn {
+      border-color: #6e5049;
+      color: #eadbd2;
+    }
+
+    body.dark-mode .ldp-hd-expand-btn:hover {
+      background-color: #2f2421;
+    }
+
+    body.dark-mode .ldp-hd-item {
+      background-color: #2f2421;
+      border-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-hd-item:hover,
+    body.dark-mode .ldp-hd-item[open] {
+      border-color: #9e584f;
+    }
+
+    body.dark-mode .ldp-hd-q-text {
+      color: #fff8f0;
+    }
+
+    body.dark-mode .ldp-hd-plus {
+      background-color: #3d2e2a;
+    }
+
+    body.dark-mode .ldp-hd-a {
+      border-top-color: #4d3934;
+    }
+
+    body.dark-mode .ldp-hd-tldr {
+      background-color: #261d1b;
+      color: #f4eae4;
+    }
+
+    body.dark-mode .ldp-hd-a p {
+      color: #eadbd2;
+    }
+
+    body.dark-mode .ldp-hd-a strong {
+      color: #ffab94;
+    }
+
+    body.dark-mode .ldp-hd-empty {
+      background-color: #2f2421;
+      border-color: #4d3934;
+      color: #eadbd2;
+    }
+  </style>
+</head>
+<body>
+  <div class="ldp-hd-wrapper" ontouchstart="">
+    <button type="button" class="ldp-theme-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">🌙</button>
+
+    <!-- Header -->
+    <div class="ldp-hd-header">
+      <span class="ldp-hd-badge">Studio Help Desk</span>
+      <h2>Frequently Asked Questions</h2>
+      <p class="ldp-hd-sub">
+        Filter by topic, type a keyword to search, or tap any question below for the full scoop!
+      </p>
+    </div>
+
+    <!-- Live Search Bar -->
+    <div class="ldp-hd-search-wrap">
+      <span class="ldp-hd-search-icon">🔍</span>
+      <input
+        type="text"
+        id="ldpHdSearch"
+        class="ldp-hd-search"
+        placeholder="Search policies (e.g., commercial, revisions, refund, print)..."
+        aria-label="Search frequently asked questions"
+      />
+      <button type="button" id="ldpHdClearSearch" class="ldp-hd-clear-btn" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Category Filter Pills + Expand All Toggle -->
+    <div class="ldp-hd-toolbar">
+      <div class="ldp-hd-filters" role="tablist">
+        <button type="button" class="ldp-hd-pill active" data-filter="all">✨ All (7)</button>
+        <button type="button" class="ldp-hd-pill" data-filter="commissions">🎨 Commissions &amp; Custom (3)</button>
+        <button type="button" class="ldp-hd-pill" data-filter="shop">🛍️ POD &amp; Downloads (4)</button>
+      </div>
+      <button type="button" id="ldpHdToggleAll" class="ldp-hd-expand-btn">Expand All</button>
+    </div>
+
+    <!-- FAQ Cards List -->
+    <div class="ldp-hd-list" id="ldpHdList">
+      <!-- COMMISSIONS 1 -->
+      <details class="ldp-hd-item" data-cat="commissions" open>
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-comm">Commissions</span>
+            <span class="ldp-hd-q-text">Can I use your custom designs for my business and merchandise?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">✅ <strong>Quick Answer:</strong> Yes — a Commercial Merchandise License is included!</div>
+          <p>
+            All custom commissions (like packaging design and custom brand assets) come with a <strong>Commercial Merchandise License</strong> once your final payment clears. This means you can use the art on your business packaging, marketing materials, and products you intend to sell. However, Crista Hartis (LaDeParDee) retains the original copyright, meaning you cannot resell the raw digital files or register the artwork as your own trademark.
+          </p>
+        </div>
+      </details>
+
+      <!-- COMMISSIONS 2 -->
+      <details class="ldp-hd-item" data-cat="commissions">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-comm">Commissions</span>
+            <span class="ldp-hd-q-text">How many changes can I make to my commission?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">✏️ <strong>Quick Answer:</strong> Up to 3 rounds of revisions are included.</div>
+          <p>
+            Every custom project includes up to <strong>three (3) rounds of revisions</strong> during the rough draft and proofing stages. It is highly recommended to bundle your feedback together so we can make the most of each round! Any edits requested after the third round or after final approval will require an additional design fee.
+          </p>
+        </div>
+      </details>
+
+      <!-- COMMISSIONS 3 -->
+      <details class="ldp-hd-item" data-cat="commissions">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-comm">Commissions</span>
+            <span class="ldp-hd-q-text">What happens if I need to cancel my commission?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">📌 <strong>Quick Answer:</strong> Initial deposits cover early sketching &amp; admin time.</div>
+          <p>
+            To start a project, a <strong>50% non-refundable deposit</strong> is required to secure your spot in my schedule (or <strong>100% upfront for projects under $50</strong>). If you choose to cancel the project before it is finished, the initial deposit is retained to cover the design time already spent on brainstorming and rough sketches.
+          </p>
+        </div>
+      </details>
+
+      <!-- SHOP / POD 1 -->
+      <details class="ldp-hd-item" data-cat="shop">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-shop">Digital Downloads</span>
+            <span class="ldp-hd-q-text">Can I buy a digital download and print it myself?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">🖨️ <strong>Quick Answer:</strong> Yes, for your own personal space &amp; gifting!</div>
+          <p>
+            Absolutely! If you purchase a standard digital download, you are welcome to print it out at home or take it to a local print shop to make a physical poster for your room, office, or personal space—or if you purchase a card, print enough for your own personal use, etc.
+          </p>
+        </div>
+      </details>
+
+      <!-- SHOP / POD 2 -->
+      <details class="ldp-hd-item" data-cat="shop">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-shop">Shop &amp; POD</span>
+            <span class="ldp-hd-q-text">Can I use your digital downloads or merch designs for my own business?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">🚫 <strong>Quick Answer:</strong> No — shop items are strictly Personal Use only.</div>
+          <p>
+            No. All standard digital downloads and physical merch bought directly from the shop are strictly for <strong>Personal Use</strong>. You cannot use them to promote a business, resell them, or use them on products you plan to sell. If you want something for commercial use, please fill out my <a href="https://ladepardee.studio/pages/commissions_work#intake-form" target="_blank" rel="noopener noreferrer">custom commission intake form</a>!
+          </p>
+        </div>
+      </details>
+
+      <!-- SHOP / POD 3 -->
+      <details class="ldp-hd-item" data-cat="shop">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-shop">Physical Merch</span>
+            <span class="ldp-hd-q-text">What is your return policy for physical merch (shirts, mugs, prints)?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">📦 <strong>Quick Answer:</strong> Fulfilled via Fourthwall — damaged items get replaced!</div>
+          <p>
+            All physical products are printed and shipped by third-party providers integrated directly through Fourthwall (their full Terms &amp; FAQ are linked in the footer). Because of this, shipping and returns are handled according to Fourthwall’s official merchant terms. If your item arrives damaged, defective, or misprinted, please reach out to customer support via your order confirmation email so they can get a replacement sorted out for you!
+          </p>
+        </div>
+      </details>
+
+      <!-- SHOP / POD 4 -->
+      <details class="ldp-hd-item" data-cat="shop">
+        <summary class="ldp-hd-q">
+          <div class="ldp-hd-q-left">
+            <span class="ldp-hd-tag tag-shop">Digital Downloads</span>
+            <span class="ldp-hd-q-text">Can I return a digital download?</span>
+          </div>
+          <span class="ldp-hd-plus">+</span>
+        </summary>
+        <div class="ldp-hd-a">
+          <div class="ldp-hd-tldr">⚡ <strong>Quick Answer:</strong> Digital files are final sale, but I’ll always fix file errors!</div>
+          <p>
+            Due to the instant nature of digital files, all sales for digital downloads are <strong>final and cannot be refunded</strong>. Please read the product description carefully before purchasing. If you ever experience or notice an error within the files themselves, feel free to reach out for assistance or to report it!
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Empty Search State -->
+    <div class="ldp-hd-empty" id="ldpHdEmpty" style="display: none;">
+      <p>No matching questions found for that keyword! Try clearing your search or switching tabs ✨</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawTheme = params.get("theme");
+      const rawBg = params.get("bg");
+      const rawCat = (params.get("cat") || "").toLowerCase();
+
+      if (rawBg === "transparent") {
+        document.documentElement.classList.add("bg-transparent");
+        document.body.classList.add("bg-transparent");
+      }
+
+      // Theme Setup
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("dark-mode", dark);
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const startDark = rawTheme === "dark" ? true : rawTheme === "light" ? false : prefersDark;
+      applyTheme(startDark);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      // FAQ Filter & Search Logic
+      const wrapper = document.querySelector(".ldp-hd-wrapper");
+      const searchInput = wrapper.querySelector("#ldpHdSearch");
+      const clearBtn = wrapper.querySelector("#ldpHdClearSearch");
+      const pills = wrapper.querySelectorAll(".ldp-hd-pill");
+      const items = wrapper.querySelectorAll(".ldp-hd-item");
+      const emptyState = wrapper.querySelector("#ldpHdEmpty");
+      const toggleAllBtn = wrapper.querySelector("#ldpHdToggleAll");
+
+      let currentFilter = ["all", "commissions", "shop"].includes(rawCat) ? rawCat : "all";
+      let allExpanded = false;
+
+      function applyFilters() {
+        const q = searchInput.value.toLowerCase().trim();
+        clearBtn.style.display = q.length > 0 ? "inline-flex" : "none";
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const matchesCat = currentFilter === "all" || item.dataset.cat === currentFilter;
+          const matchesText = q === "" || item.textContent.toLowerCase().includes(q);
+          const show = matchesCat && matchesText;
+          item.style.display = show ? "block" : "none";
+          if (show) {
+            visibleCount++;
+            if (q.length > 1) item.open = true;
+          }
+        });
+
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      pills.forEach(pill => {
+        pill.classList.toggle("active", pill.dataset.filter === currentFilter);
+        pill.addEventListener("click", () => {
+          pills.forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          currentFilter = pill.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFilters();
+        searchInput.focus();
+      });
+
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        items.forEach(item => {
+          if (item.style.display !== "none") item.open = allExpanded;
+        });
+        toggleAllBtn.textContent = allExpanded ? "Collapse All" : "Expand All";
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
